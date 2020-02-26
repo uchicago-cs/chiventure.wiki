@@ -12,3 +12,4 @@ This page is intended as a space to list and brainstorm possible new components 
   - Multiple users playing the game at the same time
 - Hints
 - Game building software
+- Support for custom scripts (Lua?)
