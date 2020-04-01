@@ -5,10 +5,13 @@ This page is intended as a space to list and brainstorm possible new components 
 - Sound support. Playing background music and sounds on certain actions.
 - NPCs
   - Dialogue trees
+  - Battle system- NPCs could be enemies and interaction with them could turn into a duel
 - RPG features
   - Player classes (think monk, knight, healer, ninja, etc)
   - Skill trees (unlock spells like teleportation, lock-picking, or magic light sources for some random underwater room that would put a normal torch out)
     - This could be expanded to combat spells/abilities as well if some sort of battle system is implemented
+  - Battle system with NPCs
+    - Perhaps pokemon-style battles- turn-based, can choose from one of 4 moves, try to escape, roll for seduction, etc
 - Custom actions. Allow the game author to define custom actions (beyond the standard ones)
 - Multiplayer support
   - Multiple players controlled by one user, where all the players inhabit the same world, or potentially separate worlds
@@ -21,4 +24,4 @@ This page is intended as a space to list and brainstorm possible new components 
     - Complex custom actions (using some sort of powerful action builder API)
     - Better world generation (simple example- use a doubly-nested for loop to generate 2D grid of rooms instead of by hand, with random item placement at runtime)
     - More complex control over NPC interactions (have the NPC call functions in the Lua scripts and the scripts return complex dialog/response options in real-time instead of predefined ones)
-    - If Lua has a way to interface with the internet, could be a janky way to set up cross-server interaction (Lua script interacts with another chiventure server)
+    - If Lua has a way to interface with the internet, could be a janky way to set up cross-server interaction (Lua script interacts with another chiventure server running another Lua script)
