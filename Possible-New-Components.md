@@ -6,6 +6,9 @@ This page is intended as a space to list and brainstorm possible new components 
 - NPCs
   - Dialogue trees
 - RPG features
+  - Player classes (think monk, knight, healer, ninja, etc)
+  - Skill trees (unlock spells like teleportation, lock-picking, or magic light sources for some random underwater room that would put a normal torch out)
+    - This could be expanded to combat spells/abilities as well if some sort of battle system is implemented
 - Custom actions. Allow the game author to define custom actions (beyond the standard ones)
 - Multiplayer support
   - Multiple players controlled by one user, where all the players inhabit the same world, or potentially separate worlds
@@ -13,3 +16,9 @@ This page is intended as a space to list and brainstorm possible new components 
 - Hints
 - Game building software
 - Support for custom scripts (Lua?)
+  - Lua has a C API that can be used to interact with a Lua machine inside of a C program- [documentation](https://www.lua.org/pil/24.html)
+  - Potential uses for custom scripts
+    - Complex custom actions (using some sort of powerful action builder API)
+    - Better world generation (simple example- use a doubly-nested for loop to generate 2D grid of rooms instead of by hand, with random item placement at runtime)
+    - More complex control over NPC interactions (have the NPC call functions in the Lua scripts and the scripts return complex dialog/response options in real-time instead of predefined ones)
+    - If Lua has a way to interface with the internet, could be a janky way to set up cross-server interaction (Lua script interacts with another chiventure server)
