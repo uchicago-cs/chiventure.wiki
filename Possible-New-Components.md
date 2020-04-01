@@ -7,7 +7,7 @@ This page is intended as a space to list and brainstorm possible new components 
   - Dialogue trees
   - Battle system- NPCs could be enemies and interaction with them could turn into a duel
 - RPG features
-  - Player classes (think monk, knight, healer, ninja, etc)
+  - Player classes (monk, knight, healer, ninja, etc) with different skills/stats
   - Skill trees (unlock spells like teleportation, lock-picking, or magic light sources for some random underwater room that would put a normal torch out)
     - This could be expanded to combat spells/abilities as well if some sort of battle system is implemented
   - Battle system with NPCs
