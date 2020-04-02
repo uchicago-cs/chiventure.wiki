@@ -35,7 +35,7 @@ This page is intended as a space to list and brainstorm possible new components 
 {
     "action": "LIFESTEAL <target>", // designate the LIFESTEAL command with 1 variable- target
     "help": "Steals 2-10 health from the target and restores it to the user", // for displaying in the help screen
-    "environment": "combat", // allow this command only in a combat environment
+    "environments": [ "combat" ], // allow this command only in a combat environment
     "sequence": 
     [
         { "block": "assert self mana 4"}, // see if the user has 4+ mana left, otherwise exit the sequence (self refers to the user)
