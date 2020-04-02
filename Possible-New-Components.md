@@ -12,7 +12,7 @@ This page is intended as a space to list and brainstorm possible new components 
   - Skill trees (unlock spells like teleportation, lock-picking, or magic light sources for some random underwater room that would put a normal torch out)
     - This could be expanded to combat spells/abilities as well if some sort of battle system is implemented
   - Battle system with NPCs
-    - Perhaps pokemon-style battles- turn-based, can choose from one of 4 moves, try to escape, roll for seduction, etc
+    - Perhaps pokemon-style battles- turn-based, can choose from one of 4 moves, try to escape, roll for seduction, use an item, etc
   - Player statuses- these would be effects that modify a player's stats for a given amount of time or until a condition is fulfilled
     - In particular, adding support for custom statuses would likely be most beneficial
     - For example, poisoned decreasing health, fatigue decreasing movement speed, or durable increasing resistance/hit points
