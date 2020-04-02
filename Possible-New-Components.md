@@ -21,8 +21,7 @@ This page is intended as a space to list and brainstorm possible new components 
       - assert some condition, exiting the sequence if failed
       - changing the count of a certain item in a player's inventory by `<int>`
       - changing a player's gold count by `<int>`
-      - changing a player's health total by `<int>` (within 0 and max_health)
-      - changing a player's health total by `<int>` (within 0 and max_health)
+      - changing a character's stat value by `<int>` (such as decreasing a player's health by 3)
       - changing the state of a an object (door open to closed)
     - Action Sequence- a sequence of Action Blocks. These would correspond to Actions as they are now. They would need to be made up of 1 or more Action Blocks
       - a lifesteal action that generates a number `i` between a range, decreases the health of target 1 by `i`, and increases the health of target 2 (the caster) by `i` or `.5 * i`
