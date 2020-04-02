@@ -59,4 +59,4 @@ This page is intended as a space to list and brainstorm possible new components 
     - Complex custom actions (using some sort of powerful action builder API)
     - Better world generation (simple example- use a doubly-nested for loop to generate 2D grid of rooms instead of by hand, with random item placement at runtime)
     - More complex control over NPC interactions (have the NPC call functions in the Lua scripts and the scripts return complex dialog/response options in real-time instead of predefined ones)
-    - If Lua has a way to interface with the internet, could be a janky way to set up cross-server interaction (Lua script interacts with another chiventure server running another Lua script)
+    - If Lua has a way to interface with the internet, could be a janky way to set up cross-server interaction or even multiplayer through reflecting actions through an NPC on each side (Lua script interacts with another chiventure server running another Lua script)
