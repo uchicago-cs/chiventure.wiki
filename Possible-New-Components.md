@@ -13,6 +13,15 @@ This page is intended as a space to list and brainstorm possible new components 
   - Battle system with NPCs
     - Perhaps pokemon-style battles- turn-based, can choose from one of 4 moves, try to escape, roll for seduction, etc
 - Custom actions. Allow the game author to define custom actions (beyond the standard ones)
+  - Might require a non-trivial rework of Action Management, but could be better for long-term customization/sustainability
+    - Create 2 new items under the header of Action Management: Action Sequences and Action Blocks
+    - Action Block- the smallest possible unit of change on the game state, for example:
+      - increasing the count of a certain item in a player's inventory by `<int>`
+      - increasing a player's gold count by `<int>`
+      - changing a player's health total by `<int>` (within 0 and max_health)
+      - changing a player's health total by `<int>` (within 0 and max_health)
+      - changing the state of a an object (door open to closed)
+    - Action Sequence- a sequence of action blocks. These would correspond to Actions as they are now
 - Multiplayer support
   - Multiple players controlled by one user, where all the players inhabit the same world, or potentially separate worlds
   - Multiple users playing the game at the same time
