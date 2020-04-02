@@ -19,8 +19,8 @@ This page is intended as a space to list and brainstorm possible new components 
     - Action Block- the smallest possible unit of change on the game state, for example:
       - generate a random number between some range
       - assert some condition, exiting the sequence if failed
-      - increasing the count of a certain item in a player's inventory by `<int>`
-      - increasing a player's gold count by `<int>`
+      - changing the count of a certain item in a player's inventory by `<int>`
+      - changing a player's gold count by `<int>`
       - changing a player's health total by `<int>` (within 0 and max_health)
       - changing a player's health total by `<int>` (within 0 and max_health)
       - changing the state of a an object (door open to closed)
