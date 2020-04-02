@@ -35,11 +35,12 @@ This page is intended as a space to list and brainstorm possible new components 
 {
     "action": "LIFESTEAL <target>", // designate the LIFESTEAL command with 1 variable- target
     "help": "Steals 2-10 health from the target and restores it to the user", // for displaying in the help screen
+    "environment": "combat", // allow this command only in a combat environment
     "sequence": 
     [
-        { "block": "generate_rand i 2 10"}, // generate a random number between 2 and 10 and store in i
         { "block": "assert self mana 4"}, // see if the user has 4+ mana left, otherwise exit the sequence (self refers to the user)
         { "block": "stat self mana - 4"}, // see if the user has 4+ mana left, otherwise exit the sequence
+        { "block": "generate_rand i 2 10"}, // generate a random number between 2 and 10 and store in i
         { "block": "stat target health - i" }, // decrease the target's health by i
         { "block": "stat self health + i" }, // increase the caster's health by i
     ]
