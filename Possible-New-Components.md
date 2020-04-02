@@ -8,6 +8,7 @@ This page is intended as a space to list and brainstorm possible new components 
   - Battle system- NPCs could be enemies and interaction with them could turn into a duel
 - RPG features
   - Player classes (monk, knight, healer, ninja, etc) with different skills/stats
+  - Player stats, such as health, speed, attack, mana, charisma, etc
   - Skill trees (unlock spells like teleportation, lock-picking, or magic light sources for some random underwater room that would put a normal torch out)
     - This could be expanded to combat spells/abilities as well if some sort of battle system is implemented
   - Battle system with NPCs
@@ -16,12 +17,15 @@ This page is intended as a space to list and brainstorm possible new components 
   - Might require a non-trivial rework of Action Management, but could be better for long-term customization/sustainability
     - Create 2 new items under the header of Action Management: Action Sequences and Action Blocks
     - Action Block- the smallest possible unit of change on the game state, for example:
+      - generate a random number between some range
       - increasing the count of a certain item in a player's inventory by `<int>`
       - increasing a player's gold count by `<int>`
       - changing a player's health total by `<int>` (within 0 and max_health)
       - changing a player's health total by `<int>` (within 0 and max_health)
       - changing the state of a an object (door open to closed)
     - Action Sequence- a sequence of action blocks. These would correspond to Actions as they are now
+      - a lifesteal effect that generates a number `i` between a range, decreases the health of target 1 by `i`, and increases the health of target 2 (the caster) by `i` or `.5 * i`
+      - a heal effect could increase a target player's health by some number, and reduce some player's mana by some number 
 - Multiplayer support
   - Multiple players controlled by one user, where all the players inhabit the same world, or potentially separate worlds
   - Multiple users playing the game at the same time
