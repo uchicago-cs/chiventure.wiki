@@ -13,6 +13,8 @@ This page is intended as a space to list and brainstorm possible new components 
     - This could be expanded to combat spells/abilities as well if some sort of battle system is implemented
   - Battle system with NPCs
     - Perhaps pokemon-style battles- turn-based, can choose from one of 4 moves, try to escape, roll for seduction, etc
+  - Player statuses- these would be effects that modify a player's stats for a given amount of time
+    - In particular, adding support for custom statuses would likely be most beneficial
 - Custom actions. Allow the game author to define custom actions (beyond the standard ones)
   - Might require a non-trivial rework of Action Management, but could be better for long-term customization/sustainability
     - Create 2 new items under the header of Action Management: Action Sequences and Action Blocks
