@@ -25,6 +25,7 @@ This page is intended as a space to list and brainstorm possible new components 
   - Quests: the world map would have NPCs giving out quests for the player to complete.
     - These could be as simple as "bring this item to this other NPC" to "go to this location in the world and kill this boss"
     - Reward mechanism for the quests would also be cool: when completed, the quest would give you items, gold, experience, etc.
+  - Add a way to optionally give items a flavor text
 - Custom actions. Allow the game author to define custom actions (beyond the standard ones)
   - Might require a non-trivial rework of Action Management, but could be better for long-term customization/sustainability
     - Create 2 new items under the header of Action Management: Action Sequences and Action Blocks
