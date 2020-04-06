@@ -7,15 +7,24 @@ This page is intended as a space to list and brainstorm possible new components 
   - Dialogue trees
   - Battle system- NPCs could be enemies and interaction with them could turn into a duel
 - RPG features
-  - Player classes (monk, knight, healer, ninja, etc) with different skills/stats
-  - Player stats, such as health, speed, attack, mana, charisma, etc
+  - Player classes (monk, knight, healer, ninja, etc.) with different skills/stats
+    - Each class would have a unique set of available traits and items, meaning that there would be a mechanism to block certain item types to be picked up/used by certain classes (e.g. healers can't have swords, knights can't have staffs, etc.)
+  - Player races (human, orc, elf, etc.) with different factions in the world
+    - Possibly different "starting locations" for each race and/or faction, with a world that is auto-generated to be similar in gameplay but different in content (i.e. still same game, but the races of the NPCs, names of regions in world would be different)
+  - Player stats, such as health, experience, speed, attack, mana, stamina, charisma, etc.
   - Skill trees (unlock spells like teleportation, lock-picking, or magic light sources for some random underwater room that would put a normal torch out)
     - This could be expanded to combat spells/abilities as well if some sort of battle system is implemented
+  - "Open world"
+    - An increase in map size from what we have now to a more "open" world for exploration: it could be fun to look into ways to autogenerate structures and world types randomly, and then to possibly fill in the blanks with NPCs, quests, dungeons, bosses, etc.
   - Battle system with NPCs
-    - Perhaps pokemon-style battles- turn-based, can choose from one of 4 moves, try to escape, roll for seduction, use an item, etc
-  - Player statuses- these would be effects that modify a player's stats for a given amount of time or until a condition is fulfilled
+    - Perhaps Pokemon-style battles: turn-based, can choose from one of 4 moves, try to escape, roll for seduction, use an item, etc.
+    - "PvE" battles: implementing a system to have NPCs that are more difficult to battle with; bosses, etc.
+  - Player statuses: these would be effects that modify a player's stats for a given amount of time or until a condition is fulfilled
     - In particular, adding support for custom statuses would likely be most beneficial
     - For example, poisoned decreasing health, fatigue decreasing movement speed, or durable increasing resistance/hit points
+  - Quests: the world map would have NPCs giving out quests for the player to complete.
+    - These could be as simple as "bring this item to this other NPC" to "go to this location in the world and kill this boss"
+    - Reward mechanism for the quests would also be cool: when completed, the quest would give you items, gold, experience, etc.
 - Custom actions. Allow the game author to define custom actions (beyond the standard ones)
   - Might require a non-trivial rework of Action Management, but could be better for long-term customization/sustainability
     - Create 2 new items under the header of Action Management: Action Sequences and Action Blocks
