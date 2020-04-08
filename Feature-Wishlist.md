@@ -97,9 +97,17 @@ There are a number of other NPC features that could eventually be implemented:
 
 ## Enhanced CLI
 
+The Command-Line Interface in chiventure is currently pretty rigid, and relies on very low-level tokenizing (with standard C functions) parse each command. It would be nice to have a more flexible command parser, using something like yacc or ANTLR.
+
+**Reasons to pick this feature:**
+- You get to learn some basic parsing
+
+**Caveats:**
+- You need to learn some basic parsing
 
 
 ## Framework for creating test games
+
 
 
 ## RPG features
