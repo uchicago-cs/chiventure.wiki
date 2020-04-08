@@ -1,4 +1,6 @@
-This page is intended as a space to list and brainstorm possible new features for chiventure. 
+This page is intended as a space to list and brainstorm possible new features for chiventure.
+
+For most features, we have included a list of "reasons to pick this feature" and caveats, to help guide whether that particular feature can be a good fit for your interests.  
 
  * [WDL++](#wdl)
  * [Add support for displaying graphics and images](#add-support-for-displaying-graphics-and-images)
@@ -25,7 +27,7 @@ Note: This format would still be a fairly low-level specification of a game. It 
 - You will get experience implementing a file format specification (understanding/implementing specifications in general is a very useful skill)
 
 **Caveats:**
-- The WDL++ specification will evolve quickly. Not the best component if you're hoping to make steady progress towards a relatively stable goal.
+- The WDL++ specification will evolve quickly. Not the best component if you're hoping to make steady progress towards a relatively stable goal (on the other hand, knowing how to deal with rapidly changing requirements can be a valuable skill)
 
 ## Adding graphics/images to interface
 
@@ -89,7 +91,7 @@ There are a number of other NPC features that could eventually be implemented:
 - Battle system: NPCs could be enemies and interactions with them could turn into a duel.
 
 **Reasons to pick this feature:**
-- It will be a bit heavier on design, and you get to define NPCs in chiventure.
+- It will be a bit heavier on design (which can be a good thing if you're interested in that aspect of software development), and you get to define NPCs in chiventure.
 - Implementation-wise, dialogue trees are a (relatively) straightforward feature that fits nicely in chiventure's existing model and interface, and which doesn't require using any external libraries, etc.
 
 **Caveats:**
@@ -97,7 +99,7 @@ There are a number of other NPC features that could eventually be implemented:
 
 ## Enhanced CLI
 
-The Command-Line Interface in chiventure is currently pretty rigid, and relies on very low-level tokenizing (with standard C functions) parse each command. It would be nice to have a more flexible command parser, using something like yacc or ANTLR.
+The Command-Line Interface in chiventure is currently pretty rigid, and relies on very low-level tokenizing (with standard C functions) to parse each command. It would be nice to have a more flexible command parser, using something like yacc or ANTLR.
 
 **Reasons to pick this feature:**
 - You get to learn some basic parsing
@@ -108,9 +110,20 @@ The Command-Line Interface in chiventure is currently pretty rigid, and relies o
 
 ## Framework for creating test games
 
+Right now, some features are effectively non-testable until they are supported in the WDL/WDL++. For example, suppose we added support for NPCs and dialog trees. While we could write unit tests for individual functions, it would be hard to test a game with NPCs until it became possible to specify NPCs (and their dialog trees) in a WDL/WDL++ file.
+
+We need a framework to easily create in-memory games that can be used in automated tests, as well as in basic user testing. While it is already possible to use game state functions to create an in-memory game from scratch, there should be higher-level functions to easily create such games.
+
+Those games could then be created solely within automated tests, or invoked from the CLI to do user testing.
+
+**Reasons to pick this feature:**
+- It will be a bit heavier on design (which can be a good thing if you're interested in that aspect of software development). If the design is well though out, the implementation should be (relatively) straightforward.
+- Will get you thinking much harder about how software testing works (what we're proposing is basically a mechanism for easily creating [test fixtures](https://en.wikipedia.org/wiki/Test_fixture), a very common aspect of software testing).
 
 
 ## RPG features
+
+If we wanted to allow game authors to write RPG-style games, there are a large number of features we could add to chiventure:
 
   - Player classes (monk, knight, healer, ninja, etc.) with different skills/stats
     - Each class would have a unique set of available traits and items, meaning that there would be a mechanism to block certain item types to be picked up/used by certain classes (e.g. healers can't have swords, knights can't have staffs, etc.)
@@ -132,9 +145,13 @@ The Command-Line Interface in chiventure is currently pretty rigid, and relies o
     - Reward mechanism for the quests would also be cool: when completed, the quest would give you items, gold, experience, etc.
   - Add a way to optionally give items a flavor text
 
+To be clear, it would be infeasible for a single team to implement all of the above.
+
+
 ## Custom actions
 
-Allow the game author to define custom actions (beyond the standard ones)
+chiventure currently support a set of built-in actions. We would like to allow the game author to define custom actions (beyond the standard ones)
+
   - Might require a non-trivial rework of Action Management, but could be better for long-term customization/sustainability
     - Create 2 new items under the header of Action Management: Action Sequences and Action Blocks
     - Action Block- the smallest possible unit of change on the game state, for example:
@@ -168,18 +185,43 @@ Allow the game author to define custom actions (beyond the standard ones)
 ```
 
 ## Multiplayer support
-  - Multiple players controlled by one user, where all the players inhabit the same world, or potentially separate worlds
-  - Multiple users playing the game at the same time
 
-## Hints
+chiventure currently assumes that there is a single player. We could extend this to allow the user to control multiple players in the game, where the user could switch to a different player at any time, or only at some set points in the story. The players could also be in entirely separate worlds.
 
-## Game building software
+We could also add support for multiple users playing within the same chiventure world, but that is something we probably don't want to tackle until much farther on (specially since it would require non-trivial amounts of network coding).
 
 
-## Support for custom scripts (Lua?)
+## Domain-Specific Language for Game Authors
+
+Right now, we envision WDL++ as being a pretty low-level file format that is easy to process programmatically, but not easy to write by a non-technical user. Ultimately, there have to ways for game authors to easily write games, without having to understand formats like YAML or JSON. A first step in that direction is defining an author-friendly [DSL](https://en.wikipedia.org/wiki/Domain-specific_language) (Domain-Specific Language) that can be "compiled" down to WDL++.
+
+**Reasons to pick this feature:**
+- Because you're effectively writing a translator from a DSL to a file format, your code would be separate from the chiventure code (but would still depend on it, because you have to translate to WDL++)
+- This also means that the DSL could be implemented in other languages, not necessarily in C.
+
+**Caveats:**
+- Unless you are already familiar with parsing, DSLs, etc. this is likely to be a challenging feature involving a lot of self-guided research.
+
+## Game authoring tools
+
+Related to the previous feature, we may want to eventually have tools that make it even easier to write games, like map editors, dialogue tree editors, etc.
+
+## Support for custom scripts
+
+chiventure currently has an Action Management component that allows actions to have certain effects, where the set of possible effects is fairly constrained, and has to be baked into the chiventure code. It is effectively impossible for a game author to express actions like "if the player pushes the wall, remove the wall only if the user has three amulets in their inventory, and more than 500 coins in their money bag", unless we added support in Action Management (and in the WDL!) for expressing conditions, checking the inventory, comparing integer amounts, etc.
+
+Ideally, game authors should have a mechanism to express these more complex conditions. One way of doing this would be with a scripting language like Lua, which is specifically designed to be embedded in other systems.
+
   - Lua has a C API that can be used to interact with a Lua machine inside of a C program- [documentation](https://www.lua.org/pil/24.html)
   - Potential uses for custom scripts
     - Complex custom actions (using some sort of powerful action builder API)
     - Better world generation (simple example- use a doubly-nested for loop to generate 2D grid of rooms instead of by hand, with random item placement at runtime)
     - More complex control over NPC interactions (have the NPC call functions in the Lua scripts and the scripts return complex dialog/response options in real-time instead of predefined ones)
     - If Lua has a way to interface with the internet, could be a janky way to set up cross-server interaction or even multiplayer through reflecting actions through an NPC on each side (Lua script interacts with another chiventure server running another Lua script)
+
+**Reasons to pick this feature:**
+- You get to learn Lua
+- More generally, you get a lot of exposure to using APIs, which is a valuable skill to have.
+
+**Caveats:**
+- This would be a pretty challenging feature, requiring a lot of self-guided research.
