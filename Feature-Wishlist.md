@@ -2,18 +2,19 @@ This page is intended as a space to list and brainstorm possible new features fo
 
 For most features, we have included a list of "reasons to pick this feature" and caveats, to help guide whether that particular feature can be a good fit for your interests.  
 
- * [WDL++](#wdl)
- * [Add support for displaying graphics and images](#add-support-for-displaying-graphics-and-images)
- * [Sound support.](#sound-support)
- * [NPCs](#npcs)
- * [Enhanced CLI](#enhanced-cli)
- * [Framework for creating test games](#framework-for-creating-test-games)
- * [RPG features](#rpg-features)
- * [Custom actions](#custom-actions)
- * [Multiplayer support](#multiplayer-support)
- * [Hints](#hints)
- * [Game building software](#game-building-software)
- * [Support for custom scripts (Lua?)](#support-for-custom-scripts-lua)
+  * [WDL++](#wdl)
+  * [Adding graphics/images to interface](#adding-graphicsimages-to-interface)
+  * [Sound support](#sound-support)
+  * [NPCs](#npcs)
+  * [Enhanced CLI](#enhanced-cli)
+  * [Framework for creating test games](#framework-for-creating-test-games)
+  * [RPG features](#rpg-features)
+  * [Custom actions](#custom-actions)
+  * [Multiplayer support](#multiplayer-support)
+  * [Domain-Specific Language for Game Authors](#domain-specific-language-for-game-authors)
+  * [Game authoring tools](#game-authoring-tools)
+  * [Support for custom scripts](#support-for-custom-scripts)
+
 
 
 ## WDL++
