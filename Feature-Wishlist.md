@@ -20,14 +20,14 @@ The World Description Language (WDL) is currently a YAML file, which was good as
 
 Note: This format would still be a fairly low-level specification of a game. It is not yet intended to be a language that non-technical users would be able to write.
 
-Reasons to pick this feature:
+**Reasons to pick this feature:**
 - You will get experience working with a third-party library
 - You will get experience implementing a file format specification (understanding/implementing specifications in general is a very useful skill)
 
-Caveats
+**Caveats:**
 - The WDL++ specification will evolve quickly. Not the best component if you're hoping to make steady progress towards a relatively stable goal.
 
-## Add support for displaying graphics and images
+## Adding graphics/images to interface
 
 chiventure currently has a purely-text based interface, but it could have a more graphical interface while still being a text adventure game engine at its core. For example, consider the following screenshot from [King's Quest](https://en.wikipedia.org/wiki/King%27s_Quest):
 
@@ -35,21 +35,69 @@ chiventure currently has a purely-text based interface, but it could have a more
 
 Notice how there is still a text-based command prompt, but a graphical interface to display images as well as text (Note: in King's Quest, you're also able to walk around graphically; that's not something we would support)
 
-Reasons to pick this feature:
+**Reasons to pick this feature:**
 - You will get to evaluate multiple software libraries, and choose one to use.
 
-Caveats:
+**Caveats:**
 - It is likely that, at most, we would have a rudimentary prototype by the end of the quarter.
 
-##  Sound support. 
+## Sound support
 
-Playing background music and sounds on certain actions.
+Add support for playing background music (which could be room-dependent, etc.), as well as sound effects when certain actions are carried out.
+
+**Reasons to pick this feature:**
+- You will get to evaluate multiple software libraries, and choose one to use.
+- You will probably end up learning quite a bit about sound formats, etc.
 
 ## NPCs
-- Dialogue trees
-- Battle system- NPCs could be enemies and interaction with them could turn into a duel
+
+Right now, the game has a single player who can only interact with objects. While a game could technically have an object that represent a character in the game, you would be limited to interacting with them with the standard actions (push, pull, etc.) We should add support for [Non-Player Characters](https://en.wikipedia.org/wiki/Non-player_character), where
+the player can have more meaningful interactions with these characters.
+
+One first NPC feature that could be implemented is [dialogue trees](https://en.wikipedia.org/wiki/Dialogue_tree), so that the player can have a dialogue with an NPC, potentially revealing valuable information. For example:
+
+```
+> TALK to villager
+
+Villager: "Welcome, stranger, what brings you to our village?"
+
+1) I come seeking adventure!
+2) I heard you make the finest ales in the continent.
+3) That is none of your business!
+
+CHOOSE ONE: 1
+
+You: "I come seeking adventure!"
+
+Villager: "The last person who sought adventure in our lands did not fare too well."
+
+1) In that case, I believe I will seek adventure elsewhere.
+2) Ha! Did-not-fare-too-well is my middle name!
+3) Pray tell, what happened?
+
+CHOOSE ONE: 3
+
+You: "Pray tell, what happened?"
+
+Villager: "They got on the wrong side of Throxar the Terrible. That's his castle south of the village, you know!"
+```
+
+There are a number of other NPC features that could eventually be implemented:
+
+- Having NPCs move around the world.
+- Having the ability to give items to NPCs.
+- Battle system: NPCs could be enemies and interactions with them could turn into a duel.
+
+**Reasons to pick this feature:**
+- It will be a bit heavier on design, and you get to define NPCs in chiventure.
+- Implementation-wise, dialogue trees are a (relatively) straightforward feature that fits nicely in chiventure's existing model and interface, and which doesn't require using any external libraries, etc.
+
+**Caveats:**
+- To fully implement this feature, it will require collaborating closely with WDL++ on the format for specifying an NPC's dialogue.
 
 ## Enhanced CLI
+
+
 
 ## Framework for creating test games
 
