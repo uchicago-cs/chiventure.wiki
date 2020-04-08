@@ -1,5 +1,19 @@
 This page is intended as a space to list and brainstorm possible new components for chiventure. 
 
+ * [WDL++](#wdl)
+ * [Add support for displaying graphics and images](#add-support-for-displaying-graphics-and-images)
+ * [Sound support.](#sound-support)
+ * [NPCs](#npcs)
+ * [Enhanced CLI](#enhanced-cli)
+ * [Framework for creating test games](#framework-for-creating-test-games)
+ * [RPG features](#rpg-features)
+ * [Custom actions](#custom-actions)
+ * [Multiplayer support](#multiplayer-support)
+ * [Hints](#hints)
+ * [Game building software](#game-building-software)
+ * [Support for custom scripts (Lua?)](#support-for-custom-scripts-lua)
+
+
 ## WDL++
 
 The World Description Language (WDL) is currently a YAML file, which was good as a simple format for the first iterations of chiventure, but which won't really scale as we add more feature to chiventure. The goal of this component is to add support for a new and more versatile format for specifying games. Senior developers would provide a lot of guidance on the specification of this new format, which we expect to be JSON-based (using the [JSON-C library](https://github.com/json-c/json-c))
