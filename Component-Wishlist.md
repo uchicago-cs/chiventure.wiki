@@ -1,12 +1,42 @@
 This page is intended as a space to list and brainstorm possible new components for chiventure. 
 
-- WDL++
-- Displaying graphics and images (without necessarily being a full-fledged GUI)
-- Sound support. Playing background music and sounds on certain actions.
-- NPCs
-  - Dialogue trees
-  - Battle system- NPCs could be enemies and interaction with them could turn into a duel
-- RPG features
+## WDL++
+
+The World Description Language (WDL) is currently a YAML file, which was good as a simple format for the first iterations of chiventure, but which won't really scale as we add more feature to chiventure. The goal of this component is to add support for a new and more versatile format for specifying games. Senior developers would provide a lot of guidance on the specification of this new format, which we expect to be JSON-based (using the [JSON-C library](https://github.com/json-c/json-c))
+
+Note: This format would still be a fairly low-level specification of a game. It is not yet intended to be a language that non-technical users would be able to write.
+
+Reasons to pick this component:
+- You will get experience working with a third-party library
+- You will get experience implementing a file format specification (understanding/implementing specifications in general is a very useful skill)
+
+Caveats
+- The WDL++ specification will evolve quickly. Not the best component if you're hoping to make steady progress towards a relatively stable goal.
+
+## Add support for displaying graphics and images
+
+chiventure currently has a purely-text based interface, but it could have a more graphical interface while still being a text adventure game engine at its core. For example, consider the following screenshot from [King's Quest](https://en.wikipedia.org/wiki/King%27s_Quest):
+
+![King's Quest](https://i.pinimg.com/originals/b6/b7/79/b6b7794f587f7c9c88912daa89cf9263.jpg)
+
+Notice how there is still a text-based command prompt, but a graphical interface to display images as well as text (Note: in King's Quest, you're also able to walk around graphically; that's not something we would support)
+
+Reasons to pick this component:
+- You will get to evaluate multiple software libraries, and choose one to use.
+
+Caveats:
+- It is likely that, at most, we would have a rudimentary prototype by the end of the quarter.
+
+##  Sound support. 
+
+Playing background music and sounds on certain actions.
+
+## NPCs
+- Dialogue trees
+- Battle system- NPCs could be enemies and interaction with them could turn into a duel
+
+## RPG features
+
   - Player classes (monk, knight, healer, ninja, etc.) with different skills/stats
     - Each class would have a unique set of available traits and items, meaning that there would be a mechanism to block certain item types to be picked up/used by certain classes (e.g. healers can't have swords, knights can't have staffs, etc.)
   - Player races (human, orc, elf, etc.) with different factions in the world
@@ -26,7 +56,10 @@ This page is intended as a space to list and brainstorm possible new components 
     - These could be as simple as "bring this item to this other NPC" to "go to this location in the world and kill this boss"
     - Reward mechanism for the quests would also be cool: when completed, the quest would give you items, gold, experience, etc.
   - Add a way to optionally give items a flavor text
-- Custom actions. Allow the game author to define custom actions (beyond the standard ones)
+
+## Custom actions
+
+Allow the game author to define custom actions (beyond the standard ones)
   - Might require a non-trivial rework of Action Management, but could be better for long-term customization/sustainability
     - Create 2 new items under the header of Action Management: Action Sequences and Action Blocks
     - Action Block- the smallest possible unit of change on the game state, for example:
@@ -58,12 +91,17 @@ This page is intended as a space to list and brainstorm possible new components 
     ]
 }
 ```
-- Multiplayer support
+
+## Multiplayer support
   - Multiple players controlled by one user, where all the players inhabit the same world, or potentially separate worlds
   - Multiple users playing the game at the same time
-- Hints
-- Game building software
-- Support for custom scripts (Lua?)
+
+## Hints
+
+## Game building software
+
+
+## Support for custom scripts (Lua?)
   - Lua has a C API that can be used to interact with a Lua machine inside of a C program- [documentation](https://www.lua.org/pil/24.html)
   - Potential uses for custom scripts
     - Complex custom actions (using some sort of powerful action builder API)
