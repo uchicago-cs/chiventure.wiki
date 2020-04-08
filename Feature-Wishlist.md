@@ -1,4 +1,4 @@
-This page is intended as a space to list and brainstorm possible new components for chiventure. 
+This page is intended as a space to list and brainstorm possible new features for chiventure. 
 
  * [WDL++](#wdl)
  * [Add support for displaying graphics and images](#add-support-for-displaying-graphics-and-images)
@@ -20,7 +20,7 @@ The World Description Language (WDL) is currently a YAML file, which was good as
 
 Note: This format would still be a fairly low-level specification of a game. It is not yet intended to be a language that non-technical users would be able to write.
 
-Reasons to pick this component:
+Reasons to pick this feature:
 - You will get experience working with a third-party library
 - You will get experience implementing a file format specification (understanding/implementing specifications in general is a very useful skill)
 
@@ -35,7 +35,7 @@ chiventure currently has a purely-text based interface, but it could have a more
 
 Notice how there is still a text-based command prompt, but a graphical interface to display images as well as text (Note: in King's Quest, you're also able to walk around graphically; that's not something we would support)
 
-Reasons to pick this component:
+Reasons to pick this feature:
 - You will get to evaluate multiple software libraries, and choose one to use.
 
 Caveats:
