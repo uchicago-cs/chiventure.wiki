@@ -35,6 +35,11 @@ Playing background music and sounds on certain actions.
 - Dialogue trees
 - Battle system- NPCs could be enemies and interaction with them could turn into a duel
 
+## Enhanced CLI
+
+## Framework for creating test games
+
+
 ## RPG features
 
   - Player classes (monk, knight, healer, ninja, etc.) with different skills/stats
