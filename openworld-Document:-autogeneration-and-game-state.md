@@ -1,4 +1,5 @@
-## RPG-openworld Integrate Design Doc and Existing Features (draft 2)
+# RPG-openworld Integrate Design Doc and Existing Features
+**(draft 2)**
 
 ### Team: Nicole Avila, Carolina Calderon, Chanik Bryan Lee, Eddy Rose
 ----------------------------------------------------------------------------------------------------
