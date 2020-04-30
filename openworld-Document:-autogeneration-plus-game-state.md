@@ -1,7 +1,9 @@
-RPG-Worldwide Integrate Design Doc and Existing Features (draft 1)
+RPG-openworld Integrate Design Doc and Existing Features (draft 1)
 
 Team: Nicole Avila, Carolina Calderon, Chanik Bryan Lee, Eddy Rose
 ----------------------------------------------------------------------------------------------------
+
+This document outlines specific structs and implementations that already exist in chiventure, and how the rpg-openworld team may incorporate them in our room/world **autogeneration** module and item **gather** module. It also suggests things that may be added (e.g. item classes) to maintain continuity while randomly generating rooms.
 
 Under our highest-layer module, autogeneration, we want a lower-level module that implements an autogeneration algorithm to create a new room based on a few parameters specifying things like level of difficulty, items in room, level of loot available, etc. 
 
