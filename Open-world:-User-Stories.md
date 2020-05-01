@@ -31,7 +31,7 @@
     + I know if I will need to engage in battle.
     + I know if there’s anything worth exploring in the room that will serve some purpose.
 
-7. As a user, I want my stats to remain consistent between rooms unless I increase/decrease my stats by engaging in an activity in that room so that:
+7. As a user, I want my stats (health, experience, strengths, and weaknesses) to remain consistent between rooms unless I increase/decrease my stats by engaging in an activity in that room so that:
     + Gameplay is more consistent (continuity).
     + I don’t cheat and boost my stats by entering/exiting a room multiple times and “retry” each activity.
 
@@ -46,3 +46,11 @@
 10. As a user, I want a room to incorporate at least one tool or additional mission that is not dependent on my original quest and maybe an object that does help me so that:
     + I have a purpose to explore each room: either to complete my original mission or to collect "bonus" items that make gameplay interesting.
     + Room set-up is not repeated too frequently by only carrying a limited number of objects.
+
+The open world feature interacts with several other project features (Battle Systems, WDL, and others). Here is how we envision this "crossover":
+- For Battle Systems features found in the open world:
+    + As a user, I want to gain health/experience points by performing certain actions in a room so that I can be stronger for my battles. (This point was already covered in the general user stories).
+    + As a user, I want to return to the beginning of the level if I die in battle so that I have to start the mission all over again. (Alternatively, I want to follow whatever outcome the Battle System teams decides on for users who die in battle to maintain continuity and cohesiveness in the game).
+
+- For WDL features found in the open world:
+    + As a user, I want to have support for different objects (i.e. potions) I find different rooms so that gameplay is not limited to the original world map. (Defer to what the WDL thinks is appropriate support for these objects).
