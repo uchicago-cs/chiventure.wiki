@@ -1,12 +1,21 @@
 Official SDL website: https://wiki.libsdl.org/FrontPage
 # Research
-1. Install the source code and configurations  to even use the SDL library 
 
-**_source code_** \nhttps://www.geeksforgeeks.org/add-graphics-h-c-library-gcc-compiler-linux/  //shows how to get the graphics.h library
-2. Need to figure out which APIs you want to use and which are compatible with pre-existing code.
-examples (these are similar to the window modules in the UI directory) 
--SDL_CreateWindow
--SDL_CreateWindowAndRenderer
--SDL_CreateWindowFrom
+SDL is used for low-level accessing of your keyboard, mouse, and other hardware features(graphics). For ex. If you want to make your mouse or keyboard move a character, SDL has an api that will use your mouse or keyboard input in a function. 
 
-checkout the window source code: https://github.com/uchicago-cs/chiventure/blob/master/src/ui/src/window.c
+SDL offers many different API categories and can be accessed with this link https://wiki.libsdl.org/APIByCategory. Thankfully, this saves you time and effort. 
+
+We seem to mostly need the **input events** and **video** apis.
+
+## How to use SDL 
+
+1. Install the source code and configurations to even use the SDL library https://wiki.libsdl.org/SourceCode
+2. Build and run the code https://wiki.libsdl.org/Installation
+
+
+## Things to do
+1.figure out which APIs you want to use and which are compatible with pre-existing code
+2. See if other libraries can be used with SDL to render a better UI.
+
+
+**** SDL can be used with the OpenGL API or Direct3D API for 3D graphics****
