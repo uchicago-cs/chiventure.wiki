@@ -96,4 +96,11 @@ Returns:
   * I don't think freeing `item` or `attribute_to_check` is necessary since `delete_all_rooms` should free them (again though if there's an error I suspect this would be a cause)
 ***
 ## Final Notes
-In progress
+* To use `end_conditions_met`, the headers of `do_item_action` and `do_item_item_action` would need to be changed so that it is passed an additional parameter: a context struct `chiventure_ctx_t *c` like that found as the first parameter of `do_path_action`
+  * A search via `get grep -n do_item_action` reveals that the only places in code that use this function are in:
+    1. `src/cli/src/operations.c:161` - the function that contains this line of code is itself passed a context struct, so updating the call would be simple
+    2. `tests/action_management/test_item_actions.c` - this would require creating a dummy context struct to pass along
+  * A search via `get grep -n do_item_item_action` reveals that the only places in code that use this function are in:
+    1. `src/cli/src/operations.c:231` - the function that contains this line of code is itself passed a context struct, so updating the call would be simple
+    2. `tests/action_management/test_item_item_actions.c` - again, this would require creating a dummy context struct to pass along
+* I don't have any other actual notes. This design is probably way more detailed than is actually necessary, but I wanted to get as many details ironed out as possible dangit.
