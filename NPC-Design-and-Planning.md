@@ -5,9 +5,26 @@
 This document will outline how existing interfaces of Chiventure will be used to create non-playable characters, and how new modules will be designed to implement and future-proof NPCs.
 ***
 ## Important Existing Interfaces
+#### game.h
+- game struct includes iteratable hash tables for players, rooms, and items
 
+#### item.h
+- item struct includes hash handle, string id, string short description, string long description, hash table of actions, and hash table of attributes
+- attribute struct includes hash handle, string id, tag, and value (union of types to be loaded from WDL/used by action management)
+
+#### player.h
+- player struct includes hash handle, string id, int level, int health, int xp, hash table of items inventory
 ***
-## New NPC Module
+## New NPC Module -- npc.h
+NPC struct should include:
+- hash handle
+- string id
+- dialogue tree hash table
+- item hash table inventory
+- int health
+Also considering:
+- item corpse (to be dropped when health <= 0)
+- enum category (hostile, friendly, merchant, etc)
 
 ***
 ## Integration of NPC Module
