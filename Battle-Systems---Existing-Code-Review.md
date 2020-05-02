@@ -11,5 +11,5 @@ Review by component:
 1. lasting effects from battle?
 * Actions
 1. moves or item usage
-*CLI
+* CLI
 1. ask for attack enemy with [item] support
