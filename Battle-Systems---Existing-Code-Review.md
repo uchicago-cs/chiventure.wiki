@@ -7,6 +7,7 @@ Review by component:
 1. Dev can specify whether they want battle in their world at all
 2. If so, allow them to enter custom moves, weapons , spells, etc 
 3. We will also have base attacks if they choose not to enter custom ones
+4. Overall, it seems that our ideas are mostly supported by WDL at the moment, thought we'd need to add the battle option 
 * Game-state
 1. lasting effects from battle?
 * Actions
