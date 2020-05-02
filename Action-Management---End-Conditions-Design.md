@@ -77,7 +77,23 @@ Returns:
   * I don't know if it matters whether this function is called before `delete_all_rooms` or after since both might be trying to free the same items - keep this in mind as a likely culprit if there's some nasty looking error from this area of the code
 ***
 ## Implementation Details
-In progress
+* `int add_end_condition_to_game(game_t *game, game_action_condition_t *end_condition)`:
+  * Check that `end_condition->item` exists using `HASH_FIND`
+    * If item does not exist, return `FAILURE`
+  * Check that the `end_condition->item` contains `end_condition->attribute_to_check`
+    * If this check fails, return `FAILURE`
+    * Get attribute key, use `get_attribute`, see if return value and original attribute point to same value/place in memory
+  * Set `end_condition->next` to `game->end_conditions`
+  * Set `game->end_conditions` to `end_condition`
+* `bool end_conditions_met(game_t *game)`
+  * If `game->end_conditions` is NULL return true
+  * Create new pointer `iterator` to `game->end_conditions`
+  * Loop while `iterator->next` is not NULL:
+    * if not `check_condition(iterator)` return false
+  * At this point, all conditions have been checked and confirmed to be their expected values - return true
+* `int delete_action_condition_llist(action_condition_list_t *head)`:
+  * For each node, free node
+  * I don't think freeing `item` or `attribute_to_check` is necessary since `delete_all_rooms` should free them (again though if there's an error I suspect this would be a cause)
 ***
 ## Final Notes
 In progress
