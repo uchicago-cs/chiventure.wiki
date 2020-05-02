@@ -23,6 +23,7 @@ NPC struct should include:
 - dialogue tree hash table
 - item hash table inventory
 - int health
+
 Also considering:
 - item corpse (to be dropped when health <= 0)
 - enum category (hostile, friendly, merchant, etc)
