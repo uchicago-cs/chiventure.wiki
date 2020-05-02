@@ -34,3 +34,14 @@ dialogue tree struct should include:
 ## Integration of NPC Module
 In progress
 ***
+## RPG-Battle Ideas
+#### ideas provided by the rpg-battle team including Sophie Veys and Celia Anderson
+- Hostile NPCs that can engage in battle
+- Weapons and spells that NPCs can have and use
+- NPC battle related stat
+  - XP
+  - HP/damage
+  - HP regenerating (heal)
+- Players should battle NPCs with similar battle stats
+- NPC death
+- NPC item drop post death
