@@ -1,4 +1,4 @@
-**5/2 rpg-battlesystems, playerstats, playerclass notes (Celia Anderson, Carlos Azpurna, Simren Kshetrapal, Sophie Veys)**
+**5/2 rpg-battlesystems, playerstats, playerclass notes (Celia Anderson, Carlos Azpurna, Simren Kshetrapal, Sophie Veys)*
 
 Overarching: player-class (and a lot of other teams) tell player-stat how class modifies their info → pass to battle-systems and that affects battle 
 Player Classes
