@@ -19,7 +19,6 @@ If they don’t exist, go as is
 
 
 **Notes from readme.md**
-
 Game State
 *can move room
 *player module
