@@ -32,7 +32,18 @@ Returns:
 
 A note to WDL: since `add_end_condition_to_game` requires the item referenced in `end_condition` to already be a part of game, end conditions should not be added to a game until after items have been added.
 ### How will end conditions be checked during a game?
-In progress
+* The following function (which would check if all end conditions have been met) would be added to game state's item module:
+
+`bool end_conditions_met(game_t *game)`
+
+Parameters:
+* `game` - the game to check the end conditions of
+
+Returns:
+* `true` if:
+   * all end conditions have attributes with their expected values
+   * no end conditions exist (end_conditions is NULL)
+* `false` if the attribute of at least one end condition does not match with its expected value
 ### How will end conditions be removed from a game?
 In progress
 ***
