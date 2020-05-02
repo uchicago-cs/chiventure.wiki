@@ -59,16 +59,19 @@ Returns:
 * `add_end_condition_to_game`
    * Used by WDL when loading games into chiventure
    * Note that this function must be used AFTER loading in items into a game
+   * While I go into detail in how the following functions are used, I am not doing that with this function. Determining how exactly `add_end_condition_to_game` will be utilized is a problem for WDL to work out. Since I am on the action management team and I will already be changing the code of game state to implement the functions, I or my team will likely be doing the work of integrating the other two functions into the code, so I went ahead and thought about how this can be done.
 * `end_conditions_met`
    * Used by action management in the `actionmanagement` module after an action is successfully completed to determine if the game is over
    * In `do_item_action` and `do_item_item_action`, in the `else` block that executes if the action is successfully carried out:
      * Use `sprintf` to add `game_act->success_str` to `string` (note that this code is already implemented)
-     * Check:
-       1. If the final room exists AND the current room is the final room and
-       2. `end_conditions_met` returns true
+     * Check if the final room exists AND the current room is the final room AND `end_conditions_met` returns true
        * If this test evaluates to true, append a congratulatory message (similar to that on line 168) to `string`
      * Set the value of `ret_string` to that of `string` (note that this code is already implemented)
      * Return `SUCCESS` (note that this code is already implemented)
+   * In `do_path_action`:
+     * Switch the placements of the `if (move == SUCCESS)` and `else if (move == FINAL_ROOM)` so that the check for the final room comes first
+     * Change the conditional statement `move == FINAL_ROOM` to `move == FINAL_ROOM && end_conditions_met(g)`
+     * Change the conditional statement `move == SUCCESS` to `move == SUCCESS || move == FINAL_ROOM`
 ***
 ## Implementation Details
 In progress
