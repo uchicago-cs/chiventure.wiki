@@ -38,7 +38,7 @@ In progress
 #### ideas provided by the rpg-battle team including Sophie Veys and Celia Anderson
 - Hostile NPCs that can engage in battle
 - Weapons and spells that NPCs can have and use
-- NPC battle related stat
+- NPC battle related stats
   - XP
   - HP/damage
   - HP regenerating (heal)
