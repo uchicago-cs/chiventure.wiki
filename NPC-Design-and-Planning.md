@@ -15,7 +15,8 @@ This document will outline how existing interfaces of Chiventure will be used to
 #### player.h
 - player struct includes hash handle, string id, int level, int health, int xp, hash table of items inventory
 ***
-## New NPC Module -- npc.h
+## New NPC Module
+#### npc.h
 NPC struct should include:
 - hash handle
 - string id
