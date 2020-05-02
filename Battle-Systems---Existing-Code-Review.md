@@ -2,10 +2,14 @@ Review of current code and how it relates to the future implementation of battle
 
 Review by component: 
 * Checkpointing
-    *Do we want to support reloading game mid-battle? 
+1. Do we want to support reloading game mid-battle? 
 * WDL
-    *Dev can specify whether they want battle in their world at all
-    *If so, allow them to enter custom moves,weapons,spells, etc 
-
+1. Dev can specify whether they want battle in their world at all
+2. If so, allow them to enter custom moves, weapons , spells, etc 
+3. We will also have base attacks if they choose not to enter custom ones
 * Game-state
+1. lasting effects from battle?
 * Actions
+1. moves or item usage
+*CLI
+1. ask for attack enemy with [item] support
