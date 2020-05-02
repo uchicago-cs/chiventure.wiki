@@ -55,7 +55,7 @@ Parameters:
 Returns:
 * `SUCCESS` always
 ***
-## Changes to Current Code Necessary
+## Utilizing this Mechanism
 * `add_end_condition_to_game`
    * Used by WDL when loading games into chiventure
    * Note that this function must be used AFTER loading in items into a game
@@ -72,6 +72,9 @@ Returns:
      * Switch the placements of the `if (move == SUCCESS)` and `else if (move == FINAL_ROOM)` so that the check for the final room comes first
      * Change the conditional statement `move == FINAL_ROOM` to `move == FINAL_ROOM && end_conditions_met(g)`
      * Change the conditional statement `move == SUCCESS` to `move == SUCCESS || move == FINAL_ROOM`
+* `delete_action_condition_llist`
+  * Used by game state in the `game_free` function found in the game module to free the `end_conditions` field of a game.
+  * I don't know if it matters whether this function is called before `delete_all_rooms` or after since both might be trying to free the same items - keep this in mind as a likely culprit if there's some nasty looking error from this area of the code
 ***
 ## Implementation Details
 In progress
