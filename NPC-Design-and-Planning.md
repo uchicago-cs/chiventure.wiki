@@ -28,7 +28,9 @@ Also considering:
 - item corpse (to be dropped when health <= 0)
 - enum category (hostile, friendly, merchant, etc)
 
+dialogue tree struct should include:
+- ?
 ***
 ## Integration of NPC Module
-
+In progress
 ***
