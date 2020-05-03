@@ -87,12 +87,12 @@ A candidate representation of custom actions is something similar to the example
       "sequence": [
       	{"block": "if", "params": "inventory has item_SPINACH"},
     	{"block": "set", "params": "obj_CHAIR flipped"},
-    	{"block": "say", "params": "'You pushed the chair. It flipped!''"},
+    	{"block": "say", "params": "'You pushed the chair. It flipped!'"},
     	{"block": "else", "params": ""},
     	{"block": "say", "params": "'Couldn't push the chair. Spinach needed.''"},
     	{"block": "endif", "params": ""},
-    	{"block": "say", "params": "This is printed regardless of push success."},
-        {"block": "lua", "params": "path/to/example.lua arg0 arg1 arg2 arg3"}
+    	{"block": "say", "params": "'This is printed regardless of push success.'"},
+        {"block": "lua", "params": "'path/to/example.lua' arg0 arg1 arg2 arg3"}
       ]
     }
 ```
