@@ -101,7 +101,14 @@ A candidate representation of custom actions is something similar to the example
 
 Using these custom actions, it should also be straightforward to implement battle systems, unless there is a dedicated "scene" for battles that the game and player must transition to.
 
+- **Global conditionals**
+
+Apart from the local conditionals that are part of an action sequence, there will also "global conditionals" that are checked constantly (practically speaking, on every new action the player or some entity makes). This will allow supporting global game end conditions such as ending the game with a win (or loss) when the player collects all required items, regardless of what order the player obtained them in. Apart from ending the game, this may also support other events and even custom actions in the future. 
+
+The spec for this is not yet decided; as of now it's dependent on what the Action Management and Custom Actions teams eventually support. However, it will probably be a separate dict entry in the JSON (alongside `ROOMS`, `OBJECTS`, etc).
+
 - **NPC dialog trees**:
+
 Each dialog line could have a unique ID and be represented by objects of the form:
 
 ```json
