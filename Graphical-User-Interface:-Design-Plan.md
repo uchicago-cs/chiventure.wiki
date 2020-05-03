@@ -3,15 +3,18 @@
 ## Current Room Interface:
 A static image for each room, with text box at the center, command/input line below the image. The static image for each room must be prompted on the command line.
 
-## Stylistic Choices for in-line text UI:
+## Design Plan for Future Updates: Ideas
+The following are design plan and features we wish to implement to enhance the UI
+### Stylistic Choices for in-line text UI:
 
 #### Example:
 
-<img src="https://cdn.arstechnica.net/wp-content/uploads/archive/01-11-2011/kings_quest_1.jpg" width="400" height="400">
-<img src="https://4.bp.blogspot.com/-Pssn-QD4T7U/XL9Mei4YDFI/AAAAAAAAprA/BKbpdUhYnN0xUUzf2YpWb_IcdQsiyxsFQCLcBGAs/s1600/p%252Bb4A%252B.png" width="575" height="400">
+<img src="https://cdn.arstechnica.net/wp-content/uploads/archive/01-11-2011/kings_quest_1.jpg" width="275" height="275">
+<img src="https://4.bp.blogspot.com/-Pssn-QD4T7U/XL9Mei4YDFI/AAAAAAAAprA/BKbpdUhYnN0xUUzf2YpWb_IcdQsiyxsFQCLcBGAs/s1600/p%252Bb4A%252B.png" width="350" height="275">
+
 * We have two options, we can have texts within the graphics and images or have them within the command line
 
-## Enhancing the 'Current Room' Interface:
+### Enhancing the 'Current Room' Interface:
 ### Idea 1:
 Map: An updated map in the top right/left corner. This could possibly be dymanic, being changed automatically without the user having to refresh when entering a new room. This would indicate objects, enemies or NPCs in the room after the user uses the command to search the room. 
 	
@@ -28,7 +31,7 @@ Player Stats (HP, etc.): Some space dedicated to displaying update player stats 
 
 (box at the top left that contains Charmander’s stats)
 
-## Battle/Interaction Interface: 
+### Battle/Interaction Interface: 
 A static image of the enemy the player is battling or the NPC the player is interacting with
 
 #### Example:
