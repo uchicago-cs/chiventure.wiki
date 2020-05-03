@@ -1,6 +1,7 @@
 # RPG-Battle System User Stories
 ### Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
 
+As a user...
 1. I want to choose to battle NPCs so that we can interact with them:
 2. I want to encounter random NPC battles so that the user can level up and be challenged:
 3. I want my items to affect the battles so that:
