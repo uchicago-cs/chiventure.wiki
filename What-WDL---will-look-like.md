@@ -97,7 +97,7 @@ A candidate representation of custom actions is something similar to the example
     }
 ```
 
-​There is also the possibility of supporting arguments to feed into action sequences (something like `"action": "act_PUSH <target>"`), but given that implementing that will be rather nontrivial, we will leave the decision of the spec for later.
+​This will also eventually support passing arguments into action sequences (something like `"action": "act_PUSH <target>"`) where the variable name "target" is referenced in block parameters within the sequence.
 
 Using these custom actions, it should also be straightforward to implement battle systems, unless there is a dedicated "scene" for battles that the game and player must transition to.
 
