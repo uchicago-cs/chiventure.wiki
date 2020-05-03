@@ -76,6 +76,7 @@ room.h has a room struct (room_t) for specifying the room, path struct (path_t) 
 ## Additional considerations after team meeting (5/2/2020): 
 * Want NPC inclusion with random room generation as well. Communication with the NPC team.
 * Want map view availability to make it easier for the user to keep track of newly-generated rooms.
+  * Connect with graphics team to discuss this.
 * Want item values to have a range (perhaps in accordance to the player-stat level?)
 * Look into a library that implements some sort of random functionality to generate a random item from a set of items.
 * Want items to be classified such that they are grouped into items based on type (e.g. item, loot, weapon) and value
