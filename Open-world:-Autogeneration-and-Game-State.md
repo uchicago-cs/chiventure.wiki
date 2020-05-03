@@ -1,5 +1,5 @@
 # RPG-openworld Integrate Design Doc and Existing Features
-**(draft 2)**
+**(draft 3)**
 
 ### Team: Nicole Avila, Carolina Calderon, Chanik Bryan Lee, Eddy Rose
 ----------------------------------------------------------------------------------------------------
@@ -72,3 +72,13 @@ room.h has a room struct (room_t) for specifying the room, path struct (path_t) 
          + This may make more sense than having items like flowers and books in the same room.
 * To what degree of randomness do we want in our autogeneration?
      + Of course, variation to this should be optional so that things like bosses or maybe “teleporting” to a different area of the map can be allowed.
+
+## Additional considerations after team meeting (5/2/2020): 
+* Want NPC inclusion with random room generation as well. Communication with the NPC team.
+* Want map view availability to make it easier for the user to keep track of newly-generated rooms.
+* Want item values to have a range (perhaps in accordance to the player-stat level?)
+* Look into a library that implements some sort of random functionality to generate a random item from a set of items.
+* Want items to be classified such that they are grouped into items based on type (e.g. item, loot, weapon) and value
+  * How will we classify them? A database? Hash table use? We considered creating item module by class, and using a the random library on each module independently. This way, we generate items "semi-randomly" (e.g. same class, but random items within each class).
+* Have a room generate with items that have values corresponding to the player level? (More valuable items with higher-level players, etc.)
+  * How can we make item classifications general enough to give game authors freedom for their game, but specific enough to be grouped based on type?
