@@ -1,36 +1,36 @@
 # Proposed Ideas for Graphical UI Design
 
 ## Current Room Interface:
-A static image for each room, with text box at the center, command/input line below the image
+A static image for each room, with text box at the center, command/input line below the image. The static image for each room must be prompted on the command line.
 
-Example:
+## Stylistic Choices for in-line text UI:
 
-![](https://cdn.arstechnica.net/wp-content/uploads/archive/01-11-2011/kings_quest_1.jpg)
+#### Example:
 
-Alternatively, we could leave out the text box and have all the text appear below the image
+<img src="https://cdn.arstechnica.net/wp-content/uploads/archive/01-11-2011/kings_quest_1.jpg" width="400" height="400">
+<img src="https://4.bp.blogspot.com/-Pssn-QD4T7U/XL9Mei4YDFI/AAAAAAAAprA/BKbpdUhYnN0xUUzf2YpWb_IcdQsiyxsFQCLcBGAs/s1600/p%252Bb4A%252B.png" width="575" height="400">
+* We have two options, we can have texts within the graphics and images or have them within the command line
 
-Example:
-
-![](https://4.bp.blogspot.com/-Pssn-QD4T7U/XL9Mei4YDFI/AAAAAAAAprA/BKbpdUhYnN0xUUzf2YpWb_IcdQsiyxsFQCLcBGAs/s1600/p%252Bb4A%252B.png)
-
-**Other ideas to potentially include on the “current room” interface:**
-
-1. Map: An updated map in the top right/left corner
+## Enhancing the 'Current Room' Interface:
+### Idea 1:
+Map: An updated map in the top right/left corner. This could possibly be dymanic, being changed automatically without the user having to refresh when entering a new room. This would indicate objects, enemies or NPCs in the room after the user uses the command to search the room. 
 	
-Example:
+#### Example:
 
-![](https://steamcdn-a.akamaihd.net/steam/apps/250900/ss_008a76bd0ab314c8140dd1a7ec61090c122d1779.1920x1080.jpg?t=1573181772)
+<img src="https://steamcdn-a.akamaihd.net/steam/apps/250900/ss_008a76bd0ab314c8140dd1a7ec61090c122d1779.1920x1080.jpg?t=1573181772" width="500" height="400">
 
-2. Player Stats (HP, etc.): Some space dedicated to displaying update player stats (if any team is specifically working on this feature)
+### Idea 2:
+Player Stats (HP, etc.): Some space dedicated to displaying update player stats (if any team is specifically working on this feature). The status could be prompted or dynamic depending on other features of the game.
 
-Example:
+#### Example:
 
-![](https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8f97bbf5-524e-4bc5-9783-83988f15e9c6/d6qmksf-5d4b0747-f8c2-4534-ad81-be1459d3c63b.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzhmOTdiYmY1LTUyNGUtNGJjNS05NzgzLTgzOTg4ZjE1ZTljNlwvZDZxbWtzZi01ZDRiMDc0Ny1mOGMyLTQ1MzQtYWQ4MS1iZTE0NTlkM2M2M2IucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0._8221-QRu0vkIbIrHj5dfYBGZOUfIHPG3__iQELkqLY)
+<img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8f97bbf5-524e-4bc5-9783-83988f15e9c6/d6qmksf-5d4b0747-f8c2-4534-ad81-be1459d3c63b.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzhmOTdiYmY1LTUyNGUtNGJjNS05NzgzLTgzOTg4ZjE1ZTljNlwvZDZxbWtzZi01ZDRiMDc0Ny1mOGMyLTQ1MzQtYWQ4MS1iZTE0NTlkM2M2M2IucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0._8221-QRu0vkIbIrHj5dfYBGZOUfIHPG3__iQELkqLY" width="500" height="400">
+
 (box at the top left that contains Charmander’s stats)
 
 ## Battle/Interaction Interface: 
 A static image of the enemy the player is battling or the NPC the player is interacting with
 
-Example:
+#### Example:
 
 ![](https://i.redd.it/g5m8ua80fqt21.png)
