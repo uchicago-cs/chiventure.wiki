@@ -32,7 +32,7 @@ OpenGL abstraction
 
 Raylib can be used for more advanced graphics with more options for custom made models, audio effects, custom backgrounds etc.
 
-## How To Use
+## How To Use Raylib
 Download from 
 https://raysan5.itch.io/raylib
 Can use this cheatsheet to see which functions are useful
