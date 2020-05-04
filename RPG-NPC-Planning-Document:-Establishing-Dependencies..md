@@ -2,12 +2,14 @@
 This documentation outlines the integration of rpg-specific npc functionalities into the current Chiventure framework. Additionally, we will outline overlaps and intrinsic dependencies between our team and other related teams specifically the rpg-battle team, the other npc-specific team, and potentially other teams depending on what rpg-features we hope to integrate.
 
 # Familiarization with Chiventure modules and opportunities for rpg-npc implementation
-### npc battle feature
+### NPC battle feature
 Aspects such as npc battle features would work closely with the wdl module to integrate the possibility of a battle object. Moreover, the actions module would need to be built upon to include battle actions. We may also integrate the possibility of saving and loading the current game state within a fight which would require work with the game_state module.
-### game.h: game struct includes iteratable hash tables for players, rooms, and items
-### item.h: item struct includes hash handle, string id, string short description, string long description, hash table of actions, and hash table of attributes
-attribute struct includes hash handle, string id, tag, and value (union of types to be loaded from WDL/used by action management)
-### player.h: player struct includes hash handle, string id, int level, int health, int xp, hash table of items inventory
+### game.h 
+Game struct includes iteratable hash tables for players, rooms, and items.
+### item.h
+Item struct includes hash handle, string id, string short description, string long description, hash table of actions, and hash table of attributes, attribute struct includes hash handle, string id, tag, and value (union of types to be loaded from WDL/used by action management).
+### player.h 
+Player struct includes hash handle, string id, int level, int health, int xp, hash table of items inventory.
 
 # Team Dependencies
 ### NPC Team
