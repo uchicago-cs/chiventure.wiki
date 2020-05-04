@@ -57,14 +57,16 @@ The item data structure is also extremely important in understanding actions in 
 * A hashtable of actions compatible with the item (hashtable of actions)
 * A hashtable of attributes possessed by the item (hashtable of attribute structs)
 
-`typedef struct item {
+```
+typedef struct item {
     UT_hash_handle hh; 
     char *item_id;
     char *short_desc;
     char *long_desc;
     game_action_hash_t *actions; //type: action
     attribute_hash_t *attributes; //type: attribute
-} item_t;`
+} item_t;
+```
 
 The most important things to understand about the item structure are that
 * Items “have” actions. Intuitively this is strange, but for an item to have an action, it simply means that it is valid for that action to be performed on the item
@@ -78,13 +80,15 @@ Attributes specify details about an item and features possessed by it. They are 
 
 The value of an attribute is implemented as a union, and thus the value of an attribute can be given by any of the following primitive datatypes:
 
-`typedef union attribute_value {
+```
+typedef union attribute_value {
     double double_val;
     char char_val;
     bool bool_val;
     char* str_val;
     int int_val;
-} attribute_value_t;`
+} attribute_value_t;
+```
 
 The attribute struct then contains the following:
 * A hash handle for lookup
@@ -92,12 +96,14 @@ The attribute struct then contains the following:
 * A tag indicating the datatype of the attribute value (enum)
 * The attribute value (union attribute_value)
 
-`typedef struct attribute {
+```
+typedef struct attribute {
     UT_hash_handle hh;
     char* attribute_key; // “primary key” to search for attribute
     enum attribute_tag attribute_tag;
     attribute_value_t attribute_value;
-} attribute_t;`
+} attribute_t;
+```
 
 ### Conditions
 
@@ -107,12 +113,14 @@ A condition is simply an attribute that must be possessed by a certain item in o
 * The attribute value that should be met (an attribute_value)
 * The next condition to be checked (a pointer to condition struct)
 
-`typedef struct game_action_condition{
+```
+typedef struct game_action_condition{
     item_t *item; //type: item
     attribute_t* attribute_to_check; //type: attribute
     attribute_value_t expected_value;
     struct game_action_condition *next;
-} game_action_condition_t;`
+} game_action_condition_t;
+```
 
 ### Effects
 
@@ -122,12 +130,14 @@ A valid action results in an effect. An effect simply changes a particular attri
 * The new attribute value (an attribute_value)
 * The next effect to be executed (a pointer to an effect struct)
 
-`typedef struct game_action_effect{
+```
+typedef struct game_action_effect{
     item_t *item; //type: item
     attribute_t* attribute_to_modify; //type: attribute
     attribute_value_t new_value;
     struct game_action_effect *next; 
-} game_action_effect_t;`
+} game_action_effect_t;
+```
 
 ### Summary
 
@@ -148,25 +158,30 @@ Action management executes different actions by classifying them into 3 types, w
 * Type 2 (action <path>): actions involving a path as opposed to an item
 * Type 3 (action <item> <item>): actions that use an item to act upon another item
 
-`// Each enum corresponds to a different "KIND" of action
+```
+// Each enum corresponds to a different "KIND" of action
 enum action_kind {
     ITEM = 1, // ACTION <item> i.e. Action Type 1
     PATH = 2, // ACTION <path i.e. Action Type 2
     ITEM_ITEM = 3 // ACTION <item> <item> i.e. Action Type 3
-};`
+};
+```
 
 This enumeration is then included in an action_type struct, which includes:
 * The name of the action (a string)
 * The type of action (enum action_kind)
 
-`typedef struct {
+```
+typedef struct {
     char *c_name; // e.g. "eat"
     enum action_kind kind; // e.g. KIND_1
-} action_type_t;`
+} action_type_t;
+```
 
 The current actions supported by chiventure with their corresponding kind are outlined in the following static array of action types from src/action_management/src/get_actions.c:
 
-`static action_type_t valid_actions[] =
+```
+static action_type_t valid_actions[] =
 {
     // KIND 1
     {"OPEN", ITEM},
@@ -183,7 +198,8 @@ The current actions supported by chiventure with their corresponding kind are ou
     // KIND 3
     {"USE", ITEM_ITEM},
     {"PUT", ITEM_ITEM}
-};`
+};
+```
 
 ### actionmanagement.h
 
@@ -194,12 +210,14 @@ The main takeaway from the action management functions is that the procedure of 
 
 These functions return 0 if the action was successful, and if not, they return the reason the action could not be executed using the encoding shown below (from actionmanagement.c). If the action is successful, the success string from the action struct is returned as an outparameter, and if the action fails, the failure string is returned as an outparameter.
 
-`#define WRONG_KIND (2)
+```
+#define WRONG_KIND (2)
 #define NOT_ALLOWED_DIRECT (3)
 #define NOT_ALLOWED_INDIRECT (4)
 #define NOT_ALLOWED_PATH (5)
 #define CONDITIONS_NOT_MET (6)
-#define EFFECT_NOT_APPLIED (7)`
+#define EFFECT_NOT_APPLIED (7)
+```
 
 ### Executing Actions of Type 1 and Type 3
 
@@ -228,7 +246,8 @@ Type 2 actions are obviously quite different from Types 1 and 3. Rather than act
 * The destination room (a pointer to the room struct)
 * The door item in the path which must be set to open (pointer to the item struct)
 
-`typedef struct path {
+```
+typedef struct path {
     UT_hash_handle hh;
     /* direction (north/south/etc) as key */
     char *direction; // *letter case matters*
@@ -236,7 +255,8 @@ Type 2 actions are obviously quite different from Types 1 and 3. Rather than act
     /* the door item in the path, which has to be
     open (attribute open is set true) to let through */
     item_t *through;
-} path_t;`
+} path_t;
+```
 
 room.h provides a function path_search, which takes in a direction and a destination room and returns a pointer to the corresponding path if it is valid. The function for executing actions of type 2 makes use of this function to validate that the given path is valid. We can now understand the procedure for executing actions of type 2:
 * Check that the action is of the correct type
