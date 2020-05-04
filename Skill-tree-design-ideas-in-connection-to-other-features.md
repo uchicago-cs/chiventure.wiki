@@ -2,13 +2,13 @@ This a list of planned RPG Features for Chiventure (excluding skill trees):
 
 Non-player characters (NPC)
 
-Battle System
+* Battle System
 
-Open World
+* Open World
 
-Player class
+* Player class
 
-Player race
+* Player race
 
 These are some ways in which our designs of skill trees could relate to other rpg features:
 
