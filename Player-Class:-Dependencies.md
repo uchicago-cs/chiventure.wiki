@@ -5,6 +5,7 @@ _**GOALS**_
 * Work with other teams to implement additional game functionality based on class, such as custom dialogue, custom NPC names, custom item usage, etc.
 
 _**CHIVENTURE DEPENDENCIES**_
+
 **Action Management:**
 * From action_structs.h: 
 * KIND 1 ACTIONS <item>: open, close, push, pull, turnon, turnoff, take/pick up, drop, consume/use/drink/eat
@@ -27,6 +28,7 @@ _* Takeaway: talk to WDL about how to vary actions based on class_
 * _Takeaway: If we want game developers to be able to create their own classes, need to interface between CLI → playerstat → game_state_
 
 FUTURE DEPENDENCIES
+
 **5/2 rpg-battlesystems, playerstat meeting**
 
 * **Overarching Structure of Dependencies:** player-class (and a lot of other teams) tell player-stat how class modifies their info → pass to battle-systems, they will take care of how stats affect battle
@@ -39,4 +41,4 @@ FUTURE DEPENDENCIES
 
 * _Takeaway: We need to tell them how actions need to be modified based on class_
 
-***Yet to be determined: NPC, custom dialogue**
+**Yet to be determined: NPC, custom dialogue**
