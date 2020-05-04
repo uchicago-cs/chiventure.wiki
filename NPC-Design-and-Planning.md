@@ -1,4 +1,4 @@
-# NPC Design and Planning
+# # # NPC Design and Planning
 #### team-npc: Lily Ehsani, Sadrac Camacho Guitierrez, Keith Heinz, Val Muhalia, Alex Sun
 *** 
 ## Introduction
@@ -24,12 +24,21 @@ NPC struct should include:
 - item hash table inventory
 - int health
 
+Code mockup:
+`typedef struct npc {
+    UT_hash_handle hh;
+    char *npc_id;
+    int health;
+    dialogue_tree_hash_t *dialogues;
+    item_hash_t *inventory;
+} npc_t;`
+
 Also considering:
 - item corpse (to be dropped when health <= 0)
 - enum category (hostile, friendly, merchant, etc)
 
 dialogue tree struct should include:
-- ?
+- 
 ***
 ## Integration of NPC Module
 In progress
