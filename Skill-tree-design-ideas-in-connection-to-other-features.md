@@ -1,4 +1,5 @@
-This a list of planned RPG Features for Chiventure (excluding skill trees):\n
+This a list of planned RPG Features for Chiventure (excluding skill trees):
+
 Non-player characters (NPC)
 Battle System
 Open World
