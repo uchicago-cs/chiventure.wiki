@@ -350,3 +350,5 @@ Attributes:
 Conditions
 * ASSOCIATED WITH: attribute
 * HAVE: expected values
+
+![](https://user-images.githubusercontent.com/14869099/80896044-258ba000-8cb8-11ea-8acd-c9f3e4e7e295.png)
