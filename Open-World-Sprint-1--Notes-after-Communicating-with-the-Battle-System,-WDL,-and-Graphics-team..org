@@ -1,6 +1,6 @@
 Below are the notes I took *after meeting with the WDL, Graphics, and Battle Systems team*. We discussed what we are planning to do that might involve us working together. 
 
-                                            * Battle Systems *
+                                             Battle Systems 
 
      1. Thinking about implementing a Pokemon game. 
          - Similarly, they will have the pokemon tournaments and quests.
@@ -17,13 +17,13 @@ Below are the notes I took *after meeting with the WDL, Graphics, and Battle Sys
                  - For instance, in terms of dying, they are considering whether to start the player back to the    beginning of the level.
    5.  Thinking about giving the player certain weakness and strengths
 
-                                              *Graphics *
+                                              Graphics 
    1. Plan to create a map to the top right corner
    2. Thinking about adding graphics similar to what is on the chiventure wiki page
    3. Thinking about how they want the graphics to look like. Do we want to have something two dimensional?
    Currently the graphics team is working on creating a design for the map. The team still has to reach out to other teams such as Battle Systems because (as I informed them) they plan to have a pokemon game-like set up. They aren’t really thinking that there will be too much interaction going on between our teams. 
 
-                                                * WDL*
+                                                 WDL
 
    1. WDL plans to look into libraries that might be useful for creating the files Open World and other RPG teams    need.
    2. WDL is planning to look further into what files that could be of use for saving and adding items into the rooms. 
