@@ -5,28 +5,28 @@ Based on our Proposed Ideas for Graphic Design, this document is intended to aid
 #### Intended Function: 
 <pre>Show an updated map in the corner which would indicate objects, enemies or NPCs in the room </pre>
 #### Modules Needed:
-<pre><strong> item.h </strong>: From item.h we can access item structs with item specific information
-<strong> game.h </strong>: From game.h we can access player structs with player specific information
+<pre><strong>item.h</strong>: From item.h we can access item structs with item specific information
+<strong>game.h</strong>: From game.h we can access player structs with player specific information
 </pre>
 
 ## Player Stats Functionality:
 #### Intended Function: 
 <pre> To display updates on the characters HP, name, and level </pre>
 #### Modules Needed:
-<pre><strong>player.h</strong>: From player.h we can access player with information including name, level, health and XP
+<pre><strong>player.h</strong>: From player.h we can access player information including name, level, health and XP
 </pre>
 
 ## Battle/Interactions Functionality:
 #### Intended Function: 
 <pre> To display interactions between NPCs</pre>
 #### Modules Needed:
-<pre><strong> npc.h </strong>: From npc.h we can access item structs with NPC specific information such as 
+<pre><strong>npc.h</strong>: From npc.h we can access item structs with NPC specific information such as 
 name, dialogue trees and other stats
 </pre>
 
 ## Pocket/Inventory Functionality:
 #### Intended Function: 
-<pre> To display items in the inventory or other items on the character </pre>
+<pre>To display items in the inventory or other items on the character </pre>
 #### Modules Needed:
 <pre><strong>player.h</strong>: From player.h we can access item structs with player information such as a hash 
 table of items in the inventory
