@@ -22,20 +22,21 @@ _* Takeaway: talk to WDL about how to vary actions based on class_
 * Takeaway: 
 * Likely, playerstat will be passing our info to game_state for health, game level  modification. Doublecheck this is happening.
 * Will need to ask Game State to include the additional characteristics we want in the player struct (but, then again, this might fall on playerstat)
-* CLI
-_* Takeaway: If we want game developers to be able to create their own classes, need to interface between CLI → playerstat → game_state_
+
+**CLI**
+* _Takeaway: If we want game developers to be able to create their own classes, need to interface between CLI → playerstat → game_state_
 
 FUTURE DEPENDENCIES
 **5/2 rpg-battlesystems, playerstat meeting**
 
 * **Overarching Structure of Dependencies:** player-class (and a lot of other teams) tell player-stat how class modifies their info → pass to battle-systems, they will take care of how stats affect battle
 
-_* Takeaway: We need to inform playerstat what characteristics we need represented, pass to them in an instance of their own struct → playerstat will send to battlesystems and they need to implement actions_
+* _Takeaway: We need to inform playerstat what characteristics we need represented, pass to them in an instance of their own struct → playerstat will send to battlesystems and they need to implement actions_
 
 **5/3 WDL meeting**
 * https://github.com/uchicago-cs/chiventure/wiki/What-WDL---will-look-like
 * Modifying so that it’s easier to create actions than before/so it’s generally easier to modify WDL than before 
 
-_* Takeaway: We need to tell them how actions need to be modified based on class_
+* _Takeaway: We need to tell them how actions need to be modified based on class_
 
 ***Yet to be determined: NPC, custom dialogue**
