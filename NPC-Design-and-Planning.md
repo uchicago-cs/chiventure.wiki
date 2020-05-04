@@ -1,9 +1,20 @@
 # NPC Design and Planning
 #### team-npc: Lily Ehsani, Sadrac Camacho Guitierrez, Keith Heinz, Val Muhalia, Alex Sun
-***
+
+
+
 ## Introduction
 This document will outline how existing interfaces of Chiventure will be used to create non-playable characters, and how new modules will be designed to implement and future-proof NPCs.
-***
+ * [Important Existing Interfaces](#important-existing-interfaces)
+ * [New NPC Module](#new-npc-module)
+ * [New Dialogue Tree Module](#new-dialogue-tree-module)
+ * [Dialogue Tree Implementation](#dialogue-tree-implementation)
+ * [Integration of NPC Module](#integration-of-NPC-module)
+ * [RPG-Battle Ideas](#rpg-battle-ideas)
+
+
+
+
 ## Important Existing Interfaces
 #### game.h
 - game struct includes iteratable hash tables for players, rooms, and items
@@ -14,7 +25,10 @@ This document will outline how existing interfaces of Chiventure will be used to
 
 #### player.h
 - player struct includes hash handle, string id, int level, int health, int xp, hash table of items inventory
-***
+
+
+
+
 ## New NPC Module
 #### npc.h
 NPC struct should include:
@@ -25,7 +39,7 @@ NPC struct should include:
 - int health
 
 Code mockup:
-``` C
+```C
 typedef struct npc {
     UT_hash_handle hh;
     char *npc_id;
@@ -39,19 +53,54 @@ Also considering:
 - item corpse (to be dropped when health <= 0)
 - enum category (hostile, friendly, merchant, etc)
 - See  https://docs.google.com/document/d/1g5NAXelgCi4JqmNQ2aAC_t-eAh8PnLgcUzSfG42Qmo4/edit?usp=sharing for more potential features
-***
+
+
+
+
 ## New Dialogue Tree Module
 #### Branching Dialogue
 See https://github.com/uchicago-cs/chiventure/issues/446
-#### Implementation
+#### Considerations
 From a coding perspective, dialogue trees are relatively simple to implement using functions (see https://github.com/uchicago-cs/chiventure/pull/470). This leads to the easy conclusion that a dialogue tree struct can consist of function pointers, and that the module can include functions to print text in different colors. However, the idea of functions and function pointers is complicated by the need to integrate WDL/WDL++ specification. We will have to work closely with the WDL/WDL++ team to coordinate what is possible/doable on their end as well as ours.
-***
+
+
+
+
+## Dialogue Tree Implementation
+#### Classic Tree
+One idea is a classic tree struct, with a root, left, middle, and right. It would look something like this:
+```C
+typedef struct dialog_tree {
+    char *root;
+    dialog_tree *left;
+    dialog_tree *middle;
+    dialog_tree *right;
+} dialog_tree_t;
+```
+This design would still require functions to iterate through it based on user input.
+#### Tree vs. Directed Graph
+See https://www.geeksforgeeks.org/difference-between-graph-and-tree/ for the difference between a graph and a tree. Basically (for our purposes), a node on a graph can have multiple parents, while a node on a tree cannot. This means that utilizing a directed graph structure will allow us to follow "Branching Dialogue" more closely, as we will be able to define multiple dialogue paths to the same end. Personally, I have much less experience working with graphs than trees, so this implementation will involve more research.
+#### Function Pointer Struct
+Another idea is a dialogue tree struct utilizing function pointers. I know that most of us do not have a lot of experience with function pointers in struct, but if I am understanding correctly, I envision the benefits to be as follows:
+- The struct would function as one collected location for all of the dialogue functions to sprout from
+- The functions can be more tailored based on the individual NPC or NPC type
+and the detriments to be:
+- Complicated implementation
+- Less polymorphic
+- Potentially harder to integrate with WDL/WDL++
+
+
+
+
 ## Integration of NPC Module
 #### game-state
 npc.c and npc.h would take the form of game-state modules listed above.
 #### WDL/WDL++
 Specifying an NPC should not be too difficult, as the struct is essentially a mix of components of items and players. The only issue I foresee is dialogue trees. As mentioned above, it is relatively simple to code dialogue trees using functions that print different text then call another function based on user input. It will be more of a challenge to program a framework for WDL/WDL++ specification of dialogue trees.
-***
+
+
+
+
 ## RPG-Battle Ideas
 #### ideas provided by the rpg-battle team including Sophie Veys and Celia Anderson
 - Hostile NPCs that can engage in battle
