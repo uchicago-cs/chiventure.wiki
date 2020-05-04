@@ -14,6 +14,8 @@ We seem to mostly need the **input events** and **video** apis.
 2. Build and run the code https://wiki.libsdl.org/Installation
 
 
+Tutorial : http://www.sdltutorials.com/
+
 ## Things to do
 1. figure out which APIs you want to use and which are compatible with pre-existing code
 2. See if other libraries can be used with SDL to render a better UI.
