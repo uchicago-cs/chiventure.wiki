@@ -11,6 +11,7 @@ lauxlib.h  -- is an auxiliary library of lua.h that provides a higher level of a
 lualib.h – another library that allows for the API interactions between C and Lua to take place.
 
 Structure of Lua
+
 There is a dynamic structure called lua_State which holds all arguments to functions in Lua. Typically, a pointer to this structure is passed as an argument to all functions inside Lua.
 
 ### Example Code Demonstrating this:
