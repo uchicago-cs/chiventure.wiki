@@ -7,6 +7,7 @@ Based on our Proposed Ideas for Graphic Design, this document is intended to aid
 #### Modules Needed:
 <pre><strong>item.h</strong>: From item.h we can access item structs with item specific information
 <strong>game.h</strong>: From game.h we can access player structs with player specific information
+<strong>path.h</strong>: From path.h we can access the paths between rooms to correctly construct the map
 </pre>
 
 ## Player Stats Functionality:
@@ -18,7 +19,7 @@ Based on our Proposed Ideas for Graphic Design, this document is intended to aid
 
 ## Battle/Interactions Functionality:
 #### Intended Function: 
-<pre> To display interactions between NPCs</pre>
+<pre> To display interactions between player and NPCs</pre>
 #### Modules Needed:
 <pre><strong>npc.h</strong>: From npc.h we can access item structs with NPC specific information such as 
        name, dialogue trees and other stats
