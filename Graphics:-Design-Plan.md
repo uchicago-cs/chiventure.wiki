@@ -50,3 +50,11 @@ A static screen that shows what the player is currently holding in their invento
 <p align="center">
 <img src="https://animalcrossingworld.com/wp-content/uploads/2020/02/animal-crossing-new-horizons-feb-direct-details-features-analysis-expanded-inventory-790x445.jpg" width="525" height="375">
 </p>
+
+<br><br>
+<br><br>
+<p align="center">
+Last Revision: 5/3/2020
+<br>
+Authors: Abby Herman and Xavier Valencia
+</p>
