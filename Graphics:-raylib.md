@@ -30,8 +30,6 @@ https://www.raylib.com/
 
 [raylib Cheatsheet](https://www.raylib.com/cheatsheet/cheatsheet.html)
 
-***
-
 # To do
 * Think about how to integrate this into chiventure (look into what the current graphics are, does this need to be built from the ground up or can it be added to the text based graphics?)
 * Discuss features such as text input, loading bars, fonts/text which could display information to the user
