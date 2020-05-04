@@ -2,17 +2,32 @@
 Based on our Proposed Ideas for Graphic Design, this document is intended to aid in the implementation of graphics and the implementation of proposed functionality that can be found in document [Graphics: Design Plan](https://github.com/uchicago-cs/chiventure/wiki/Graphics:-Design-Plan) which can be found on the wiki or by clicking the link
 
 ## Map Functionality: 
-#### Intended Function: Show an updated map in the corner (static or dynamic), would indicate objects, enemies or NPCs in the room
+#### Intended Function: 
+<pre> Show an updated map in the corner (static or dynamic), would indicate objects, enemies or NPCs in the room </pre>
 #### Modules Needed:
+<pre><strong> item.h </strong>: From item.h we can access item structs with item specific information
+<strong> game.h </strong>: From game.h we can access player structs with player specific information
+</pre>
 
 ## Player Stats Functionality:
-#### Intended Function: To display updates on the characters HP, inventory count or other features to be added later
+#### Intended Function: 
+<pre> To display updates on the characters HP, inventory count or other features to be added later </pre>
 #### Modules Needed:
+<pre><strong>player.h</strong>: From player.h we can access item structs with player stats including ID level, health and XP
+</pre>
 
 ## Battle/Interactions Functionality:
-#### Intended Function: To display interactions between NPCs
+#### Intended Function: 
+<pre> To display interactions between NPCs</pre>
 #### Modules Needed:
+<pre><strong> npc.h </strong>: From npc.h we can access item structs with NPC specific information such as ID, Dialogue trees and other stats
+</pre>
 
 ## Pocket/Inventory Functionality:
-#### Intended Function: To display items in the inventory or other items on the character
+#### Intended Function: 
+<pre> To display items in the inventory or other items on the character </pre>
 #### Modules Needed:
+<pre><strong>player.h</strong>: From player.h we can access item structs with player information such as a hash table of items in the inventory
+</pre>
+
+**<em> Information will need to be updated as modules change as well </em>**
