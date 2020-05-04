@@ -10,7 +10,7 @@ The current action management implementation referred to in this document can be
 
 action_management
 * include/action_management
-* * action_structs.h
+  * action_structs.h
 * * actionmanagement.h
 * src/action_management/src
 * * actionmanagement.c
