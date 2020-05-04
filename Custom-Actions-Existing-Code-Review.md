@@ -312,15 +312,19 @@ The lists of action conditions and action effects in a game_action is actually i
 Effects:
 * HAVE: attributes to modify (single)
 * ASSOCIATED WITH: item
+
 Actions:
 * HAVE: conditions (mult.)
 * HAVE: effects (mult.)
+
 Items:
 * HAVE: actions (mult.)
   * i.e. The actions that can “use” this item
 * HAVE: attributes (mult.)
+
 Attributes:
 * HAVE: values
+
 Conditions
 * ASSOCIATED WITH: attribute
 * HAVE: expected values
