@@ -110,3 +110,7 @@ Specifying an NPC should not be too difficult, as the struct is essentially a mi
 - Players should battle NPCs with similar battle stats
 - NPC death
 - NPC item drop post death
+
+
+For a different document revision of this Wiki:
+[Design Doc.pdf](https://github.com/uchicago-cs/chiventure/files/4576969/Design.Doc.pdf)
