@@ -240,3 +240,87 @@ room.h provides a function path_search, which takes in a direction and a destina
 * Check that the action is of the correct type
 * Check that the destination room and path exist (using path_search)
 * Move the player from to the destination (using move_room function from include/game-state/game.h)
+
+# Preliminary Analysis of Existing Action Management Code
+
+## Aims
+
+The purpose of the following analysis is to attempt to understand how the action management system currently works in chiventure with the intent of finding hooks to implement both action blocks and action sequences.
+
+## Relevant Files
+
+* action_management
+  * action_structs.h
+  * actionmanagement.h
+* game-state
+  * game_action.h
+  * item.h
+  * player.h
+
+Example game (See here for how functions are used):
+* src/sample_game.c
+
+## Code Walkthrough
+
+Note: There seems to be a weird split in structs between the action_management and game-state folders
+* Disregard this note--it was before I figured out that effects, attributes, and actions were actually owned by items and not the other way around
+
+Player “attribute” fields are primitive values, which are going to be a PITA to validate effect targets for
+
+When a verb (i.e. action) is applied to a noun (i.e. item), the item is searched for and then the following things are checked
+* Whether the action is associated with the item (i.e. the item HAS the action)
+* Whether those action’s conditions are met
+
+Restating the above, items contain the valid actions that can be performed upon/by them and their requirements/effects
+
+The attribute struct seems very flexible with regards to linking different systems (battle, RPG, etc.) together without tons of validation code--a shame it’s tucked away in items.h
+
+Actions are somewhat rigidly restricted to 3 types, though adding a new action to those three existing types is borderline trivial.
+* Type 2 (path) is somewhat rigid though--it’s fixed on not executing an effect but explicitly changing the player’s position to the given room (after validating it, of course)
+
+Though adding more actions than the already predefined ones would involve changing the valid_actions array in get_actions.c to be non-static (and also probably not an array)
+* While we’re at it, we might as well take that out of the code altogether and fit it into WDL
+* There’s no reason the predefined actions have to be fixed in the code
+
+It seems that action types (item, path, item-item) are not stored in the actual game_action struct itself, but in a hash table where type is returned after a lookup by game_action_t->action_name
+* This makes sense considering game_action_t are stored per item, implying duplicates across certain items and it’d be redundant to have an action_type field
+* Though this would make it much nicer for implementation >>
+
+The lists of action conditions and action effects in a game_action is actually initialized to NULL at first and added to as the WDL file is loaded
+
+## Questions and Research to do
+
+* Why is it that after getting supported actions via get_supported_actions pointers to specific actions used in add_action still need to be explicitly defined? Aren’t actions associated with items via their name rather than direct pointers?
+  * Same deal with attributes
+* Is search_supported_actions supposed to be in the action_management interface? It’s only defined in sample_game. Should it be?
+
+## Glaring Hurdles
+
+* Current effects only support modifying attributes, which a player currently does not have
+* Effects that use temporary variables (e.g. generating a random number to use in an action sequence) can store them in attributes, but they need some way to easily retrieve them for later deletion
+* Effects need a way to refer to “entity” objects (i.e. players, targets, etc.) as opposed to just items
+
+
+## Potential Ideas/Hooks
+
+* Abstract out player/entity primitive values to be full attribute structs
+* Develop a new struct that contains a list of effects and temporary attributes (some sort of action_sequence type of thing?)
+* Pseudo-inheritance by making a new entity struct that can either contain a player or a target? Need to think more on this
+
+## Summary of Struct Relationships
+
+Effects:
+* HAVE: attributes to modify (single)
+* ASSOCIATED WITH: item
+Actions:
+* HAVE: conditions (mult.)
+* HAVE: effects (mult.)
+Items:
+* HAVE: actions (mult.)
+  * i.e. The actions that can “use” this item
+* HAVE: attributes (mult.)
+Attributes:
+* HAVE: values
+Conditions
+* ASSOCIATED WITH: attribute
+* HAVE: expected values
