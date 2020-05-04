@@ -32,4 +32,6 @@ Based on our Proposed Ideas for Graphic Design, this document is intended to aid
           table of items in the inventory
 </pre>
 
-**<em> Information will need to be updated as modules change as well </em>**
+<br><br>
+<br><br>
+<p align="center"><strong><em> Information will need to be updated as modules change as well </em></strong></p>
