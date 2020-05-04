@@ -11,7 +11,7 @@ Based on our Proposed Ideas for Graphic Design, this document is intended to aid
 
 ## Player Stats Functionality:
 #### Intended Function: 
-<pre> To display updates on the characters HP, name, and level </pre>
+<pre>To display updates on the characters HP, name, and level </pre>
 #### Modules Needed:
 <pre><strong>player.h</strong>: From player.h we can access player information including name, level, health and XP
 </pre>
@@ -21,7 +21,7 @@ Based on our Proposed Ideas for Graphic Design, this document is intended to aid
 <pre> To display interactions between NPCs</pre>
 #### Modules Needed:
 <pre><strong>npc.h</strong>: From npc.h we can access item structs with NPC specific information such as 
-name, dialogue trees and other stats
+          name, dialogue trees and other stats
 </pre>
 
 ## Pocket/Inventory Functionality:
@@ -29,7 +29,7 @@ name, dialogue trees and other stats
 <pre>To display items in the inventory or other items on the character </pre>
 #### Modules Needed:
 <pre><strong>player.h</strong>: From player.h we can access item structs with player information such as a hash 
-table of items in the inventory
+          table of items in the inventory
 </pre>
 
 **<em> Information will need to be updated as modules change as well </em>**
