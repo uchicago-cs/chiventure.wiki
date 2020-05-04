@@ -21,7 +21,7 @@ Based on our Proposed Ideas for Graphic Design, this document is intended to aid
 <pre> To display interactions between NPCs</pre>
 #### Modules Needed:
 <pre><strong>npc.h</strong>: From npc.h we can access item structs with NPC specific information such as 
-          name, dialogue trees and other stats
+       name, dialogue trees and other stats
 </pre>
 
 ## Pocket/Inventory Functionality:
