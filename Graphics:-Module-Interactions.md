@@ -35,4 +35,10 @@ Based on our Proposed Ideas for Graphic Design, this document is intended to aid
 
 <br><br>
 <br><br>
-<p align="center"><strong><em> Information will need to be updated as modules change as well </em></strong></p>
+<p align="center">
+Last Revision: 5/3/2020
+<br>
+Authors: Xavier Valencia and Abby Herman
+<br><br>
+<strong><em> Information will need to be updated as modules change as well </em></strong>
+</p>
