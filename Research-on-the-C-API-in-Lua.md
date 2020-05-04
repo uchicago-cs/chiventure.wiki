@@ -88,4 +88,12 @@ lua_setglobal(/*number of arguments */, "global_variable");
 
 The C function can now be executed inside a Lua program after having been stored in a global variable. 
 
+
+Error Handling:
+
+Unlike other languages Lua can be used with such as Java & C++, C does not have an exception handling mechanism. Lua thus used "setjmp" from C, which offers a similar facility. Since all structures are dynamic in Lua, meaning that they grow as needed, there is a chance of memory failure occuring. Instead of using error codes to signal an error, Lua uses exceptions to signal these errors. This means that API functions may throw an error instead of returning a value 
+When we write library code (that is, C functions to be called from Lua), the use of long jumps is almost as convenient as a real exception-handling facility, because Lua catches any occasional error. When we write application code (that is, C code that calls Lua), however, we must provide a way to catch those errors.
+
+
+
 Source: https://www.lua.org/pil/24.1.html  (LUA Website for the C API)
