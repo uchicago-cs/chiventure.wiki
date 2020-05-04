@@ -1,4 +1,4 @@
-# Team Action Management - Item Prerequisites
+# Team Action Management - Inventory Item Prerequisites
 ## Introduction
 Currently, action conditions are checked only by matching item attributes to a condition's attribute; if they match, then the action is performed. A new condition that checks the player's inventory for a certain item will be added to the possible conditions. Since it is possible to have this kind of action prerequisite for all forms of actions, including path actions, game-state's conditions would likely be changed the most to keep abstraction. Also, since conditions are only in game-state's item module, a rework must be done to do_path_action because it currently does not check any prerequisites (see issue #453).
 
