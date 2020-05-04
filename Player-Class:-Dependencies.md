@@ -27,7 +27,7 @@ _* Takeaway: talk to WDL about how to vary actions based on class_
 **CLI**
 * _Takeaway: If we want game developers to be able to create their own classes, need to interface between CLI → playerstat → game_state_
 
-FUTURE DEPENDENCIES
+_**FUTURE DEPENDENCIES**_
 
 **5/2 rpg-battlesystems, playerstat meeting**
 
