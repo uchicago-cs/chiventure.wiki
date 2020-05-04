@@ -31,3 +31,7 @@ Player class is extremely interrelated with player skill tree, with player class
 Player race:
 
 Player race could also affect the skill tree, but likely to a lesser extent than player class. Returning to World of Warcraft, player race awards the player use of a racial ability. For example, in WoW Orcs have access to the ability Blood Fury. 
+
+Player stats:
+
+In World of Warcraft, abilities that do not require user activation but passively affect player stats are called passives. If passives are implemented in the skill tree design, they could potentially affect player stats.
