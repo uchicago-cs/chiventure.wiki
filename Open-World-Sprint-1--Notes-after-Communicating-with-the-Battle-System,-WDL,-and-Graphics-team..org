@@ -27,4 +27,6 @@ Below are the notes I took *after meeting with the WDL, Graphics, and Battle Sys
 
    1. WDL plans to look into libraries that might be useful for creating the files Open World and other RPG teams    need.
    2. WDL is planning to look further into what files that could be of use for saving and adding items into the rooms. 
+     
+
      Discussed support for rooms and items for those actions. Currently WDL has it so that there is a room and certain actions for certain items. However, there’s currently no support for distinguishing level description. In other words, a player can go to any room no matter their level in the game. After mentioning the implementation of weapons and potions, they considered adding these into the WDL++  file and having them as special items. Moreover, they are now thinking about creating a player definition in WDL ++  because there’s currently nothing that tells the specific status (in terms of health and level) within the game.Currently WDL has it so that there is a room and certain actions for certain items. However, there’s currently no support for distinguishing level description. In other words, a player can go to any room no matter their level in the game. 
