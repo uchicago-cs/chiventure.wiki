@@ -2,7 +2,7 @@
 
 
 ## Introduction
-This document will outline how existing interfaces of Chiventure will be used to create non-playable characters, and how new modules will be designed to implement and future-proof NPCs.
+This document will outline how existing interfaces of Chiventure will be used to create non-playable characters, and how new modules will be designed to implement and future-proof NPCs. For a more in
  * [Important Existing Interfaces](#important-existing-interfaces)
  * [New NPC Module](#new-npc-module)
  * [New Dialogue Tree Module](#new-dialogue-tree-module)
