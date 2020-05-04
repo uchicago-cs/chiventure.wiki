@@ -4,6 +4,7 @@ _**GOALS**_
 * Work with rpg-battle team to implement specific combat statistics / effects for different classes
 * Work with other teams to implement additional game functionality based on class, such as custom dialogue, custom NPC names, custom item usage, etc.
 
+
 _**CHIVENTURE DEPENDENCIES**_
 
 **Action Management:**
@@ -26,6 +27,7 @@ _* Takeaway: talk to WDL about how to vary actions based on class_
 
 **CLI**
 * _Takeaway: If we want game developers to be able to create their own classes, need to interface between CLI → playerstat → game_state_
+
 
 _**FUTURE DEPENDENCIES**_
 
