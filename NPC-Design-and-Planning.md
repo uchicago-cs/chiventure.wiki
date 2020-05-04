@@ -1,6 +1,4 @@
-# NPC Design and Planning
 #### team-npc: Lily Ehsani, Sadrac Camacho Guitierrez, Keith Heinz, Val Muhalia, Alex Sun
-
 
 
 ## Introduction
