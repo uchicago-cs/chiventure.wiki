@@ -148,6 +148,8 @@ As for the NPCs themselves, they will probably be defined and put into rooms the
 
 When the need for human-readability is taken away, JSON can be used as an easy-to-parse way to represent structured data. It seems that this will work fine for most of our needs with representing a game instance.
 
+As for documentation, through trying out test games and making them in the old WDL, we've found that the documentation for the old WDL was lacking and had some conflicting directions; namely, confusion over what syntax to use for string literals in YAML, as well as undocumented features being scattered across existing .wdl files (which may or may not have only been wishlisted features that were put in the wdl early for good measure). We'll aim to improve on this as we document and design our new WDL++.
+
 ## Implementation details
 
 TBD.
