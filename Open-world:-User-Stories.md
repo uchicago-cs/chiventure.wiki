@@ -47,10 +47,13 @@
     + I have a purpose to explore each room: either to complete my original mission or to collect "bonus" items that make gameplay interesting.
     + Room set-up is not repeated too frequently by only carrying a limited number of objects.
 
-The open world feature interacts with several other project features (Battle Systems, WDL, and others). Here is how we envision this "crossover":
+The open world feature interacts with several other project features (Battle Systems, WDL, and Graphics). Here is how we envision this "crossover":
 - For Battle Systems features found in the open world:
     + As a user, I want to gain health/experience points by performing certain actions in a room so that I can be stronger for my battles. (This point was already covered in the general user stories).
     + As a user, I want to return to the beginning of the level if I die in battle so that I have to start the mission all over again. (Alternatively, I want to follow whatever outcome the Battle System teams decides on for users who die in battle to maintain continuity and cohesiveness in the game).
 
-- For WDL features found in the open world:
-    + As a user, I want to have support for different objects (i.e. potions) I find different rooms so that gameplay is not limited to the original world map. (Defer to what the WDL thinks is appropriate support for these objects).
+- For WDL features and the open world:
+    + As a user, I want to have support for different objects (i.e. potions) I find different rooms so that game play is not limited to the original world map. (Defer to what the WDL thinks is appropriate support for these objects).
+
+- For Graphics and the open world:
+    + As a user, I want a map that accurately represents connections and paths between rooms of the open world to make navigation easier. (From the Graphics' team perspective, there will not be much overlap between our teams, other than the Open World team providing them with sufficient information to make a map ... but this could easily be deferred to WDL).
