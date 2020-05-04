@@ -1,6 +1,6 @@
-#`` NPC Design and Planning
+# NPC Design and Planning
 #### team-npc: Lily Ehsani, Sadrac Camacho Guitierrez, Keith Heinz, Val Muhalia, Alex Sun
-*** 
+***
 ## Introduction
 This document will outline how existing interfaces of Chiventure will be used to create non-playable characters, and how new modules will be designed to implement and future-proof NPCs.
 ***
@@ -38,12 +38,19 @@ typedef struct npc {
 Also considering:
 - item corpse (to be dropped when health <= 0)
 - enum category (hostile, friendly, merchant, etc)
-
-dialogue tree struct should include:
-- 
+- See  https://docs.google.com/document/d/1g5NAXelgCi4JqmNQ2aAC_t-eAh8PnLgcUzSfG42Qmo4/edit?usp=sharing for more potential features
+***
+## New Dialogue Tree Module
+#### Branching Dialogue
+See https://github.com/uchicago-cs/chiventure/issues/446
+#### Implementation
+From a coding perspective, dialogue trees are relatively simple to implement using functions (see https://github.com/uchicago-cs/chiventure/pull/470). This leads to the easy conclusion that a dialogue tree struct can consist of function pointers, and that the module can include functions to print text in different colors. However, the idea of functions and function pointers is complicated by the need to integrate WDL/WDL++ specification. We will have to work closely with the WDL/WDL++ team to coordinate what is possible/doable on their end as well as ours.
 ***
 ## Integration of NPC Module
-In progress
+#### game-state
+npc.c and npc.h would take the form of game-state modules listed above.
+#### WDL/WDL++
+Specifying an NPC should not be too difficult, as the struct is essentially a mix of components of items and players. The only issue I foresee is dialogue trees. As mentioned above, it is relatively simple to code dialogue trees using functions that print different text then call another function based on user input. It will be more of a challenge to program a framework for WDL/WDL++ specification of dialogue trees.
 ***
 ## RPG-Battle Ideas
 #### ideas provided by the rpg-battle team including Sophie Veys and Celia Anderson
