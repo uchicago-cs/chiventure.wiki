@@ -6,7 +6,7 @@ Player class
 Player race
 These are some ways in which our designs of skill trees could relate to other rpg features:
 Non-player characters:
-	A potential integration between skill trees and npcs is allowing for the possibility for NPCs to award player skills. This is done today in World of Warcraft, where completion of certain quests (starting and ending with npc interaction) can award the player Azerite Essences (a form of combat abilities). Furthermore, npc interaction in World of Warcraft allows players to upgrade these abilities as well.
+        A potential integration between skill trees and npcs is allowing for the possibility for NPCs to award player skills. This is done today in World of Warcraft, where completion of certain quests (starting and ending with npc interaction) can award the player Azerite Essences (a form of combat abilities). Furthermore, npc interaction in World of Warcraft allows players to upgrade these abilities as well.
 Battle system:
 	To improve the combat experience in Chiventure, it is plausible that the inclusion of combat-related skills be present in the skill trees. While it is possible to do combat solely with weaponry and not player skills (counter strike go, or other first person shooters come to mind), the text-based nature of Chiventure suggests that player skills would improve the user experience.
 Open World:
