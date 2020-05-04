@@ -35,21 +35,16 @@ An action is currently constituted by the following information:
 * A string to return if action is successful
 * A string to return if action fails
 
-`typedef struct game_action {
-    
+```
+typedef struct game_action {
     UT_hash_handle hh;
-    
     char* action_name; //consider this the “primary key” used to search for this action
-    
     action_condition_list_t *conditions; //type: game_action_condition
-    
     action_effect_list_t *effects; //type: game_action_effect
-    
-    char* success_str;
-    
+    char* success_str; 
     char* fail_str;
-
-} game_action_t;`
+} game_action_t;
+```
 
 We will attempt to further decompose this game_action structure in order to develop a complete understanding of how actions are defined and start to get a sense of how the representation supports the necessary functionality.
 
