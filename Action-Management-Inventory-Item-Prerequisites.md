@@ -28,6 +28,9 @@ Currently, action conditions are checked only by matching item attributes to a c
 
 ****game-state game_action****
 * Rewrite `check_condition` to determine whether the condition is attribute or inventory, and then include the necessary logic for testing if the item exists in the inventory through the player's `item_in_inventory` function
+* Add functions to construct each type of condition and add them to the action condition linkedlist
+* `condition_new` and `add_action_condition` should be updated to reflect the new condition types
+  * Must decide on whether to add new functions or abstract each function further
 
 ****action_management actionmanagement****
 * `do_path_action` will check for conditions and possibly return `CONDITIONS_NOT_MET`
