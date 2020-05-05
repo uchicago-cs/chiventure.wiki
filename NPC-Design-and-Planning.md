@@ -48,11 +48,10 @@ typedef struct npc {
 ```
 
 Also considering:
-- item corpse (to be dropped when health <= 0)
-- enum category (hostile, friendly, merchant, etc)
-- See  https://docs.google.com/document/d/1g5NAXelgCi4JqmNQ2aAC_t-eAh8PnLgcUzSfG42Qmo4/edit?usp=sharing for more potential features
-
--See https://docs.google.com/document/d/1Spzbc8UwZFTfwSKW1F6798EveGqcn-vX-kmCl5YR6pU/edit?usp=sharing on dialogue trees strategies used by other games.
+ - item corpse (to be dropped when health <= 0)
+ - enum category (hostile, friendly, merchant, etc)
+  - See  https://docs.google.com/document/d/1g5NAXelgCi4JqmNQ2aAC_t-eAh8PnLgcUzSfG42Qmo4/edit?usp=sharing for more potential features
+  -See https://docs.google.com/document/d/1Spzbc8UwZFTfwSKW1F6798EveGqcn-vX-kmCl5YR6pU/edit?usp=sharing on dialogue trees strategies used by other games.
 
 
 
