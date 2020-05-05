@@ -28,7 +28,7 @@ This document will outline how existing interfaces of Chiventure will be used to
 
 
 ## New NPC Module
-#### npc.h
+#### npc_t struct
 NPC struct should include:
 - hash handle
 - string id
@@ -50,15 +50,18 @@ typedef struct npc {
 Also considering:
  - item corpse (to be dropped when health <= 0)
  - enum category (hostile, friendly, merchant, etc)
-  - See  https://docs.google.com/document/d/1g5NAXelgCi4JqmNQ2aAC_t-eAh8PnLgcUzSfG42Qmo4/edit?usp=sharing for more potential features
+ - See  https://docs.google.com/document/d/1g5NAXelgCi4JqmNQ2aAC_t-eAh8PnLgcUzSfG42Qmo4/edit?usp=sharing for more potential features
 
--See https://docs.google.com/document/d/1Spzbc8UwZFTfwSKW1F6798EveGqcn-vX-kmCl5YR6pU/edit?usp=sharing on dialogue trees strategies used by other games.
-
-
+#### npc_t functions
+ - npc_new
+ - npc_init
+ - npc_free
+ - get_health and change_health (borrow from player.h?)
+ - get_inventory (borrow from player.h?)
 
 ## New Dialogue Tree Module
 #### Branching Dialogue
-See https://github.com/uchicago-cs/chiventure/issues/446
+See https://github.com/uchicago-cs/chiventure/issues/446, https://docs.google.com/document/d/1Spzbc8UwZFTfwSKW1F6798EveGqcn-vX-kmCl5YR6pU/edit?usp=sharing
 #### Considerations
 From a coding perspective, dialogue trees are relatively simple to implement using functions (see https://github.com/uchicago-cs/chiventure/pull/470). This leads to the easy conclusion that a dialogue tree struct can consist of function pointers, and that the module can include functions to print text in different colors. However, the idea of functions and function pointers is complicated by the need to integrate WDL/WDL++ specification. We will have to work closely with the WDL/WDL++ team to coordinate what is possible/doable on their end as well as ours.
 
