@@ -14,4 +14,23 @@ Currently, the RPG teams' goals include:
 
 (Taken from the [Feature Wishlist](https://github.com/uchicago-cs/chiventure/wiki/Feature-Wishlist))
 
-All of these would require some basic implementation of a player, not to mention potential future features like multiplayer support.
+All of these would require a basic integration of a player into WDL, not to mention potential future features, like multiplayer support.
+
+# Current support
+### game-state
+In game state, there does exist a player module. A player is currently defined as:
+
+```C
+/* A player in game */
+typedef struct player {
+    /* hh is used for hashtable, as provided in uthash.h*/
+    UT_hash_handle hh;
+    char *player_id;
+    int level;
+    int health;
+    int xp;
+    item_hash_t *inventory;
+} player_t;
+```
+
+(from [player.h](https://github.com/uchicago-cs/chiventure/blob/master/include/game-state/player.h))
