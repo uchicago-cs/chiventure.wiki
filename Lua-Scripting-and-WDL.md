@@ -53,19 +53,19 @@ lua_State *LoadLua (char *filename) {
     return L;  
 }  
 
-// This function goes into lua, find the function that we want Lua to operate, pass in the objects or data we want 
-// Lua to operate on, and return the data that that Lua function changes 
-// This is just a very high-level view to see how WDL++ parsing can work to produce arguments for this 
-// runLuaFunction
-// Eventually, if we want Lua to change different things about the game (action, items, dialogue), we would have // to think more about what data from the game we want to pass to Lua
-void* runLuaFunction (char *filename, char* functionname, void* userdata) {  
-    Lua *L = malloc(sizeof (Lua));  
-    Lua->L = LoadLua (filename);  
-    lua_getglobal(Lua->L, "functionname");  // push the function on top of Lua stack
-    lua_pushuserdata (Lua->L, userdata);  // push userdata on top of Lua stack
-    lua_call (Lua->L, int numArguments, int numReturnValues);  // call the function
-    return lua_touserdata (Lua->L, int stackLocation);  // extract the data off Lua stack
-}  
+// This function goes into lua, find the function that we want Lua to operate, pass in the objects or data we want    
+// Lua to operate on, and return the data that that Lua function changes   
+// This is just a very high-level view to see how WDL++ parsing can work to produce arguments for this    
+// runLuaFunction   
+// Eventually, if we want Lua to change different things about the game (action, items, dialogue), we would have    // to think more about what data from the game we want to pass to Lua   
+void* runLuaFunction (char *filename, char* functionname, void* userdata) {     
+    Lua *L = malloc(sizeof (Lua));     
+    Lua->L = LoadLua (filename);     
+    lua_getglobal(Lua->L, "functionname");  // push the function on top of Lua stack   
+    lua_pushuserdata (Lua->L, userdata);  // push userdata on top of Lua stack   
+    lua_call (Lua->L, int numArguments, int numReturnValues);  // call the function   
+    return lua_touserdata (Lua->L, int stackLocation);  // extract the data off Lua stack   
+}     
 
 In accordance to WDL++ team’s visualisation of how Lua scripting could work in sequence action chaining:   
 {"block": "lua", "params": "'path/to/example.lua' arg0 arg1 arg2 arg3"}  
