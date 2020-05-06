@@ -38,12 +38,12 @@ To use Lua, we can have a C module that deals with loading and running Lua scrip
 #include "lua.h"  
 #include "lualib.h"  
 
-// A struct that holds lua_State, which is like a stack. All data exchange from Lua to C and from C to Lua occurs //through this stack
-typedef struct _lua_state {  
+// A struct that holds lua_State, which is like a stack. All data exchange from Lua to C and from C to Lua occurs    //through this stack   
+>typedef struct _lua_state {  
     lua_State *L;  
 } Lua  
 
-// This function loads the lua_State from lua file
+// This function loads the lua_State from lua file   
 lua_State *LoadLua (char *filename) {  
     lua_State *L = luaL_newstate();  
     luaL_openlibs(L);  
@@ -58,7 +58,8 @@ lua_State *LoadLua (char *filename) {
 // This is just a very high-level view to see how WDL++ parsing can work to produce arguments for this    
 // runLuaFunction   
 // Eventually, if we want Lua to change different things about the game (action, items, dialogue), we would have    // to think more about what data from the game we want to pass to Lua   
-void* runLuaFunction (char *filename, char* functionname, void* userdata) {     
+
+>void* runLuaFunction (char *filename, char* functionname, void* userdata) {     
     Lua *L = malloc(sizeof (Lua));     
     Lua->L = LoadLua (filename);     
     lua_getglobal(Lua->L, "functionname");  // push the function on top of Lua stack   
