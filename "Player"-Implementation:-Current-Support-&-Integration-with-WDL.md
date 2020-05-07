@@ -40,5 +40,7 @@ The `player` module contains all the necessary functions to initialize and updat
 ### wdl/wdl++
 In the example files thus far, operations involving a player have not been used. The `parse` module does have an `extract_objects` function that: "extracts the a list of objects associated with an attribute of the primary object; used to get a list of rooms, items, and players." However, there is no load module associated with the player struct.
 
+
 # Thoughts & Conclusion
-After discussion with the WDL/WDL++ team, it seems better suited for our future design to have different action objects trigger player struct updates, in which case the action management team seems to be a good choice
+For delineating specific attributes and/or updating the player struct, it makes more sense for other teams (e.g. action management) to take the lead.
+In terms of representing a player in WDL++, the WDL team has tentatively decided to categorize a player as a sort of "special object." More discussion is needed to fully flesh out details, but it will be a part of WDL++.
