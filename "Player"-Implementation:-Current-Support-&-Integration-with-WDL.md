@@ -1,4 +1,4 @@
-Written in response to [Issue #486](https://github.com/uchicago-cs/chiventure/issues/486) to discuss the lack of a "player" in the current implementation of chiventure. This document will outline the feasibility of integrating a player into the current chiventure, and will be used in thinking about how WDL++ might integrate these capabilities.
+Written in response to [Issue #486](https://github.com/uchicago-cs/chiventure/issues/486) to discuss the lack of a "player" in the current implementation of chiventure. This document will outline the feasibility of integrating a player into the current chiventure, and will be used in thinking about if/how WDL++ should integrate these capabilities.
 
 ## Why is having a player important?
 
@@ -34,3 +34,11 @@ typedef struct player {
 ```
 
 (from [player.h](https://github.com/uchicago-cs/chiventure/blob/master/include/game-state/player.h))
+
+The `player` module contains all the necessary functions to initialize and update the struct.
+
+### wdl/wdl++
+In the example files thus far, operations involving a player have not been used. The `parse` module does have an `extract_objects` function that: "extracts the a list of objects associated with an attribute of the primary object; used to get a list of rooms, items, and players." However, there is no load module associated with the player struct.
+
+# Thoughts & Conclusion
+After discussion with the WDL/WDL++ team, it seems better suited for our future design to have different action objects trigger player struct updates, in which case the action management team seems to be a good choice
