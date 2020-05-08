@@ -1,0 +1,56 @@
+# RPG Battle Systems Design
+Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
+ 
+*** 
+
+(5/8/20 Meeting)
+
+* Battle Flow Module - controls overarching logic of the battle, does player/enemy turns
+  * Battle State- tracks the things in the battle, provides a bunch structs to hold battle info
+  * Holds new/init/free, other convenience functions
+  * Battle struct- maybe?
+    * Character- has function pointers
+       * Items
+       * Status effects
+       * Stats- link to stats module
+       * Moves
+         * Metadata
+             * Name
+             * Description for hit/miss
+         * Attack stuff
+             * Damage of move (maybe negative corresponds to healing)
+             * Target- self vs enemy
+             * Accuracy
+         * Status?
+         * Status effect?
+         * Chance of afflicting status
+       * Environment?
+       * Turn
+  * Logic Handler- makes sure that everything’s updating ok, Reads and updates battle state during the battle
+      * check_target()- Checks the targets of a move to see if they exist and are targetable
+      * Move logic (super effective, etc), modifying stat values (hp, defense)
+      * signals when battle is over
+      * Applying status effects
+      * Receives action from player, checks if valid (can’t open a door during battle)
+  * AI
+      * Get_enemy_move- Hardcoding to use first move or a random move
+      * Calculates player/enemy health, figures out most effective
+
+* Summary: 
+   * Battle flow- provides the runtime, controls what happens
+   * AI- makes informed/automated decisions, action- makes informed/automated decisions
+   * Logic handler- makes sure we use data responsibly
+   * Battle State- holds data
+
+* Example (to help with description of battle flow): 
+
+While true:
+  - Read
+     - player types “attack goblin”
+  - Eval
+     - Deal damage from player
+     - Determine enemy action
+     - Deal enemy damage to player
+  - Print
+     - Print “you attacked the goblin for 123 damage”
+     - Print “goblin attacked you for 12 damage” or “the goblin died”
