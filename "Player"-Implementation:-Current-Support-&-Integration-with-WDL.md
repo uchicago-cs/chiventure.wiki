@@ -1,4 +1,4 @@
-Written in response to [Issue #486](https://github.com/uchicago-cs/chiventure/issues/486) to discuss the lack of a "player" in the current implementation of chiventure. This document will outline the feasibility of integrating a player into the current chiventure, and will be used in thinking about if/how WDL++ should integrate these capabilities.
+Written in response to [Issue #486](https://github.com/uchicago-cs/chiventure/issues/486) to discuss the lack of a "player" in the current implementation of chiventure. This document will investigate the progress of implementing a player into the current chiventure, and will be used in thinking about if/how WDL++ should integrate these capabilities.
 
 ## Why is having a player important?
 
