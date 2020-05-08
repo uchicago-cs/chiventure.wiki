@@ -43,4 +43,4 @@ In the example files thus far, operations involving a player have not been used.
 
 # Thoughts & Conclusion
 For delineating specific attributes and/or updating the player struct, it makes more sense for other teams (e.g. action management) to take the lead.
-In terms of representing a player in WDL++, the WDL team has tentatively decided to categorize a player as a sort of "special object." More discussion is needed to fully flesh out details, but it will be a part of WDL++.
+In terms of representing a player in WDL++, the WDL team has tentatively decided to categorize a player as a sort of "special object," such that it can be acted upon and have attributes updated. More discussion is needed to fully flesh out details, but it will introduced in WDL++.
