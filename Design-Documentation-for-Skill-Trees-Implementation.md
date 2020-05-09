@@ -13,7 +13,7 @@ This is edited when the game maker is designing the world and wishes to implemen
 
 //a skill is: active or passive - layer uses it, or its a tiny blob that affects player stats
 //all skills have description
-//if active, the skill has an effect on usage
+//if active, the skill has an effect on usage, whether in the battle system or in the open world.
 //if passive, it can affects player stats
 
 
@@ -69,3 +69,5 @@ Returns a skill struct after mallocing it.
 free_skill(skill_struct* skill_name):
  Frees a skill struct.
 </details>
+
+Player stats will allow us to link to the Exp gain functions in their work in order to implement a level-up system inside of playerstats, if we wanted to. Additionally, cooldown systems/how much damage a skill does is not something that playerstats will be working on but instead will be something that battle systems might be working on, so that is something we still need to figure out. 
