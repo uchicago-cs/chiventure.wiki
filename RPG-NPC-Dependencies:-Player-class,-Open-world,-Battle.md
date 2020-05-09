@@ -1,7 +1,4 @@
-# RPG-NPC Dependencies
-## Player class, Open world, Battle
-
-### Teams: Player class, battle, open world, and npc 
+## Teams: Player class, battle, open world, and npc 
 
 ### Battle 
 * Appropriate-level NPCs
