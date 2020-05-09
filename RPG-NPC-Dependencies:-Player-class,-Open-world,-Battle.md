@@ -1,4 +1,4 @@
-## Teams: Player class, battle, open world, and npc 
+## Teams: Player class, Open world, Battle, and NPC 
 
 ### Battle 
 * Appropriate-level NPCs
