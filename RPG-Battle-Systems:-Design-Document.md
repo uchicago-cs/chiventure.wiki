@@ -8,15 +8,24 @@ Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
 * Battle Flow Module - controls overarching logic of the battle, does player/enemy turns
   * Battle State- tracks the things in the battle, provides a bunch structs to hold battle info
   * Holds new/init/free, other convenience functions
-  * Battle struct- maybe?
-    * Character- has function pointers
-       * Items
-       * Status effects
+  * Battle Struct
+    * Array of pointers to player characters
+    * Array of pointers to enemy characters 
+    * Character Struct- has data and function pointers
+       * is_alive() - returns true if health stat is above 0
+       * Items inventory array
+           * has_item() - checks if player has a certain item
+           * use_item() - removes item from inventory
+       * Status effects enum?
        * Stats- link to stats module
-       * Moves
+       * Moves - Array of pointers to learned Moves
+         * has_move() - checks if player has a certain move
+         * get_moves() - returns Moves array
+       * Moves Struct, database stored in location to be determined in the future
          * Metadata
              * Name
              * Description for hit/miss
+             * Type/Class
          * Attack stuff
              * Damage of move (maybe negative corresponds to healing)
              * Target- self vs enemy
@@ -28,8 +37,9 @@ Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
        * Turn
   * Logic Handler- makes sure that everything’s updating ok, Reads and updates battle state during the battle
       * check_target()- Checks the targets of a move to see if they exist and are targetable
-      * Move logic (super effective, etc), modifying stat values (hp, defense)
-      * signals when battle is over
+      * check_effectiveness() - Checks the move's effectiveness against a certain target
+      * mod_STAT() - Modifies a certain STAT value (hp, defense)
+      * battle_over() - checks if battle is over
       * Applying status effects
       * Receives action from player, checks if valid (can’t open a door during battle)
   * AI
