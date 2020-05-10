@@ -10,9 +10,8 @@
   * char* Description
   * attribute** Array of attributes
   * stats_t* Base Stats 
-  * Array of actions
-  * combat_action_t** Combat
-  * game_action** Non-combat
+  * combat_action_t** Combat Actions
+  * game_action** Non-combat Actions
 ## Modules
 ### Playerclass 
 * Create a new playerclass
