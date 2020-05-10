@@ -75,7 +75,8 @@ Functions:
             * Description for hit/miss
             * Type/Class
           * Attack Info
-             * Damage of move (maybe negative corresponds to healing)
+             * Damage of move
+             * Heal of move
              * Target- self vs enemy
              * Accuracy
           * Status Effect - enum
