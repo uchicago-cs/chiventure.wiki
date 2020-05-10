@@ -18,6 +18,18 @@ Functions:
 
 ## Battle State Module
 
+The Battle State Module stores all the information related to a battle. This includes things like the environment, the turn, and the characters and their attributes. Any changes occurring in the battle will eventually make their way here. 
+
+Functions:
+* is_alive() - returns true if health stat is above 0
+* get_status() - returns current status
+* set_status() - sets current status
+* has_item() - checks if player has a certain item
+* use_item() - removes item from inventory
+* get_STAT() - returns character's stat
+* set_STAT() - sets character's stat
+* has_move() - checks if player has a certain move
+* get_moves() - returns Moves array
 
 ## Logic Handler Module
 
@@ -53,19 +65,10 @@ Functions:
       * Array of pointers to player characters
       * Array of pointers to enemy characters 
       * Character Struct- has data and function pointers
-        * is_alive() - returns true if health stat is above 0
         * Status - enum
-          * get_status() - returns current status
-          * set_status() - sets current status
         * Items inventory array
-          * has_item() - checks if player has a certain item
-          * use_item() - removes item from inventory
         * Stats Struct- link to stats module
-          * get_STAT() - returns character's stat
-          * set_STAT() - sets character's stat
         * Moves - Array of pointers to learned Moves
-          * has_move() - checks if player has a certain move
-          * get_moves() - returns Moves array
         * Moves Struct, database stored in location to be determined in the future
           * Metadata
             * Name
