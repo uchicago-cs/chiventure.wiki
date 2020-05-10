@@ -18,13 +18,7 @@ Functions:
 
 ## Battle State Module
 
-The AI module deals with functions specific to only the AI player. More general functions to deal with move effects and targets that can apply to both the player and the enemy AI are in the Logic Handler. The AI module focuses on determining the AI’s moves either systematically or randomly, as this requirement is unique to the AI. AI difficulty is not yet included here, as it is not necessary to implement right away, but this module can be adapted for it. 
 
-Functions: 
-* get_enemy_move(): Hardcoding to use first move or a random move, or possibly most effective move. Depending on how exactly we want to implement this, we can have the following functions for different implementations and hide the exact implementation within this function. Later, if we add in AI difficulty, we could possibly have an enemy struct point to different move functions that correspond to a particular difficulty. 
-* random_move(): Gets random move for the enemy
-* first_move(): Hardcoding to use first move for the enemy
-* effective_enemy_move(): Calculates most effective move for the AI, for get_enemy_move. 
 
 ## Logic Handler Module
 
@@ -32,7 +26,13 @@ Functions:
 
 ## AI Module
 
- 
+The AI module deals with functions specific to only the AI player. More general functions to deal with move effects and targets that can apply to both the player and the enemy AI are in the Logic Handler. The AI module focuses on determining the AI’s moves either systematically or randomly, as this requirement is unique to the AI. AI difficulty is not yet included here, as it is not necessary to implement right away, but this module can be adapted for it. 
+
+Functions: 
+* get_enemy_move(): Hardcoding to use first move or a random move, or possibly most effective move. Depending on how exactly we want to implement this, we can have the following functions for different implementations and hide the exact implementation within this function. Later, if we add in AI difficulty, we could possibly have an enemy struct point to different move functions that correspond to a particular difficulty. 
+* random_move(): Gets random move for the enemy
+* first_move(): Hardcoding to use first move for the enemy
+* effective_enemy_move(): Calculates most effective move for the AI, for get_enemy_move. 
 
 ***
 
