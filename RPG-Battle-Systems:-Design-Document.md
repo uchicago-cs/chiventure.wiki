@@ -3,6 +3,18 @@ Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
  
 ## Battle Flow Module
 
+The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime, based off REPL. The functions in Battle Flow provides the order of events in the battle and are at a higher level, so functions like eval_move_effects() make use of the more specific functions in the lower modules to carry out each step of the battle. 
+
+Functions:
+* start_game(): Starts the battle, calls battle until the battle is over. Makes new battle struct
+* set_player(): sets up character struct
+* set_enemy(): sets up enemy struct
+* battle(): Calls other battle flow functions in the order that the battle will run in and uses logic handler functions to check if the game is over
+* player_move(): Takes in the player’s action in runtime and uses logic handler to check if it’s valid, until we get a valid player move
+* enemy_move(): Uses AI module to run the enemy player’s move
+* eval_move_effects(): Given a valid move and a target, the effects of a move are applied 
+* move_print(): Generates a message string that tells the player the results of a move 
+* end_battle(): Finishes the battle, cleans up, generates message string 
 
 ## Battle State Module
 
