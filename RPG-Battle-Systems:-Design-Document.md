@@ -16,6 +16,8 @@ Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
 
  
 
+***
+
 (5/8/20 Meeting)
 
 * Battle Flow Module - controls overarching logic of the battle, does player/enemy turns
