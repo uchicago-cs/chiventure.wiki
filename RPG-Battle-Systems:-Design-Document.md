@@ -24,13 +24,13 @@ Functions:
 The Logic Handler module reads and updates the battle state during the battle. It checks that functions manipulating actions, battle effects, etc are being called and used properly and then manipulates the battle state, such as going to the next turn or according to the logic of the battle. It also checks when the battle ends. 
 
 Functions: 
-valid_action(): Given action from a player, checks if that action is valid (e.g. can’t open door during battle)
-check_target(): Checks the targets of a move to see if they exist and are targetable
-check_effectiveness(): Checks the move's effectiveness against a certain target
-mod_STAT(): Modifies a certain STAT value (hp, defense)
-mod_status_effects(): Applies status effects to a character
-set_turn(): Sets the turn to the next character
-battle_over(): checks if battle is over
+* valid_action(): Given action from a player, checks if that action is valid (e.g. can’t open door during battle)
+* check_target(): Checks the targets of a move to see if they exist and are targetable
+* check_effectiveness(): Checks the move's effectiveness against a certain target
+* mod_STAT(): Modifies a certain STAT value (hp, defense)
+* mod_status_effects(): Applies status effects to a character
+* set_turn(): Sets the turn to the next character
+* battle_over(): checks if battle is over
 
 ## AI Module
 
