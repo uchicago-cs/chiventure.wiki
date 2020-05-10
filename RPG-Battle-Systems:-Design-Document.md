@@ -22,34 +22,37 @@ Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
 
 * Battle Flow Module - controls overarching logic of the battle, does player/enemy turns
   * Battle State- tracks the things in the battle, provides a bunch structs to hold battle info
-  * Holds new/init/free, other convenience functions
-  * Battle Struct
-    * Array of pointers to player characters
-    * Array of pointers to enemy characters 
-    * Character Struct- has data and function pointers
-       * is_alive() - returns true if health stat is above 0
-       * Items inventory array
-           * has_item() - checks if player has a certain item
-           * use_item() - removes item from inventory
-       * Status effects enum?
-       * Stats- link to stats module
-       * Moves - Array of pointers to learned Moves
-         * has_move() - checks if player has a certain move
-         * get_moves() - returns Moves array
-       * Moves Struct, database stored in location to be determined in the future
-         * Metadata
-             * Name
-             * Description for hit/miss
-             * Type/Class
-         * Attack stuff
+    * Holds new/init/free, other convenience functions
+    * Battle Struct
+      * Array of pointers to player characters
+      * Array of pointers to enemy characters 
+      * Character Struct- has data and function pointers
+        * is_alive() - returns true if health stat is above 0
+        * Status - enum
+          * get_status() - returns current status
+          * set_status() - sets current status
+        * Items inventory array
+          * has_item() - checks if player has a certain item
+          * use_item() - removes item from inventory
+        * Stats Struct- link to stats module
+          * get_STAT() - returns character's stat
+          * set_STAT() - sets character's stat
+        * Moves - Array of pointers to learned Moves
+          * has_move() - checks if player has a certain move
+          * get_moves() - returns Moves array
+        * Moves Struct, database stored in location to be determined in the future
+          * Metadata
+            * Name
+            * Description for hit/miss
+            * Type/Class
+          * Attack Info
              * Damage of move (maybe negative corresponds to healing)
              * Target- self vs enemy
              * Accuracy
-         * Status?
-         * Status effect?
-         * Chance of afflicting status
-       * Environment?
-       * Turn
+          * Status Effect - enum
+          * Chance of afflicting status
+       * Environment Struct / Enum?
+       * Turn - enum
   * Logic Handler- makes sure that everything’s updating ok, Reads and updates battle state during the battle
       * check_target()- Checks the targets of a move to see if they exist and are targetable
       * check_effectiveness() - Checks the move's effectiveness against a certain target
