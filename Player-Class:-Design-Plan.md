@@ -15,7 +15,7 @@
 ## Modules
 ### Playerclass 
 * Create a new playerclass
-  * class_t* = class_new(char* name, char* desc, stats_t* stat, combat_action_t** combat, game_action** custom);
+  * class_t* = class_new(char* name, char* desc, attribute** attributes, stats_t* stat, combat_action_t** combat, game_action** custom);
 * Set values inside the playerclass
   * Set the name of the class
     * int class_setname(class_t* c, char* name);
