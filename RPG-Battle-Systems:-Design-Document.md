@@ -3,19 +3,18 @@ Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
  
 ## Battle Flow Module
 
-***
 
 ## Battle State Module
 
-***
+
 
 ## Logic Handler Module
 
-***
 
-AI Module
 
-*** 
+## AI Module
+
+ 
 
 (5/8/20 Meeting)
 
