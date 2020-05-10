@@ -11,7 +11,9 @@ implementations being planned by the NPC team:
 3.	Corpse of NPC – to be dropped when the health <=0
 
 NPC Module overview:
+
 Planned struct for NPC
+
 typedef struct npc {
     UT_hash_handle hh;
     char *npc_id;
