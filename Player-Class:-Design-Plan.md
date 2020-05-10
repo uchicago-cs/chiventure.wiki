@@ -8,39 +8,39 @@
 * class_t struct
   * char* Name
   * char* Description
-  * attribute** Array of attributes
+  * attribute_t** Array of attributes
   * stats_t* Base Stats 
   * combat_action_t** Combat Actions
-  * game_action** Non-combat Actions
+  * game_action_t** Non-combat Actions
 ## Modules
 ### Playerclass 
 * Create a new playerclass
-  * class_t* = class_new(char* name, char* desc, attribute** attributes, stats_t* stat, combat_action_t** combat, game_action** custom);
+  * class_t* = class_new(char* name, char* desc, attribute_t** attributes, stats_t* stat, combat_action_t** combat, game_action_t** custom);
 * Set values inside the playerclass
   * Set the name of the class
     * int class_setname(class_t* c, char* name);
   * Set the description of the class
     * int class_setdesc(class_t* c, char* desc);
   * Set the attributes of the class to a new array of attributes
-    * int class_setattributes(class_t*, attribute** attributes);
+    * int class_setattributes(class_t*, attribute_t** attributes);
   * Set the player stats of the class
     * int class_setstat(class_t* c, stat_t* stat);
   * Set the combat actions of the class
     * int class_setcombat(class_t* c, combat_action_t** combat);
   * Set the non-combat actions of the class
-    * int class_setcustom_actions(class_t* c, game_action** custom);
+    * int class_setcustom_actions(class_t* c, game_action_t** custom);
 * Get values inside the playerclass
   * Get the name of the class
     * char* class_getname(class_t* c);
   * Get the description of the class
     * char* class_getdesc(class_t* c);
   * Get the list of attributes of the class
-    * attributes** class_getattributes(class_t* c);
+    * attribute_t** class_getattributes(class_t* c);
   * Get the statistics of the class
     * stat_t* class_getstat(class_t* c);
   * Get the list of combat actions for the class
     * combat_action_t** class_getcombat(class_t* c);
   * Get the list of game actions for the class
-    * game_action** class_getcustom_action(class_t* c);
+    * game_action_t** class_getcustom_action(class_t* c);
 * Free a playerclass
   * void class_free(class_t* c);
