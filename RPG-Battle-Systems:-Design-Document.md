@@ -67,7 +67,7 @@ Functions:
       * Character Struct- has data and function pointers
         * Status - enum
         * Items inventory array
-        * Stats Struct- link to stats module
+        * Stats Struct- [stub currently]
         * Moves - Array of pointers to learned Moves
         * Moves Struct, database stored in location to be determined in the future
           * Metadata
