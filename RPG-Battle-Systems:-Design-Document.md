@@ -1,5 +1,8 @@
-# RPG Battle Systems Design
 Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
+
+Below is the design document for RPG Battle Systems. Each of the four modules, the Battle Flow, Logic Handler, Battle State, and AI modules, are detailed below with a description and possible functions and structs. The bottom of this document has notes from the 5/8/20 meeting. 
+
+Stubs that might be required while working with initial implementations of the battle systems design would be simulating stats (so that Battle State and Logic Handler can work with reading and modifying stats), player class (to test moves that work with different classes), and how we would take in certain actions that use moves. 
  
 ## Battle Flow Module
 
