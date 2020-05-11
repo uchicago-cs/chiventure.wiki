@@ -70,4 +70,161 @@ free_skill(skill_struct* skill_name):
  Frees a skill struct.
 </details>
 
+<details><summary>Player Stats Interactions</summary>
 Player stats will allow us to link to the Exp gain functions in their work in order to implement a level-up system inside of playerstats, if we wanted to. Additionally, cooldown systems/how much damage a skill does is not something that playerstats will be working on but instead will be something that battle systems might be working on, so that is something we still need to figure out. 
+</details>
+
+# Design Document for Skill Trees
+###### Version 1.0
+
+Our design is based around two main objects:
+
+* A static, global skill tree
+* Dynamic, individual skill trees for each character
+
+The goal of this dual-object approach is to front-load most of 
+the heavy work at the launch of the game to minimize the work 
+required to interact with skills later on. This approach will 
+also provide a very clear interface for potential integration 
+with other features. 
+
+Below we will describe further how these two objects will be 
+structured, as well as provide documentation for interfacing. 
+
+<details>
+<summary>Global Skill Tree Implementation</summary>
+
+The global skill tree will serve as a master-list of all of 
+the skills available to the player. It will be loaded into 
+memory at the launch of every play-through, and will not be 
+changed much later on through the play-through. 
+
+The implementation will look something like as follows
+```C
+    typedef struct g_skill_node{
+        const char *name;
+        const char *description;
+        int id;
+        int *dependencies;
+        int max_level;
+        void *effect; 
+        # potential future fields
+    } g_skill_node_t;
+
+    typedef struct g_skill_tree{
+        int size;
+        g_skill_node_t* skills[];
+    } g_skill_tree_t;
+```
+Each skill will have a node that stores all of the relevant information,
+and the tree will hold all of these nodes together. One key feature of 
+this design is that each skill will have an integer ID attached to it. 
+This will greatly reduce the friction with interactions between multiple
+skill nodes in the future. Another key feature here is that the tree is 
+not actually a tree, nor a graph, but rather just a table, mapping ID 
+values to the nodes associated with them. This will greatly simplify the 
+individual skill trees for the players later on. 
+
+One benefit of this implementation is that in the future, should there 
+be a need to add more data fields to skills, it can be done by just 
+adding fields to the node struct, without having to change much 
+preexisting code. 
+
+One detail that is still unclear is how we will store the effects of the
+skills. This part will be updated later on when the interactions with 
+other features becomes more clear. 
+</details>
+
+<details>
+<summary>Global Skill Tree Interface</summary>
+
+At startup, the game will initialize the global skill tree. This will
+be done via an init function. 
+```C
+    g_skill_tree_t *init_g_skill_tree(int size, const char *names, 
+        const char *descriptions, int **dependencies, int *max_levels,
+        void **effects);
+```
+This function will take in some parsed parameters from WDL to 
+initialize a skill tree containing all of the skills. 
+
+This function will use some internal helper functions to initialize
+each individual node. These include
+```C
+    g_skill_node_t *init_g_skill_node(const char *name, const char *description
+        int id, int *dependencies, int max_level, void *effect);
+```
+To free the tree when the game is closed, there will be some free function:
+```C
+    int free_g_skill_tree(g_skill_tree_t *tree);
+```
+which will call the corresponding internal helper function:
+```C
+    int free_g_skill_node(g_skill_node_t *node);
+```
+Interactions with the global skill tree will be (mostly) read-only. 
+Therefore, interfacing will be done with the following functions:
+```C
+    const char *get_skill_name(g_skill_tree_t *tree, int id);
+    const char *get_skill_description(g_skill_tree_t *tree, int id);
+    int **get_skill_dependencies(g_skill_tree_t *tree, int id);
+    int *get_skill_max_level(g_skill_tree_t *tree, int id);
+    void *get_skill_effect(g_skill_tree_t *tree, int id);
+```
+All of these accessing functions will be reliant on the ID values
+associated with the skill. Alternatively, there will also be a set 
+of functions that can take in the skill name instead of the ID:
+```C
+    int get_skill_id_n(g_skill_tree_t  *tree, const char *name);
+    const char *get_skill_description_n(g_skill_tree_t *tree, const char *name);
+    int **get_skill_dependencies_n(g_skill_tree_t *tree, const char *name);
+    int *get_skill_max_level_n(g_skill_tree_t *tree, const char *name);
+    void *get_skill_effect_n(g_skill_tree_t *tree, const char *name);
+```
+These functions should be the only way that other features or the
+user interacts with the global skill tree. 
+</details>
+
+<details>
+<summary>Individual Skill Tree Implementation</summary>
+
+Because this design front-loads the work of setting up the skill tree,
+each individual skill tree will have a much simpler implementation.
+```C
+    typedef struct i_skill_tree{
+        int size;
+        int *skills;
+    } i_skill_tree_t;
+```
+Each player instance will contain one of these structs, which contains
+only a table that maps each skill ID to its level. The benefit of having 
+this implementation is that it saves space in storing player data, and 
+avoids cluttering with having too many skill struct nodes. 
+</details>
+
+<details>
+<summary>Individual Skill Tree Interface</summary>
+Individual skill trees will be initialized and freed with the 
+following functions:
+
+```C
+    i_skill_tree_t *init_i_skill_tree(int size, int *skills);
+    int free_i_skill_tree(i_skill_tree_t *tree);
+```
+The initialization will involve passing in starting values for the 
+skill level of all of the skills. 
+
+Interactions with individual skill trees will be done through 
+the following functions:
+
+```C
+    int get_skill_level(i_skill_tree_t *tree, int id);
+    int get_skill_level_n(i_skill_tree_t *tree, const char *name);
+    bool can_level_skill(i_skill_tree_t *tree, int id, int level);
+    bool can_level_skill_n(i_skill_tree_t *tree, const char *name, int level);
+    int level_skill(i_skill_tree_t *tree, int id, int level);
+    int level_skill_n(i_skill_tree_t *tree, const char *name, int level);
+```
+Because the individual skill tree is very minimal, interactions will
+involve more with interfacing with the global skill tree. 
+</details>
