@@ -83,6 +83,37 @@ typedef struct dialog_tree {
 This design would still require functions to iterate through it based on user input.
 #### Tree vs. Directed Graph
 See https://www.geeksforgeeks.org/difference-between-graph-and-tree/ for the difference between a graph and a tree. Basically (for our purposes), a node on a graph can have multiple parents, while a node on a tree cannot. This means that utilizing a directed graph structure will allow us to follow "Branching Dialogue" more closely, as we will be able to define multiple dialogue paths to the same end. Personally, I have much less experience working with graphs than trees, so this implementation will involve more research.
+
+We experimented with our showcase file using the directed graph structure using the following structs: 
+```C
+typedef struct Convo{
+    unsigned int nodeCount;
+    struct Node* head[];
+} Convo_t;
+
+typedef struct Node{
+    enum scene tag;
+    char* dialog;
+    unsigned int connectionCount;
+    struct Edge* connections[];
+} Node_t;
+
+typedef struct Edge{
+    Node_t* toward;
+    char* keyword;
+    char* quip;
+} Edge_t;
+```
+Here, we have a struct representing a conversation that a player can have with an NPC. The conversation is a directed graph consisting of an array of all of the possible nodes and the number of nodes in the array (Note: not all of the nodes in the array will be explored by the player when going through a conversation). Each node consists of a scene tag that specifies the name of the scene, the dialogue that will be printed when arriving at that node, the number of connections to other nodes, and an array of possible connections to other nodes. We called these connections edges, which then point to a connecting node. When the player inputs the keyword, it prints the quip that the player would say and traverses to the next node. We also wrote some functions to assist with accessing and traversing through a conversation:
+```C
+int readInput(Node_t* n, char* input);
+
+int traverseEdge(Node_t* n);
+
+void endConvo();
+
+void runConvo(Convo_t* c);
+```
 #### Function Pointer Struct
 Another idea is a dialogue tree struct utilizing function pointers. I know that most of us do not have a lot of experience with function pointers in struct, but if I am understanding correctly, I envision the benefits to be as follows:
 - The struct would function as one collected location for all of the dialogue functions to sprout from
