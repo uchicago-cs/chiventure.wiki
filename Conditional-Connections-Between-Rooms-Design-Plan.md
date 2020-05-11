@@ -14,3 +14,30 @@ That helper function will check if removing the action produces a NULL linked li
 * Apply the function to the do functions in action management.c
 * Add a linked list of conditions to the path struct.
 * Add the trigger value parameter to the action_type_t struct.
+
+### Framework for Possible Functions
+
+/* goes into the list_action_type_t struct of path_t and removes the coinciding action_type_t
+*/
+Void remove_completed_action(path_t, action_type_t)
+{
+    
+}
+
+/* checks if action has trigger value */
+bool trigger_check(action_type_t)
+{
+    Return false;
+}
+
+/* checks if list of actions in path_t is empty */
+bool conditions(path_t)
+{
+    Return false;
+}
+
+/* changes the door attribute to OPEN */
+Void allow_path_access(item_t)
+{
+     
+}
