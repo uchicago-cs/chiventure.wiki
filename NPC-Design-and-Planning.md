@@ -9,6 +9,7 @@ This document will outline how existing interfaces of Chiventure will be used to
  * [Dialogue Tree Implementation](#dialogue-tree-implementation)
  * [Integration of NPC Module](#integration-of-NPC-module)
  * [RPG-Battle Ideas](#rpg-battle-ideas)
+ * [Task allocation between team-npc and team-rpg-npc](#task-allocation)
 
 
 
@@ -115,6 +116,13 @@ Specifying an NPC should not be too difficult, as the struct is essentially a mi
 - NPC death
 - NPC item drop post death
 
+
+## Task allocation between team-npc and team-rpg-npc
+#### these are based on the meeting which took place on 05/05. We will update this as we move along.
+- team-npc: will handle dialogue trees entirely
+- team-npc and team-rpg-npc: work on the initial design of structs
+- team-rpg-npc: will handle the battle aspects 
+- team-rpg-npc: will handle movement
 
 For a different document revision of this Wiki:
 [Design Doc.pdf](https://github.com/uchicago-cs/chiventure/files/4576969/Design.Doc.pdf)
