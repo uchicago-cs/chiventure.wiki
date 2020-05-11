@@ -104,7 +104,7 @@ typedef struct Edge{
     char* quip;
 } Edge_t;
 ```
-Here, we have a struct representing a conversation that a player can have with an NPC. The conversation is a directed graph consisting of an array of all of the possible nodes and the number of nodes in the array (Note: not all of the nodes in the array will be explored by the player when going through a conversation). Each node consists of a scene tag that specifies the name of the scene, the dialogue that will be printed when arriving at that node, the number of connections to other nodes, and an array of possible connections to other nodes. We called these connections edges, which then point to a connecting node. When the player inputs the keyword, it prints the quip that the player would say and traverses to the next node. We also wrote some functions to assist with accessing and traversing through a conversation:
+Here, we have a struct representing a conversation that a player can have with an NPC. The conversation is a directed graph consisting of an array of all of the possible nodes and the number of nodes in the array (Note: not all of the nodes in the array will be explored by the player when going through a conversation). Each node consists of a scene tag that specifies the name of the scene, the dialogue that will be printed when arriving at that node, the number of connections to other nodes, and an array of possible connections to other nodes. We called these connections edges, which then point to a connecting node. When the player input matches the keyword, it prints the quip that the player would say and traverses to the next node. We also wrote some functions to assist with accessing and traversing through a conversation:
 ```C
 int readInput(Node_t* n, char* input);
 
