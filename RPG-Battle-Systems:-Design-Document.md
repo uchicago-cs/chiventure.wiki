@@ -31,6 +31,30 @@ Functions:
 * has_move() - checks if player has a certain move
 * get_moves() - returns Moves array
 
+Structs:
+* Battle struct (Stores information about the current battle)
+  * Array of pointers to player character structs
+  * Array of pointers to enemy character structs
+  * Environment (struct / enum?)
+  * Turn (enum)
+* Character struct (Stores information about a character, which could be the player or the enemy; could have data and function pointers)
+  * Status - enum (or struct?)
+  * Items inventory array
+  * Stats Struct- [stub currently]
+  * Moves - Array of pointers to learned Move structs
+* Move struct, database stored in location to be determined in the future
+   * Metadata (could be its own struct or just a category of these fields)
+      * Name (char*)
+      * Description for hit/miss (char*)
+      * Type/Class
+   * Attack Info (could be its own struct or just a category of these fields)
+      * Damage of move (maybe some array based off how stats is implemented?)
+      * Heal of move (maybe some array based off how stats is implemented?)
+      * Target- self vs enemy 
+      * Accuracy (int)
+   * Status Effect - enum
+   * Chance of afflicting status (could be an int representing % chance)
+
 ## Logic Handler Module
 
 The Logic Handler module reads and updates the battle state during the battle. It checks that functions manipulating actions, battle effects, etc are being called and used properly and then manipulates the battle state, such as going to the next turn or according to the logic of the battle. It also checks when the battle ends. 
