@@ -40,7 +40,7 @@ The following note documents dependencies and requirements from the custom scrip
 * A parent function in `cli/src/operations.c` that calls `do_lua_action(...)` like `kind1_action_operation(...)`, `kind2_action_operation(...)`,  `kind3_action_operation(...)`
    * E.g. `kind4_action_operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx)` that extracts the `game_t` from `ctx`, finds the desired action and item from `tokens`, and passes them into `do_lua_action(...)`
 
-## WDL
+## WDL++
 ### Meeting Notes
 * Point of contact: Elaine Wan and Nam Anh Dinh
 * Meeting time: May 9th and May 11th
