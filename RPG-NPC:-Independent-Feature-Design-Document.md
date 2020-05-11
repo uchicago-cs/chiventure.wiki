@@ -60,7 +60,7 @@ int associate_npc(room_tag_t room_type, npc_class_t npc_class, associate_t assoc
 ```
 The function above is in some way a initialization function that fits the new room_type into the hash table of previous npc_classes.
 
-Now with an association in place, whenever we create a room we will automatically create a specified number of npcs with the correct class in that room.  The `room_generation` function is covered by the rpg-openworld team.
+Now with an association in place, whenever we create a room we will automatically create a specified number of npcs with the correct class in that room.  The `room_generation` function is covered by the rpg-openworld team. Of course filling the room with npcs of a certain npc_class will not entirely be dealt inside the room_generation function. There will naturally be helper functions that will first find what type of npc is necessary for which type of room, and then an npc generation function that creates an npc based on a specific npc_class (and potentially other requirements).
 
 ### npc movement through the world
 A potential other feature we can implement would be to integrate an npc movement element in which it can movement through  adjacent rooms similar to how the player can. The primary issue with this is that often times adjacent rooms may not have the same room_tag, thus the npc will be restricted to a single room. But in the case that adjacent rooms may be of a room_tag that that particular npc_class has been associated to both room_tag, then this can facilitate movement between rooms.
