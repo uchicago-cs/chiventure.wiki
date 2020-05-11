@@ -6,12 +6,37 @@ https://libzip.org/documentation/libzip.html
 
 Summary:
 Libzip has open and close commands used to open and close zip archives. 
-When Libzip is open, you are able to add files and directories, and use zip_source_file to modify specific files. However, this seems like an action that the game_state team and other teams who are adding items and other objects would need to know how to do. So a downside to using Libzip could be requiring teams to know how to use libzip to access files as this will be harder to implement than the current method of writing the text onto the object file but it shouldn’t be too hard to use and is a useful tool to access zip files while in C.
+When Libzip is open, you are able to add files and directories.
+ To use libzip, you would need to include `#include <zip.h>`
+
+Explanation of useful commands:
+In order to get zip_t *archive that will be parse:
+`zip_open(const char *path, int flags, int *errorp);`
+
+This function allows us to open the zip archive to use the functions for opening, reading and closing files.
+
+`zip_close(zip_t *archive);`
+`zip_discard(zip_t *archive);`
+
+Both of these functions close the archive, where zip_close saves changes made to the zip archive. However, there is no reason for us to be changing the zip archive as we are parsing the contents from the zip files so there is no reason for us to use zip_close instead of zip_discard.
+
+`zip_fopen(zip_t *archive, const char *fname, zip_flags_t flags);`
+
+This opens file given the archive and filename where libzip looks up the file. This will allow us have the file open with zip_file_t* type. The flags determine whether the data within the opened file is the original data or the compressed version. We will use whichever flag allows us to allow zip_fread work properly, which is the original data.
+
+`zip_fread(zip_file_t *file, void *buf, zip_uint64_t nbytes);`
+
+This function allows us to read a file using libzip, where the 2nd arguement is a buffer where the bytes read from the given file (the file from zip_fopen) is moved to. Json-c will then parse the resulting buffer from this function.
+
+`zip_fclose(zip_file_t *file);`
+
+This function closes the file that will be opened by zip_fopen.
+
 
 # Why use zip rather than leaving the files unzipped?
 
 Source: https://www.winzip.com/win/en/aboutzip.html 
-Using zip will compress the files to make certain actions faster. One of these actions is storing data, where storing compressed files will be more efficient in the long run compared to not zipping up the files. Speed will matter when more components to the game get added through various RPG teams and sound/image teams as that will require more data to be saved/loaded.
+Using zip will compress the files to make certain actions faster. One of these actions is storing data, where storing compressed files will be more efficient in the long run compared to not zipping up the files. Speed will matter when more components to the game get added through various RPG teams and sound/image teams as that will require more data to be saved/loaded. However, this will require the user to have a zipped file with their contents instead of an unzipped file but zipping a file is an action that most people know how to do.
 
 The compressed files also save space, therefore making it possible to save a larger amount of components of the game.
 
