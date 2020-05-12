@@ -129,6 +129,10 @@ Note: The functions that execute the following atomic blocks are currently not i
 * Execute a specified lua script
 * Notes:
   * The arguments passed after lua_script are simply listed in the order they are passed to the lua script
+### DO_EXISTING action_name [args]
+* Do the existing action with the following arguments passed to it
+* Notes:
+  * Action must exist as a hardcoded action (functioning effectively as a synonym)
 
 # Design
 
