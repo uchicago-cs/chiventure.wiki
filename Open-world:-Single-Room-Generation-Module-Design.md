@@ -6,10 +6,10 @@ This document serves to lay out all dependencies for our sample_generation modul
 ## Dependencies
 Here we lay out level-dependencies at the module level. Higher level modules depend on the modules below them in the following design plan, with direct dependencies between modules that are one level away from each other.
 
-                                         sample_generation.h
-                             sample_rooms.h                   autogeneration.h
-                             sample_items.h         load_room.h load_item.h game.h room.h item.h
-                           game_state_common.h
+                                sample_generation.h
+                    sample_rooms.h                   autogeneration.h
+                    sample_items.h         load_room.h load_item.h game.h room.h item.h
+                  game_state_common.h
 
 **Remark:** 
 In the above, autogeneration.h module may simply be merged into sample_generation.h if the room/path addition logic is simple enough. autogeneration.h module does not yet exist. sample_rooms.h and sample_items.h both have modified structs from game-state/room.h and game-state/item.h, respectively, so we'll want to merge these changes into the game-state modules if we feel they are worth keeping after testing; if not, we can just refactor our sample_generation code to fit the existing structs unchanged. We're thinking of incorporating path support, either in sample_rooms.h, making a separate sample_paths.h module, or pulling from the existing game-state/path.h module (this will require updating the existing room.h and item.h modules). 
@@ -45,15 +45,15 @@ We also may implement an autogen_algorithm function (in [sample_generation.h](ht
 
 ## Pseudo-code for possible single-room autogeneration implementation:
 
-              Given two games, gameOld and gameNew (compares two game states).
-              Does gameNew have a different current room from gameOld?
-              If no, 
-                  return 1 (UNSUCCESSFUL).
-              If yes, get a new room (**autogenerate**).
-                  Add this new room to gameNew.
-                  Allocate space on the heap and create a new path.
-                  Use this new path to connect the current room in gameNew with the new room that was added.
-                  return 0 (SUCCESS)
+      Given two games, gameOld and gameNew (compares two game states).
+      Does gameNew have a different current room from gameOld?
+      If no, 
+          return 1 (UNSUCCESSFUL).
+      If yes, get a new room (**autogenerate**).
+          Add this new room to gameNew.
+          Allocate space on the heap and create a new path.
+          Use this new path to connect the current room in gameNew with the new room that was added.
+          return 0 (SUCCESS)
 
 
 Finally, we want to develop concrete tests for these modules before we attempt a pull request.
