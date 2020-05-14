@@ -49,7 +49,7 @@ We also may implement an autogen_algorithm function (in [sample_generation.h](ht
       Does gameNew have a different current room from gameOld?
       If no, 
           return 1 (UNSUCCESSFUL).
-      If yes, get a new room (autogenerate).
+      If yes, get a new room (**autogenerate**).
           Add this new room to gameNew.
           Allocate space on the heap and create a new path.
           Use this new path to connect the current room in gameNew with the new room that was added.
