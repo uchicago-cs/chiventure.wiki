@@ -53,7 +53,7 @@ We also may implement an autogen_algorithm function (in [sample_generation.h](ht
           Add this new room to gameNew.
           Allocate space on the heap and create a new path.
           Use this new path to connect the current room in gameNew with the new room that was added.
-          return 0 (SUCCESS)
+          return 0 (SUCCESS).
 
 
 Finally, we want to develop concrete tests for these modules before we attempt a pull request.
