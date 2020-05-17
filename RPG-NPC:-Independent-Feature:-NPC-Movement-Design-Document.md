@@ -101,5 +101,6 @@ Another potential feature that we could implement as a part of NPC movement woul
 This sub-feature would essentially depend on the complexity of the room implementation and can be thought of in a later sprint if necessary.
 
 
+
 For now this is a very tentative design of how to implement npc spawn in rooms and npc movement between rooms, but further discussion between the npc team and rpg open-world team would provide added clarification of whether such ideas would fit with their design and implementation.
  
