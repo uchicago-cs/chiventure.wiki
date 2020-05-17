@@ -93,9 +93,11 @@ For example:
 int move_npc(room_t orig_room, npc_t npc_to_move);
 ```
 
-Another potential feature that we could implement as a part of NPC movement would be position of an NPC in a specific room, or movement of NPCs within the room. Such a feature would require structs that:
-* Store the position of an NPC relative to a landmark in a room (possibly the door/entrance)
+### NPC movement within a room [tentative]
+Another potential feature that we could implement as a part of NPC movement would be position of an NPC in a specific room, or movement of NPCs within the room. Requirements for such a feature could be:
+* Storing the position of an NPC relative to a landmark in a room (possibly the door/entrance) and storing the path of its motion relative to that
 * A tag (possibly an enum) that reflects whether the NPC is one that moves or stays stationary
+
 This sub-feature would essentially depend on the complexity of the room implementation and can be thought of in a later sprint if necessary.
 
 
