@@ -5,18 +5,19 @@ This document will cover a rough design of any features that the rpg-npc team wi
 ## npcs in the open world
 Following a meeting with the rpg open-world team  it is clear that the ultimate goal is to create an auto-generating room function that loads with items and npc that fit the specification of that room. It appears that the npc openworld team is using a hash table to store the paths accessible to that room, as well as tag that classifies what kind of room it is. Based on this we can create a tentative design as to how we wish to generate npcs in the correct rooms, as well as implement some sort of movement of npcs between adjacent rooms (given that the npc has the status/class to move between the two adjacent rooms).
 
-For the moment, the npc team has provided an npc struct as such (with the exception of a npc_class enum): 
+For the moment, the npc team has provided an npc struct as such:
 ```C
-typedef enum npc_class { FIGHTER, MERCHANT, FARMER, VILLAGER, ... } npc_class_t;
-
+/* A non-playable character in game */
 typedef struct npc {
-    UT_hash_handle hh; 
-    char *npc_id; 
-    npc_class_t class;
-    int health; 
-    dialogue_tree_hash_t *dialogues;
-    item_hash_t *inventory;  
+    /* hh is used for hashtable, as provided in uthash.h */
+    UT_hash_handle hh;
+    char *npc_id;
+    int health;
+    convo_t *dialogue; // placeholder for incoming dialogue module
+    item_hash_t *inventory;
 } npc_t;
+
+ typedef struct npc npc_hash_t;
 ```
 A comprehensive description of the npc struct can be found in the following wiki:
 https://github.com/uchicago-cs/chiventure/wiki/NPC-Design-and-Planning
@@ -42,25 +43,28 @@ The entirety of these struct definitions can be found here: https://github.com/u
 Each room is associated with a `room_tag` which specifies what type of room it is, similarly each npc has a enum that specifies their class `npc_class`. The first step would be to associate an `npc_class` with a `room_tag` (but note that an `npc_class` can be associate with several different `room_tag`s). Therefore some struct and function similar to the following:
 
 ```C
-/* A hash table that associates each npc_class to one or more
-room_tag*/
-typedef struct associate{
+/* Struct that contains all the npcs in a given room with room_id */
+typedef struct npcs_in_room {
+    /* hh is used for hashtable, as provided in uthash.h */
     UT_hash_handle hh;
-    npc_class_t npc_tag;
-    room_list_t  *room_tag;
-} associate_t;
+    char *room_id;
+    npc_hash_t *npc_list; //hash table storing the npcs that are in the room
+} npcs_in_room_t;
 
-/* associate_npc
-Passes the room tag and the npc class.
-The function returns an int to return the status of various results.
-E.g. returns 0 for successful association, returns 1 for "room_tag"
-does not exist, returns 2 for "npc_class doesn't exist", etc.
-*/
-int associate_npc(room_tag_t room_type, npc_class_t npc_class, associate_t associate_hash);
+typedef struct npcs_in_room npcs_in_room_hash_t;
+
+/* Adds an npc to the given npcs_in_room
+ *
+ * Parameters:
+ *  npcs_in_room_t: pointer to the npcs_in_room struct
+ *  npc_t: pointer to an npc
+ *
+ * Returns:
+ *  SUCCESS if successful, FAILURE if an error occured.
+ */
+int add_npc_to_room(npcs_in_room_t *npcs_in_room, npc_t *npc);
 ```
-The function above is in some way a initialization function that fits the new room_type into the hash table of previous npc_classes.
-
-Now with an association in place, whenever we create a room we will automatically create a specified number of npcs with the correct class in that room.  The `room_generation` function is covered by the rpg-openworld team. Of course filling the room with npcs of a certain npc_class will not entirely be dealt inside the room_generation function. There will naturally be helper functions that will first find what type of npc is necessary for which type of room, and then an npc generation function that creates an npc based on a specific npc_class (and potentially other requirements).
+The function above adds an npc into the struct created above that essentially contains all the npcs that exist in a room.  This needs to be then further integrated into the room struct where the room struct will hold this specific npcs_in_room struct for each room. This would therefore contain a list of npcs that exist in the room.
 
 ### npc movement through the world
 A potential other feature we can implement would be to integrate an npc movement element in which it can movement through  adjacent rooms similar to how the player can. The primary issue with this is that often times adjacent rooms may not have the same room_tag, thus the npc will be restricted to a single room. But in the case that adjacent rooms may be of a room_tag that that particular npc_class has been associated to both room_tag, then this can facilitate movement between rooms.
