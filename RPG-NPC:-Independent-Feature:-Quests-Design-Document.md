@@ -31,3 +31,22 @@ typedef struct quest quest_hash_t;
 ```
 
 This is basically the outline of the four structs that we will be using for quests. The mission is kept as a union for now, however upon implementation this may change into a struct in itself, and each achievement is then converted into a linked list so that it can be passed into a quests struct. The quest struct is then made hashable so that each quest can be reference by a quest_id.
+
+Besides the basic functionalities of new, init, and free there are also the following basic quest functions:
+```C
+/* Adds an achievement to a quest
+ * returns SUCCESS OR FAILURE
+ */
+int add_achievement_to_quest(quest_t *quest, achievement_t *achievement_to_add);
+
+/* Checks if a quest is complete or not, and awards the necessary award if complete
+ * returns SUCCESS OR FAILURE
+ */
+int quest_complete(quest_t *quest);
+
+```
+
+We also want to be the quest struct to be part of an npc  struct so that talking to an npc would begin a quest.
+
+
+
