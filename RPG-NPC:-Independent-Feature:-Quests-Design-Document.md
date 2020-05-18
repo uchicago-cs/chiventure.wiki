@@ -24,6 +24,7 @@ typedef struct quest  {
     UT_hash_handle hh;
     char* quest_id;
     achievement_llist_t *achievement_list;
+    item_t *reward;
 } quest_t;
 
 typedef struct quest quest_hash_t;
