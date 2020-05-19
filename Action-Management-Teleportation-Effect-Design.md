@@ -4,10 +4,25 @@
 While there is currently support for several different types of effects, one effect that is not yet supported is teleportation. The basic idea is that if an item with this effect is interacted with, then the player is transported to a location.
 ***
 ## Ideas
-In Progress
+Note that currently, these are all extremely rough ideas subject to change. I'm basically using this page as a soundboard at which I throw whatever ideas I come up with. This will be cleaned up eventually.
+* Relevant files:
+  * `item.h`
+    * `game_action_effect_t` -> Talk to Isaac about how he's overhauling it
+      * Add action as a possible effect? Make teleportation into a new action? -> potentially be useful for future such as teleportation as a spell
+  * `action_structs.h`
+    * New action? Would be tempted to use `go`, but that requires checking a path while teleportation can throw a player wherever - 
+    * Overhaul `do_path_action` to generalize movement? `do_move_action`? Helper functions go, teleport
+  * `game_action.h`/`game_action.c`
+    * `do_effect`/`do_all_effects` -> Looks like these functions just change the attribute to modify; again, knowing what the game_action_effect_t overhaul will look like will affect what I do with this
+  * `actionmanagement.c`
+    * In theory, should not have to change anything here - do effect will handle what happens when teleportation occurs
+  * `game.h`/`game.c`
+    * `move_room` -> General enough that it can be used for teleportation with no changes; does not check for connections, just moves to room as long as the room exists.
 ***
 ## Tentative Design
-In Progress
+Note that currently, these are all extremely rough ideas subject to change.
+* Teleportation as a new action rather than just an effect
+* game_action_effect_t can store an action
 ***
 ## Implementation Details
 In Progress
