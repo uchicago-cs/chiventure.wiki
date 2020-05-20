@@ -81,7 +81,7 @@ typedef struct dialog_tree {
 } dialog_tree_t;
 ```
 This design would still require functions to iterate through it based on user input.
-#### Tree vs. Directed Graph
+#### Directed Graph
 See https://www.geeksforgeeks.org/difference-between-graph-and-tree/ for the difference between a graph and a tree. Basically (for our purposes), a node on a graph can have multiple parents, while a node on a tree cannot. This means that utilizing a directed graph structure will allow us to follow "Branching Dialogue" more closely, as we will be able to define multiple dialogue paths to the same end. Personally, I have much less experience working with graphs than trees, so this implementation will involve more research.
 
 We experimented with our showcase file using the directed graph structure using the following structs: 
@@ -114,14 +114,6 @@ void endConvo();
 
 void runConvo(Convo_t* c);
 ```
-#### Function Pointer Struct
-Another idea is a dialogue tree struct utilizing function pointers. I know that most of us do not have a lot of experience with function pointers in struct, but if I am understanding correctly, I envision the benefits to be as follows:
-- The struct would function as one collected location for all of the dialogue functions to sprout from
-- The functions can be more tailored based on the individual NPC or NPC type
-and the detriments to be:
-- Complicated implementation
-- Less polymorphic
-- Potentially harder to integrate with WDL/WDL++
 
 
 
