@@ -19,8 +19,10 @@ Note that currently, these are all extremely rough ideas subject to change. I'm 
     * If teleportation = new action - hoo boy
       * Overhaul `do_path_action` to generalize movement - would have to change parameters; how to specify teleportation?
       * "TELEPORT [room]" -> "TELEPORT [path]"? Just use to wrap around room so that function header does not change
+      * Make sure to update get_actions.c so that cli registers stuff appropriately
   * `operations.c`
     * `kind2_action_operator` -> do different things if "GO" or if "TELEPORT" 
+    * Or is that even necessary for now? After all, user should NOT be allowed to teleport normally, so if path find does not work then teleport via typing command "TELEPORT [path]" will fail -> leave that as a problem for someone else?
   * `game.h`/`game.c`
     * `move_room` -> General enough that it can be used for teleportation with no changes; does not check for connections, just moves to room as long as the room exists.
 
@@ -29,7 +31,7 @@ Perhaps make teleportation available as an action, make action available as an e
 ## Tentative Design
 Note that currently, these are all extremely rough ideas subject to change.
 * Teleportation as a new action rather than just an effect
-* game_action_effect_t can store an action
+* game_action_effect_t can store an action?
 ***
 ## Implementation Details
 In Progress
