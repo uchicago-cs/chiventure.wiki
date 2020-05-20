@@ -43,7 +43,7 @@ typedef struct npc {
     UT_hash_handle hh;
     char *npc_id;
     int health;
-    dialogue_tree_hash_t *dialogues;
+    convo_t *dialogue;
     item_hash_t *inventory;
 } npc_t;
 ```
