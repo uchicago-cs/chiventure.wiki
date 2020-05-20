@@ -23,6 +23,8 @@ Note that currently, these are all extremely rough ideas subject to change. I'm 
     * `kind2_action_operator` -> do different things if "GO" or if "TELEPORT" 
   * `game.h`/`game.c`
     * `move_room` -> General enough that it can be used for teleportation with no changes; does not check for connections, just moves to room as long as the room exists.
+
+Perhaps make teleportation available as an action, make action available as an effect BUT make non-effect teleportation illegal normally (and then custom actions can play with it as well?)
 ***
 ## Tentative Design
 Note that currently, these are all extremely rough ideas subject to change.
