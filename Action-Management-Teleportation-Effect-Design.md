@@ -15,7 +15,12 @@ Note that currently, these are all extremely rough ideas subject to change. I'm 
   * `game_action.h`/`game_action.c`
     * `do_effect`/`do_all_effects` -> Looks like these functions just change the attribute to modify; again, knowing what the game_action_effect_t overhaul will look like will affect what I do with this
   * `actionmanagement.c`
-    * In theory, should not have to change anything here - do effect will handle what happens when teleportation occurs
+    * If teleportation = only an effect - In theory, should not have to change anything here - do effect will handle what happens when teleportation occurs
+    * If teleportation = new action - hoo boy
+      * Overhaul `do_path_action` to generalize movement - would have to change parameters; how to specify teleportation?
+      * "TELEPORT [room]" -> "TELEPORT [path]"? Just use to wrap around room so that function header does not change
+  * `operations.c`
+    * `kind2_action_operator` -> do different things if "GO" or if "TELEPORT" 
   * `game.h`/`game.c`
     * `move_room` -> General enough that it can be used for teleportation with no changes; does not check for connections, just moves to room as long as the room exists.
 ***
