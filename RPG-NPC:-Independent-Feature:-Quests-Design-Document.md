@@ -23,8 +23,10 @@ typedef struct achievement_llist {
 typedef struct quest  {
     UT_hash_handle hh;
     char* quest_id;
-    achievement_llist_t *achievement_list;
-    item_t *reward;
+    achievement_llist_t *achievement_list;    //linked list struct holding a list of achievements that make up a quest
+    item_t *reward;    //reward of the quest is an item
+    bool started;    //true if the quest has been started
+    bool completed;    //true if the quest has been completed
 } quest_t;
 
 typedef struct quest quest_hash_t;
@@ -39,14 +41,26 @@ Besides the basic functionalities of new, init, and free there are also the foll
  */
 int add_achievement_to_quest(quest_t *quest, achievement_t *achievement_to_add);
 
-/* Checks if a quest is complete or not, and awards the necessary award if complete
- * returns SUCCESS OR FAILURE
+/* Starts a quest
+ * returns SUCCESS or FAILURE
  */
-int quest_complete(quest_t *quest);
+int start_quest(quest_t *quest);
 
+/* Checks the status of a quest
+ * returns status code for various status in the quest:
+ * 0: quest has been completed
+ * 1: quest has been started but not completed
+ * 2: quest has not been started
+ */
+int quest_status(quest_t *quest);
+
+/* rewards the prize to the player once the quest has been completed
+ * returns an item (possible to be added into the inventory of the player
+ */
+item_t *quest_completed(quest_t *quest);
 ```
 
-We also want to be the quest struct to be part of an npc  struct so that talking to an npc would begin a quest.
+We also want to be the quest struct to be part of an npc struct so that talking to an npc would begin a quest. Starting a quest, therefore, should be integrated into the dialogue trees of the npcs, so for example if the player responds accept to a quest, this initiates the star_quest function. This will have a similar means to initiating a battle in the game.  
 
 
 
