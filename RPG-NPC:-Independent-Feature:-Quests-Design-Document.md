@@ -65,9 +65,10 @@ We also want to be the quest struct to be part of an npc struct so that talking 
 ### Potential Future Features
 Our current design (and implementation) of quests is simplistic by design, leaving room for several additional features that can be implemented in future sprints or development cycles. Below is a list of such features, broadly in increasing order of expected complexity of implementation.
 
-1. The ability to have skill-based restrictions before allowing a player to attempt a quest.
-2. Completely integrate battles as missions for the quest.
-3. Coordinate quest stages based on rooms.
-4. The current implementation includes missions/achievements that must be completed in order to finish a quest. However, this is in the form of a linked list, eliminating the possibility of completing a quest in multiple ways (a tree of missions). A future implementation could expand to include multiple paths to completing the same quest.
+1. The ability to have more types of rewards (possibly even multiple items- how do we keep it open ended?)
+2. The ability to have skill-based restrictions before allowing a player to attempt a quest.
+3. Completely integrate battles as missions for the quest.
+4. Coordinate quest stages based on rooms.
+5. The current implementation includes missions/achievements that must be completed in order to finish a quest. However, this is in the form of a linked list, eliminating the possibility of completing a quest in multiple ways (a tree of missions). A future implementation could expand to include multiple paths to completing the same quest.
 
 
