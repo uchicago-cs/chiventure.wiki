@@ -14,6 +14,8 @@ typedef struct npc {
 } npc_t;
 
  typedef struct npc npc_hash_t;
+
+With the implementation of 
 ```
 This is further explained in the following feature design wiki: https://github.com/uchicago-cs/chiventure/wiki/RPG-NPC:-Independent-Feature:-NPC-Movement-Design-Document
 ## Quests
