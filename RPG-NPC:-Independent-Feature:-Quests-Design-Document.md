@@ -54,7 +54,7 @@ int start_quest(quest_t *quest);
  */
 int quest_status(quest_t *quest);
 
-/* rewards the prize to the player once the quest has been completed
+/* Rewards the prize to the player once the quest has been completed
  * returns an item (possible to be added into the inventory of the player
  */
 item_t *quest_completed(quest_t *quest);
@@ -64,8 +64,10 @@ We also want to be the quest struct to be part of an npc struct so that talking 
 
 ### Potential Future Features
 Our current design (and implementation) of quests is simplistic by design, leaving room for several additional features that can be implemented in future sprints or development cycles. Below is a list of such features, broadly in increasing order of expected complexity of implementation.
-1. Completely integrate battles as missions for the quest.
-2. The ability to have skill-based restrictions before allowing a player to attempt a quest.
-3. The current implementation includes missions/achievements that must be completed in order to finish a quest. However, this is in the form of a linked list, eliminating the possibility of completing a quest in multiple ways (a tree of missions). A future implementation could expand to include multiple paths to completing the same quest.
+
+1. The ability to have skill-based restrictions before allowing a player to attempt a quest.
+2. Completely integrate battles as missions for the quest.
+3. Coordinate quest stages based on rooms.
+4. The current implementation includes missions/achievements that must be completed in order to finish a quest. However, this is in the form of a linked list, eliminating the possibility of completing a quest in multiple ways (a tree of missions). A future implementation could expand to include multiple paths to completing the same quest.
 
 
