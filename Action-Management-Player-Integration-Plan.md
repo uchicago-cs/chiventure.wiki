@@ -26,11 +26,39 @@ The RPG team wants the following features (copied from [here](https://github.com
 
 ***
 ### Player Class
-This could be implemented as a struct in player.h that includes fields such as:
-* Class name
-* Base stats (stat struct, described later)
-* List of skills
+In the `dev` branch in the file `include/playerclass/class_structs.h`:
+``` C
+/* A player class struct storing the name, descriptions, attributes, 
+ * and stats */
+typedef struct class {
+    // Name of the class
+    char* name;
 
+    // A short description of the class
+    char* shortdesc;
+
+    // A long description of the class
+    char* longdesc;
+
+    // An object containing all the attributes of the class
+    obj_t* attributes;
+
+    // All the stats of the class
+    stats_t* stats;
+
+    // Class skilltree
+    skilltree_t* skilltree;
+
+    // Class combat actions
+    skill_t* combat;
+
+    // Class noncombat actions
+    skill_t* noncombat;
+
+} class_t;
+```
+
+The only addition necessary to the player struct would be a `class_t` field.
 ***
 
 ### Player Race
@@ -68,56 +96,82 @@ In this same branch, the RPG player stats team has already placed a `stats_hash_
 ***
 
 ### Player Skill Trees
-This could be included in the class struct.
+In the `skilltrees/skeleton_code` branch in the file `include/skilltrees/skilltrees.h`:
+``` C
+// Player’s skill, unique to each character:
+struct skill_t {
+    char* name;
+    unsigned int cur_level;
+    unsigned int experience;
+    char* description;
+    int (*execute_skill)(int param1, int param2);
+};
+
+typedef struct skill_t skill_t;
+
+// Struct which holds a player's every skill, differentiated by passive and
+// active.
+// When not holding a skill, each space in the passive or active skill lists is
+// defined as NULL.
+struct allskills_t {
+    skill_t** active_skills;
+    unsigned int cur_num_active;
+    unsigned int max_num_active;
+    skill_t** passive_skills;
+    unsigned int cur_num_passive;
+    unsigned int max_num_passive;
+};
+
+typedef struct allskills_t allskills_t;
+```
+
+The only addition necessary to the player struct would be an `allskills_t` field.
 
 ***
 
 ### Player Statuses
-Status could be implemented as a struct in game_action.h. This struct could include fields such as:
-* Name of status
-* List of effects
-* List of conditions that have to be met before removing status
-A list of status structs could then be added to the player struct.
+In the `rpg-stats` branch in the file `include/game-state/stats.h`:
+``` C
+ /* This struct represents an effect that changes player's stats.
+  * It contains:
+  *      the name of the effect,
+  *      which is also the key to the hashtable
+  *
+  *      a bool checking if the effect is activated
+  *
+  *      the duration of the effect
+  * 
+  *      a linked list, stat_mod, which contains the stats effected
+  *      and the modifier value for each stat
+  * */
+typedef struct effects{
+    char *name; 
+    bool status;
+    stat_mod_t *stat_list;
+    UT_hash_handle hh; 
+} stat_effect_t;
 
+typedef struct effects effects_hash_t;
+```
+In this same branch, the RPG player stats team has already placed an `effects_hash_t` field inside the `player_t` struct.
 ***
 
 ### Summary of Ideas
-Note that these are rough ideas, and some of the more pseudocode-y ideas are written as comments to be fleshed out more later.
-
-In player.h:
+Based on the structs built by the RPG teams, the player struct will end up looking like this:
 ```C
-typedef struct class {
-    char *name;
-    stats_hast_t *base_stats;
-    // skill tree from rpg skilltree team
-} class_t;
-
-typedef struct stats {
-    /* hh is used for hashtable, as provided in uthash.h*/
-    UT_hash_handle hh;
-    char *name;
-    int value;
-} stats_t;
-
-typedef struct stats stats_hash_t;
-
 /* A player in game */
 typedef struct player {
     /* hh is used for hashtable, as provided in uthash.h*/
     UT_hash_handle hh;
     char *player_id;
-    class_t *class;
-    char *race;
-    stats_hast_t *stats;
-    // list of statuses
+    int level;
+    int health;
+    int xp;
+    class_t *player_class;
+    char *player_race;
+    stats_hash_t *player_stats;
+    effects_hash_t *player_effects;
+    allskills_t *player_skills;
     item_hash_t *inventory;
 } player_t;
-```
-And in game_action.h:
-``` C
-typedef struct status {
-    char *name;
-    // effects list
-    // conditions list
-} status_t;
 ```
