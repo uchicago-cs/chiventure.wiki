@@ -32,7 +32,7 @@ typedef struct quest  {
 typedef struct quest quest_hash_t;
 ```
 
-This is basically the outline of the four structs that we will be using for quests. The mission is kept as a union for now, however upon implementation this may change into a struct in itself, and each achievement is then converted into a linked list so that it can be passed into a quests struct. The quest struct is then made hashable so that each quest can be reference by a quest_id.
+This is basically the outline of the four structs that we will be using for quests. The mission is kept as a union for now, however upon implementation this may change into a struct in itself, and each achievement is then converted into a linked list so that it can be passed into a quests struct. The quest struct is then made hashable so that each quest can be referenced by a quest_id.
 
 Besides the basic functionalities of new, init, and free there are also the following basic quest functions:
 ```C
@@ -62,5 +62,10 @@ item_t *quest_completed(quest_t *quest);
 
 We also want to be the quest struct to be part of an npc struct so that talking to an npc would begin a quest. Starting a quest, therefore, should be integrated into the dialogue trees of the npcs, so for example if the player responds accept to a quest, this initiates the star_quest function. This will have a similar means to initiating a battle in the game.  
 
+### Potential Features to Implement in the Future
+Our current design (and implementation) of quests is simplistic by design, leaving room for several additional features that can be implemented in future sprints or development cycles. Below is a list of such features, broadly in increasing order of expected complexity of implementation.
+1. Completely integrate battles as missions for the quest.
+2. The ability to have skill based restrictions before allowing a player to attempt a quest.
+3. The current implementation includes missions/achievements that must be completed in order to finish a quest. However, this is in the form of a linked list, eliminating the possibility of completing a quest in multiple ways (a tree of missions). A future implementation could expand to include multiple paths to completing the same quest.
 
 
