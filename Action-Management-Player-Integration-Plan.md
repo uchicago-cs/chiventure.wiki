@@ -17,6 +17,7 @@ The RPG team wants the following features (copied from [here](https://github.com
 * Player class (monk, knight, healer, ninja, etc.) with different skills/stats 
   * Handled by team RPG player class
 * Player race (human, orc, elf, etc.)
+  * Handled by ?
 * Player stats, such as health, experience, speed, attack, mana, stamina, charisma, etc. 
   * Handled by team RPG player stats
 * Skill trees (unlock spells like teleportation, lock-picking, or magic light sources for some random underwater room that would put a normal torch out) 
@@ -157,7 +158,7 @@ In this same branch, the RPG player stats team has already placed an `effects_ha
 ***
 
 ### Summary of Ideas
-Based on the structs built by the RPG teams, the player struct will end up looking like this:
+Based on the structs built by the RPG teams, the player struct will end up looking something like this:
 ```C
 /* A player in game */
 typedef struct player {
