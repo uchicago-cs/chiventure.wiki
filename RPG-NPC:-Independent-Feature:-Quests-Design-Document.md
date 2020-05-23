@@ -25,7 +25,7 @@ typedef struct quest  {
     char* quest_id;
     achievement_llist_t *achievement_list;    //linked list struct holding a list of achievements that make up a quest
     item_t *reward;    //reward of the quest is an item
-    int started;    //0 if quest is started, 1 if in progress, 2 if completed
+    int progress;    //0 if quest is started, 1 if in progress, 2 if completed
 } quest_t;
 
 typedef struct quest quest_hash_t;
