@@ -5,7 +5,7 @@
 This document will outline the design of player interaction with NPCs. This will intersect with action management, UI, and CLI.
 
 ## Important Existing Interfaces
-#### action_structs.h
+#### action-management/action_structs.h
 
 This file includes an enum outlining the current actions that are doable for the player (which the CLI can parse). These actions are split into three "kinds." We propose three new kinds to handle actions involving NPCs:
 - KIND 4 ACTIONS - ACTION <npc\>
@@ -17,6 +17,13 @@ This file includes an enum outlining the current actions that are doable for the
     - It is possible that this kind will simply involve two calls to actions in kind 5.
 
 It is important to note that these functions will likely not involve much of the existing action management code, as they will have to interact with the new NPC struct. For this reason, we plan to create an npc_action module within the current NPC folders. **They are named kinds 4, 5, and 6 just to avoid confusion with the existing kinds.**
+
+#### action-management/actionmanagement.h
+This file contains the interface for the new, init, and free functions for the action_type_t struct. It also includes a function that creates a list of all supported actions. Finally, it has one function for each kind to execute an action of that kind.
+
+#### game-state/game_action.h
+This file gets a little complicated. It deals with a new struct (game_action_t) which is actually defined in item.h. A game_action_t contains a hash handle, a string action name, a list of action_conditions, a list of action_effects, and strings for both success and failure. Both an action_contintion (game_action_condition_t) and an action_affect (game_action_effect_t) contain an item, an attribute, an attribute_value_t, and it is a linked list, containing a *next pointer to another of itself. I believe (and hope) that our version of this will get to be less complicated, as we don't currently have anything like "attributes" currently implemented. However, after much review of game-state/item.h, I do not really understand why attributes, so it is possible that we will have to attach them to NPCs or create our own version of them for NPCs.
+
 
 ## New npc_action module
 #### npc_action_structs.h
@@ -56,3 +63,9 @@ Keeping the same structure as the existing action management code is good for co
 - A function that creates a linked list of support npc actions.
 - Functions that execute each kind of npc action.
 
+#### npc_game_action.h
+TBD
+
+## Modification of Existing Files
+#### game-state/npc.c || .h
+A field will need to be added to the existing NPC struct to hold the actions that are allowed to be performed on the NPC (it will be assumed that all NPCs can talk, but only some can battle or trade, etc.). Whether this will be an npc_action_type_hash_t or a game_npc_action_hash_t. For the current actions and items, this looks like the `game_action_hash_t *actions` field in the item struct. It is unclear whether NPCs require the additional level of abstraction that is game_actions, or whether we cam just work with npc_action_types.
