@@ -27,7 +27,7 @@ The RPG team wants the following features (copied from [here](https://github.com
 
 ***
 ### Player Class
-In the `dev` branch in the file `include/playerclass/class_structs.h`:
+In the `dev` branch in the file `include/playerclass/class_structs.h` ([link](https://github.com/uchicago-cs/chiventure/blob/dev/include/playerclass/class_structs.h)):
 ``` C
 /* A player class struct storing the name, descriptions, attributes, 
  * and stats */
@@ -68,7 +68,7 @@ As of right now, it seems like a player's race will have no effects on stats/ski
 ***
 
 ### Player Stats
-In the `rpg-stats` branch in the file `include/game-state/stats.h`:
+In the `rpg-stats` branch in the file `include/game-state/stats.h` ([link](https://github.com/uchicago-cs/chiventure/blob/rpg-stats/include/game-state/stats.h)):
 
 ``` C
 /* This struct represents a stat of the player.
@@ -97,7 +97,7 @@ In this same branch, the RPG player stats team has already placed a `stats_hash_
 ***
 
 ### Player Skill Trees
-In the `skilltrees/skeleton_code` branch in the file `include/skilltrees/skilltrees.h`:
+In the `skilltrees/skeleton_code` branch in the file `include/skilltrees/skilltrees.h` ([link](https://github.com/uchicago-cs/chiventure/blob/skilltrees/skeleton_code/include/skilltrees/skilltrees.h)):
 ``` C
 // Player’s skill, unique to each character:
 struct skill_t {
@@ -131,7 +131,7 @@ The only addition necessary to the player struct would be an `allskills_t` field
 ***
 
 ### Player Statuses
-In the `rpg-stats` branch in the file `include/game-state/stats.h`:
+In the `rpg-stats` branch in the file `include/game-state/stats.h` ([link](https://github.com/uchicago-cs/chiventure/blob/rpg-stats/include/game-state/stats.h)):
 ``` C
  /* This struct represents an effect that changes player's stats.
   * It contains:
