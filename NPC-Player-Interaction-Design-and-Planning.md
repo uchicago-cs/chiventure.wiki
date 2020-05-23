@@ -19,7 +19,7 @@ This file includes an enum outlining the current actions that are doable for the
 It is important to note that these functions will likely not involve much of the existing action management code, as they will have to interact with the new NPC struct. For this reason, we plan to create an npc_action module within the current NPC folders. **They are named kinds 4, 5, and 6 just to avoid confusion with the existing kinds.**
 
 ## New npc_action module
-#### npc_action struct
+#### npc_action_structs.h
 If we base this struct on the current action_type_t struct and its supporting enums, it will look something like this:
 
 ``` C
@@ -50,3 +50,9 @@ typedef struct npc_action_type {
 } npc_action_type_t;
 ```
 Keeping the same structure as the existing action management code is good for continuity and reflects our method with the game-state npc files.
+
+#### npc_actionmanagement.h
+- New, init, and free functions for npc_action_type_t structs.
+- A function that creates a linked list of support npc actions.
+- Functions that execute each kind of npc action.
+
