@@ -27,7 +27,7 @@ enum npc_actions {
     // KIND 4 ACTIONS
     TALK_TO,
     IGNORE,
-    // ATTACK
+    // ATTACK,
     
     // KIND 5 ACTIONS
     GIVE,
