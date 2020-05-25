@@ -57,4 +57,19 @@ typedef struct stat_mod {
 
 
 ###### Version 1.1
-After meeting with Borja, we want to introduce the global stats and effects struct. This way we can specify the structs and 
+After meeting with Borja, we want to introduce the global stats and effects struct, which ensures the devs will be able to specify the possible stats and effects with the maximal value they could have in the game. The struct has not been finalized but it's partially implemented.
+
+<details>
+<summary> The Global stats</summary>
+
+The implementation is as follows
+```C
+typedef struct stats_global{
+    char *name;
+    double max;
+    UT_hash_handle hh; 
+} stat_global_t;
+
+typedef struct stats_global stats_global_hash_t;
+```
+</details>
