@@ -43,6 +43,7 @@ For example, we could have a player with a health stat that has 50/100 as the pl
 
 <details>
 <summary> Modifier </summary>
+
 ```C
 double modifier;
 ```
