@@ -20,9 +20,16 @@ typedef struct stats {
 
 typedef struct stats stats_hash_t;
 ```
-***
+<details>
+<summary> global </summary>
+
+```C
+stats_global_t *global;
+```
+
 Note that the stats_global_t is a struct covered in version 1.1, where the pointer points to the global list of stats that will be available in the game. 
 
+</details>
 
 <details> 
 <summary>Value and Max </summary> 
@@ -117,6 +124,17 @@ For example, let's say we two effects "stunned" and "poisoned". Each of them aff
 
 
 </details>
+
+<details>
+<summary> Duration </summary>
+
+```C
+int duration;
+```
+
+The duration is supposed to indicate the turns that are left for the effect to be on, since the battle system wants a pokemon style game. Hence we have the duration as an int.  
+</details>
+
 
 </details>
 
