@@ -164,7 +164,7 @@ typedef struct stats_global stats_global_hash_t;
 double max;
 ```
 
-For disambuiguity, the max in the global struct differs from the max in stat struct. See Max under Stats struct for more details. 
+To disambiguate, the max in the global struct differs from the max in stat struct. See Max under Stats struct for more details. 
 </details>
 
 </details>
