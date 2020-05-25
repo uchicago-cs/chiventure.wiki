@@ -23,7 +23,7 @@ typedef struct stats stats_hash_t;
 ***
 Note that the stats_global_t is a struct covered in version 1.1, where the pointer points to the global list of stats that will be available in the game. 
 
-<documentation>
+
 <details> 
 <summary>Value and Max </summary> 
 Any stat will have a base value, i.e., 
@@ -40,7 +40,18 @@ double max;
 
 For example, we could have a player with a health stat that has 50/100 as the player's health stat. The 50 here denotes the base value, and 100 denotes the max value. Keep in mind that the max value inside the stats struct differs from the max value from global stat struct. The max in stats struct specifies the current maximal value of a given stat, so it could vary based on the level or other factors, whereas the max value from global stat struct denotes the maximal value that any such stat could ever have, regardless of levels and player class.
 </details>
-</documentation>
+<summary> Modifier </summary>
+<details>
+
+```C
+double modifier;
+```
+
+The way that the final value of a stat is calculated is through multiplying it with the modifier. Note the difference between modifier in stat struct and modifier in effect struct: the modifier in stat struct is used to calculate the final value of a stat, whereas modifier in effect struct is used for a specific effect on the stat. In other words, the stat modifier is cumulative in that it takes all of the modifiers from the effect struct, gets multiplied by each of the effect modifiers, and computes a cumulative modifier. 
+Going back to the example we had under the Value and Max. Let's say the cumulative health modifier entry is 1.2, and the player has health 50/100. The final calculation will give 50 * 1.2 = 60 as the final stat value. 
+</details>
+
+
 </details>
 
 <details>
