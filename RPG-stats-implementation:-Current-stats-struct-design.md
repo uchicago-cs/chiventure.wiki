@@ -3,7 +3,7 @@ This wiki page is devoted to documenting how the player stats team designs and i
 
 ###### Version 1.0
 
-
+Idea for our implementation comes from 
 <details>
 <summary>Player Stats Implementation</summary>
 
@@ -48,7 +48,7 @@ For example, we could have a player with a health stat that has 50/100 as the pl
 double modifier;
 ```
 
-The way that the final value of a stat is calculated is through multiplying it with the modifier. Note the difference between modifier in stat struct and modifier in effect struct: the modifier in stat struct is used to calculate the final value of a stat, whereas modifier in effect struct is used for a specific effect on the stat. In other words, the stat modifier is cumulative in that it takes all of the modifiers from the effect struct, gets multiplied by each of the effect modifiers, and computes a cumulative modifier. 
+
 Going back to the example we had under the Value and Max. Let's say the cumulative health modifier entry is 1.2, and the player has health 50/100. The final calculation will give 50 * 1.2 = 60 as the final stat value. 
 </details>
 
@@ -79,6 +79,15 @@ bool status;
 indicates if an effect is on or off. 
 </details>
 
+<details>
+<summary> Stat_list</summary>
+
+```C
+stat_mod *stat_list;
+```
+
+Because one effect could be affecting multiple stats, we used the UT list struct to keep track of the connections between stats and effects. Further explanation could be found below.  
+</details>
 
 </details>
 
@@ -95,6 +104,19 @@ typedef struct stat_mod {
 } stat_mod_t;
 ```
 
+<details>
+<summary> Modifier </summarh>
+
+```C
+double modifier;
+```
+
+The way that the final value of a stat is calculated is through multiplying it with the modifier. Note the difference between modifier in stat struct and modifier in effect struct: the modifier in stat struct is used to calculate the final value of a stat, whereas modifier in effect struct is used for a specific effect on the stat. In other words, the stat modifier is cumulative in that it takes all of the modifiers from the effect struct, gets multiplied by each of the effect modifiers, and computes a cumulative modifier.
+
+For example, let's say we two effects "stunned" and "poisoned". Each of them affects the player's health by a modifier of 0.8. The modifier will be passed into the stats struct's modifier entry, which will be 0.8 * 0.8 = 0.64. The final value of the health stat will be the base value times 0.64.   
+
+
+</details>
 </details>
 
 
