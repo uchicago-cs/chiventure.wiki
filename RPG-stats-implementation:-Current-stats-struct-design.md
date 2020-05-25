@@ -156,4 +156,15 @@ typedef struct stats_global{
 
 typedef struct stats_global stats_global_hash_t;
 ```
+
+<details>
+<summary>Max</summary>
+
+```C
+double max;
+```
+
+For disambuiguity, the max in the global struct differs from the max in stat struct. See Max under Stats struct for more details. 
+</details>
+
 </details>
