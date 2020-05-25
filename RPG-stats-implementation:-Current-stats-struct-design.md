@@ -1,4 +1,4 @@
-This wiki page is devoted to documenting how the player stats team designs and implements the stats and effects struct. ***Note that it's still a work in progress and will be updated once there are new changes. 
+This wiki page is devoted to documenting how the player stats team designs and implements the stats and effects struct. *** Note that it's still a work in progress and will be updated once there are new changes. 
 
 
 ###### Version 1.0
@@ -10,7 +10,7 @@ This wiki page is devoted to documenting how the player stats team designs and i
 
 The implementation is as follows
 ```C
-    typedef struct stats {
+typedef struct stats {
     stats_global_t *global;
     double val;
     double max;
@@ -21,7 +21,21 @@ The implementation is as follows
 typedef struct stats stats_hash_t;
 ```
 
+<details>
+<summary>Player effects Implementation</summary>
 
+
+The implementation is as follows
+```C
+typedef struct effects{
+    char *name; 
+    bool status;
+    stat_mod_t *stat_list;
+    UT_hash_handle hh; 
+} stat_effect_t;
+
+typedef struct effects effects_hash_t;
+```
 
 
 ###### Version 1.1
