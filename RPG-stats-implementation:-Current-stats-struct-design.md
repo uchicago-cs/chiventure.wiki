@@ -37,7 +37,7 @@ typedef struct effects{
 
 typedef struct effects effects_hash_t;
 ```
-
+</details>
 
 ###### Version 1.1
 After meeting with Borja, we want to introduce the global stats and effects struct. This way we can specify the structs and 
