@@ -20,6 +20,7 @@ typedef struct stats {
 
 typedef struct stats stats_hash_t;
 ```
+</details>
 
 <details>
 <summary>Player effects Implementation</summary>
