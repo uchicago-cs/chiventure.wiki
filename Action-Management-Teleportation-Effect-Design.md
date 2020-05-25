@@ -1,10 +1,34 @@
 # Team Action Management - Teleportation Effect Design
 ***
-## Introduction
-While there is currently support for several different types of effects, one effect that is not yet supported is teleportation. The basic idea is that if an item with this effect is interacted with, then the player is transported to a location.
+## Introduction - General Ideas
+While the original issue was to "introduce teleportation as an effect of performing an action," I have decided that it would be better to instead introduce teleportation as a new supported action.
+* This action would NOT, under normal circumstances, be allowed to happen
+  * Ex: a player cannot just type "TELEPORT [place]" at the beginning of a game and have the action automatically complete
+* This action is meant to be used under special circumstances
+  * Examples:
+    * Used in a teleportation spell unlocked via skill trees
+    * Used as an effect of completing an action (such as interacting with an object or talking to an NPC)
+* This design focuses ONLY on the implementation of teleportation as an action
+  * This design will NOT define any special circumstances in which it can be used
+* While teleportation will not be able to be used with the current chiventure code, it could be useful down the line when special circumstances are implemented
 ***
-## Ideas
-Note that currently, these are all extremely rough ideas subject to change. I'm basically using this page as a soundboard at which I throw whatever ideas I come up with. This will be cleaned up eventually.
+## Implementation Details
+* Action Management include
+  * `action_structs.h` -> Add "TELEPORT" to the actions enum
+* Action Management src
+  * `get_actions.c` -> Add `{"TELEPORT", PATH}` to the valid_actions list
+  * `actionmanagement.c` -> Alter `do_path_action`; additional details below
+* Action Management tests
+  * `test_get_actions.c` -> Update/add to tests appropriately
+  * `test_path_actions.c` -> Update/add to tests appropriately
+* do_path_action
+***
+## Final Notes
+I have no other notes regarding this design at the moment.
+***
+## Initial Brainstorming
+I am leaving the notes that I came up with at the beginning of the design process down here in case I or anyone else need them for future reference. However, these should not be considered part of the final design. Remember that the original issue was to introduce teleportation just as an action effect, so some of these notes are written with this context in mind.
+
 * Relevant files:
   * `item.h`
     * `game_action_effect_t` -> Talk to Isaac about how he's overhauling it
@@ -34,15 +58,3 @@ Perhaps make teleportation available as an action, make action available as an e
 * Could be useful down the road if teleportation can be added as an effect, used as a spell, etc; but as of right now, teleportation would not be able to be utilized
 * Therefore, is it even useful to implement this now?
 * Clean this up and ask the team tomorrow
-* 
-***
-## Tentative Design
-Note that currently, these are all extremely rough ideas subject to change.
-* Teleportation as a new action rather than just an effect
-* game_action_effect_t can store an action?
-***
-## Implementation Details
-In Progress
-***
-## Final Notes
-In Progress
