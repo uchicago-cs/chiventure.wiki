@@ -39,5 +39,21 @@ typedef struct effects effects_hash_t;
 ```
 </details>
 
+<details>
+<summary> Linking an effect to multiple stats
+The implementation is as follows
+```c
+typedef struct stat_mod {
+    stats_t *stat;
+    double modifier;
+    int duration;
+    struct stat_mod *next;
+} stat_mod_t;
+```
+
+</details>
+
+
+
 ###### Version 1.1
 After meeting with Borja, we want to introduce the global stats and effects struct. This way we can specify the structs and 
