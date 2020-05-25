@@ -23,7 +23,7 @@ typedef struct stats stats_hash_t;
 ***
 Note that the stats_global_t is a struct covered in version 1.1, where the pointer points to the global list of stats that will be available in the game. 
 
-<details>
+<details>### 
 <summary>Value and Max </summary> 
 Any stat will have a base value, i.e., 
 
