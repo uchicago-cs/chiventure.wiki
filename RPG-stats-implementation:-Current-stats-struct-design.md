@@ -42,7 +42,7 @@ typedef struct effects effects_hash_t;
 <details>
 <summary> Linking an effect to multiple stats
 The implementation is as follows
-```c
+```C
 typedef struct stat_mod {
     stats_t *stat;
     double modifier;
