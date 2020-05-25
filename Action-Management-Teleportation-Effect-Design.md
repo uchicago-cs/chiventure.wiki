@@ -22,6 +22,7 @@ While the original issue was to "introduce teleportation as an effect of perform
   * `test_get_actions.c` -> Update/add to tests appropriately
   * `test_path_actions.c` -> Update/add to tests appropriately
 * do_path_action
+  * In progress
 ***
 ## Final Notes
 I have no other notes regarding this design at the moment.
