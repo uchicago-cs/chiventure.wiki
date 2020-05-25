@@ -75,7 +75,216 @@ Player stats will allow us to link to the Exp gain functions in their work in or
 </details>
 
 # Design Document for Skill Trees
-###### Version 1.0
+## Version 2.0
+
+Much of the high-level design philosophy remains the same as from the previous version, which can be seen below. However, there have been a few structural changes, as well as some function-renamings, that justify incrementing the version number, as well as updating documentation regarding the design of this module. 
+
+This documentation is accurate and reflective of the ```skilltrees/skill_tree``` developmental branch, which will hold all updates in code. Headers are found in ```include/skilltrees```, and include the following files:
+
+* ```stdst.h```
+* ```skill.h```
+* ```inventory.h```
+* ```skilltree.h```
+
+The implementations will be found in the corresponding source files ```*.c``` located in ```src/```. 
+
+<details>
+<summary>Individual Skill Tree</summary>
+
+The following structs will be used to store skils associated with individual players:
+ 
+```C
+typedef char* (*skill_effect_t)(char*);
+
+typedef struct skill {
+    // The skill ID that uniquely identifies the skill
+    sid_t sid;
+
+    // The skill type
+    skill_type_t type;
+
+    // The name of the skill
+    char* name;
+
+    // The description of the skill
+    char* desc;
+
+    // The player's current level of the skill
+    unsigned int level;
+
+    // The player's current experience points associated with the skill
+    unsigned int xp;
+
+    // The pointer to the function that will execute the skill effect
+    skill_effect_t effect;
+
+} skill_t;
+
+typedef struct inventory {
+    // An array of active skills belonging to a player
+    skill_t** active;
+
+    // The number of active skills belonging to a player
+    unsigned int nactive;
+
+    // The maximum number of active skills a player can possess
+    // (This field helps to enforce skill tree balancing)
+    unsigned int max_active;
+
+    // An array of passive skills belonging to a player
+    skill_t** passive;
+
+    // The number of passive skills belonging to a player
+    unsigned int npassive;
+
+    // The maximum number of passive skills a player can possess
+    // (This field helps to enforce skill tree balancing)
+    unsigned int max_passive;
+
+} inventory_t;
+```
+
+Each skill will have a corresponding ```skill_t``` struct corresponding to it which holds all of the critical information,
+and all of these skills will be held in a ```inventory_t``` struct, of which, each player will have exactly one of. 
+
+```sid_t sid``` and ```skill_type_t type``` are enum-types that will be defined when the global skill tree is created. ```skill_effect_t effect``` is a function pointer that points to a corresponding function, which could have additional parameters, that reflects the effects of using the skill. 
+
+To interact with the basic skill structs, the following functions are used:
+```C
+skill_t* skill_new(sid_t sid, skill_type_t type, char* name, char* desc,
+                   skill_effect_t effect);
+int skill_init(skill_t* skill, sid_t sid, skill_type_t type, char* name,
+               char* desc, unsigned int level, unsigned int xp,
+               skill_effect_t effect);
+int skill_free(skill_t* skill);
+char* skill_execute(skill_t* skill, char* args);
+```
+More details on these functions can be found in ```include/skill.h```. 
+
+To interact with the inventory structs, the following functions are used:
+```C
+inventory_t* inventory_new(unsigned int max_active, unsigned int max_passive);
+int inventory_free(inventory_t* inventory);
+int inventory_skill_add(inventory_t* inventory, skill_t* skill);
+int inventory_has_skill(inventory_t* inventory, sid_t sid, skill_type_t type);
+int inventory_skill_remove(inventory_t* inventory, skill_t* skill);
+```
+More details on these functions can be found in ```include/inventory.h```. 
+</details>
+
+<details>
+
+<summary>Global Skill Tree</summary>
+
+The global skill tree will be stored in the following structs:
+
+```C
+typedef enum sid {
+    // Example 1
+    UNLOCK_DOOR,
+
+    // Example 2
+    DEFUSE_BOMB,
+
+    // Example 3
+    CHOP_TREE,
+
+    // Example 4
+    INNER_PEACE,
+
+} sid_t;
+
+typedef enum skill_type {
+    // Denotes active skill
+    ACTIVE,
+
+    // Denotes passive skill
+    PASSIVE,
+
+} skill_type_t;
+
+typedef struct branch {
+    // The skill ID that uniquely identifies the skill
+    sid_t sid;
+
+    // The list of prerequisite skills to acquire skill `sid`
+    skill_t** prereqs;
+
+    // The number of prerequisite skills
+    unsigned int nprereqs;
+
+    // The maximum level to which the skill can be upgraded
+    unsigned int max_level;
+
+    // The number of experience points needed to level up
+    unsigned int min_xp;
+
+} branch_t;
+
+typedef enum tid {
+    // Example 1
+    HEALTH,
+
+    // Example 2
+    COMBAT,
+
+    // Example 3
+    CHARMS,
+
+    // Example 4
+    POTIONS,
+
+} tid_t;
+
+typedef struct tree {
+    // The tree ID that uniquely identifies the tree
+    tid_t tid;
+
+    // The list of tree branches
+    branch_t** branches;
+
+    // The number of tree branches
+    unsigned int nbranches;
+
+} tree_t;
+```
+Each skill will have one ```branch_t``` struct associated with it to hold the critical information. These branches will be stored in a ```tree_t```, each of which has a unique ```tid_t```, which is an enum-type corresponding to a different distinct skill-tree that the player has access to. In each game, there is a potential to have multiple ```tree_t```'s, all of which are mapped in the ```tid_t``` enum-type. 
+
+To interact with theses structs, use the following functions:
+
+```C
+branch_t* branch_new(sid_t sid, unsigned int nprereqs, unsigned int max_level,
+                      unsigned int min_xp);
+int branch_free(branch_t* branch);
+int branch_prereq_add(branch_t* branch, skill_t* prereq);
+int branch_prereq_remove(branch_t* branch, skill_t* prereq);
+tree_t* tree_new(tid_t tid, unsigned int nbranches);
+int tree_free(tree_t* tree);
+int tree_branch_add(tree_t* tree, branch_t* branch);
+int tree_has_branch(tree_t* tree, sid_t sid);
+int tree_branch_remove(tree_t* tree, branch_t* branch);
+```
+More details on these functions can be found in the ```include/skilltree.h``` file. 
+</details>
+<details>
+<summary>Interactions between Both</summary>
+Here are a few higher level functions that interact at the intersection of the individual player skill tree and the global skill tree:
+
+```C
+skill_t** prereqs_all(tree_t* tree, sid_t sid, unsigned int* nprereqs);
+skill_t** prereqs_acquired(tree_t* tree, inventory_t* inventory, sid_t sid,
+                           unsigned int* nacquired);
+skill_t** prereqs_missing(tree_t* tree, inventory_t* inventory, sid_t sid,
+                          unsigned int* nmissing);
+void levels_update(tree_t* tree, inventory_t* inventory);
+int inventory_skill_acquire(tree_t* tree, inventory_t* inventory, sid_t sid);
+```
+More details on these functions can be found in the ```include/skilltree.h``` file. 
+
+On a general note, this section is where most additional features will be added to support higher level interactions and interfacing with the module. 
+</details>
+
+## Version 1.0
 
 Our design is based around two main objects:
 
