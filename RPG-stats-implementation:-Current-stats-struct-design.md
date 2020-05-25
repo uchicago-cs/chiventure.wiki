@@ -105,7 +105,7 @@ typedef struct stat_mod {
 ```
 
 <details>
-<summary> Modifier </summarh>
+<summary> Modifier </summary>
 
 ```C
 double modifier;
@@ -117,6 +117,7 @@ For example, let's say we two effects "stunned" and "poisoned". Each of them aff
 
 
 </details>
+
 </details>
 
 
