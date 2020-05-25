@@ -19,14 +19,22 @@ Note that currently, these are all extremely rough ideas subject to change. I'm 
     * If teleportation = new action - hoo boy
       * Overhaul `do_path_action` to generalize movement - would have to change parameters; how to specify teleportation?
       * "TELEPORT [room]" -> "TELEPORT [path]"? Just use to wrap around room so that function header does not change
+        * 
       * Make sure to update get_actions.c so that cli registers stuff appropriately
   * `operations.c`
     * `kind2_action_operator` -> do different things if "GO" or if "TELEPORT" 
-    * Or is that even necessary for now? After all, user should NOT be allowed to teleport normally, so if path find does not work then teleport via typing command "TELEPORT [path]" will fail -> leave that as a problem for someone else?
+    * Or is that even necessary for now? After all, user should NOT be allowed to teleport normally, so if path find does not work then teleport via typing command "TELEPORT [path]" will fail -> leave that as a problem for someone else? Yeah I like that idea
   * `game.h`/`game.c`
     * `move_room` -> General enough that it can be used for teleportation with no changes; does not check for connections, just moves to room as long as the room exists.
 
 Perhaps make teleportation available as an action, make action available as an effect BUT make non-effect teleportation illegal normally (and then custom actions can play with it as well?)
+
+* Create helper function for WDL -> add teleportation as effect(item, item_action, room_to_teleport_to)
+* Implement teleportation as an action, write tests for it
+* Could be useful down the road if teleportation can be added as an effect, used as a spell, etc; but as of right now, teleportation would not be able to be utilized
+* Therefore, is it even useful to implement this now?
+* Clean this up and ask the team tomorrow
+* 
 ***
 ## Tentative Design
 Note that currently, these are all extremely rough ideas subject to change.
