@@ -40,9 +40,9 @@ double max;
 
 For example, we could have a player with a health stat that has 50/100 as the player's health stat. The 50 here denotes the base value, and 100 denotes the max value. Keep in mind that the max value inside the stats struct differs from the max value from global stat struct. The max in stats struct specifies the current maximal value of a given stat, so it could vary based on the level or other factors, whereas the max value from global stat struct denotes the maximal value that any such stat could ever have, regardless of levels and player class.
 </details>
-<summary> Modifier </summary>
-<details>
 
+<details>
+<summary> Modifier </summary>
 ```C
 double modifier;
 ```
@@ -69,6 +69,16 @@ typedef struct effects{
 
 typedef struct effects effects_hash_t;
 ```
+<details>
+<summary> Status </summary>
+
+```C
+bool status;
+```
+indicates if an effect is on or off. 
+</details>
+
+
 </details>
 
 <details>
