@@ -167,13 +167,4 @@ npc_mov_t *auto_gen_movement(npc_t *npc, room_t *starting_room);
 ```
 
 Note that the  final function is more comlpex and therefore may require helper functions.
-
-### NPC movement within a room [tentative]
-Another potential feature that we could implement as a part of NPC movement would be position of an NPC in a specific room, or movement of NPCs within the room. Requirements for such a feature could be:
-* Storing the position of an NPC relative to a landmark in a room (possibly the door/entrance) and storing the path of its motion relative to that
-* A tag (possibly an enum) that reflects whether the NPC is one that moves or stays stationary
-
-This sub-feature would essentially depend on the complexity of the room implementation and can be thought of in a later sprint if necessary.
-
-For now this is a very tentative design of how to implement npc spawn in rooms and npc movement between rooms, but further discussion between the npc team and rpg open-world team would provide added clarification of whether such ideas would fit with their design and implementation.
  
