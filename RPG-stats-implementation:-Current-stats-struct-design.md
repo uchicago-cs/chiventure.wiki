@@ -167,6 +167,9 @@ double max;
 To disambiguate, the max in the global struct differs from the max in stat struct. See Max under Stats struct for more details. 
 </details>
 
+
+</details>
+
 <details>
 <summary>Global effect</summary>
 
@@ -185,5 +188,4 @@ typedef struct effects_global effects_global_hash_t;
 
 ```
 
-</details>
 </details>
