@@ -3,6 +3,9 @@
 
 ## Introduction
 This document will outline the design of player interaction with NPCs. This will intersect with action management, UI, and CLI.
+ * [Important Existing Interfaces](#important-existing-interfaces)
+ * [New NPC Action Module](#new-npc-action-module)
+ * [Modification of Existing Files](#modification-of-existing-files)
 
 ## Important Existing Interfaces
 #### action-management/action_structs.h
@@ -25,7 +28,7 @@ This file contains the interface for the new, init, and free functions for the a
 This file gets a little complicated. It deals with a new struct (game_action_t) which is actually defined in item.h. A game_action_t contains a hash handle, a string action name, a list of action_conditions, a list of action_effects, and strings for both success and failure. Both an action_contintion (game_action_condition_t) and an action_affect (game_action_effect_t) contain an item, an attribute, an attribute_value_t, and it is a linked list, containing a *next pointer to another of itself. I believe (and hope) that our version of this will get to be less complicated, as we don't currently have anything like "attributes" currently implemented. However, after much review of game-state/item.h, I do not really understand why attributes, so it is possible that we will have to attach them to NPCs or create our own version of them for NPCs.
 
 
-## New npc_action module
+## New NPC Action Module
 #### npc_action_structs.h
 If we base this struct on the current action_type_t struct and its supporting enums, it will look something like this:
 
