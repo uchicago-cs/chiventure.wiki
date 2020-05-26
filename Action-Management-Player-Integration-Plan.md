@@ -97,36 +97,59 @@ In this same branch, the RPG player stats team has already placed a `stats_hash_
 ***
 
 ### Player Skill Trees
-In the `skilltrees/skeleton_code` branch in the file `include/skilltrees/skilltrees.h` ([link](https://github.com/uchicago-cs/chiventure/blob/skilltrees/skeleton_code/include/skilltrees/skilltrees.h)):
+In the `skilltrees/skill_tree` branch in the file `include/skilltrees/stdst.h` ([link](https://github.com/uchicago-cs/chiventure/blob/skilltrees/skill_tree/include/skilltrees/stdst.h)):
 ``` C
-// Player’s skill, unique to each character:
-struct skill_t {
+/* An INDIVIDUAL skill, belonging to a player */
+typedef struct skill {
+    // The skill ID that uniquely identifies the skill
+    sid_t sid;
+
+    // The skill type
+    skill_type_t type;
+
+    // The name of the skill
     char* name;
-    unsigned int cur_level;
-    unsigned int experience;
-    char* description;
-    int (*execute_skill)(int param1, int param2);
-};
 
-typedef struct skill_t skill_t;
+    // The description of the skill
+    char* desc;
 
-// Struct which holds a player's every skill, differentiated by passive and
-// active.
-// When not holding a skill, each space in the passive or active skill lists is
-// defined as NULL.
-struct allskills_t {
-    skill_t** active_skills;
-    unsigned int cur_num_active;
-    unsigned int max_num_active;
-    skill_t** passive_skills;
-    unsigned int cur_num_passive;
-    unsigned int max_num_passive;
-};
+    // The player's current level of the skill
+    unsigned int level;
 
-typedef struct allskills_t allskills_t;
+    // The player's current experience points associated with the skill
+    unsigned int xp;
+
+    // The pointer to the function that will execute the skill effect
+    skill_effect_t effect;
+
+} skill_t;
+
+/* ALL the skills belonging to a player */
+typedef struct inventory {
+    // An array of active skills belonging to a player
+    skill_t** active;
+
+    // The number of active skills belonging to a player
+    unsigned int nactive;
+
+    // The maximum number of active skills a player can possess
+    // (This field helps to enforce skill tree balancing)
+    unsigned int max_active;
+
+    // An array of passive skills belonging to a player
+    skill_t** passive;
+
+    // The number of passive skills belonging to a player
+    unsigned int npassive;
+
+    // The maximum number of passive skills a player can possess
+    // (This field helps to enforce skill tree balancing)
+    unsigned int max_passive;
+
+} inventory_t;
 ```
 
-The only addition necessary to the player struct would be an `allskills_t` field.
+The only addition necessary to the player struct would be an `inventory_t` field.
 
 ***
 
@@ -172,7 +195,8 @@ typedef struct player {
     char *player_race;
     stats_hash_t *player_stats;
     effects_hash_t *player_effects;
-    allskills_t *player_skills;
+    inventory_t *player_skills;
     item_hash_t *inventory;
 } player_t;
 ```
+Note that I have sent a message to the skill trees team involving the ambiguous naming of the inventory_t struct; this may have to be updated soon
