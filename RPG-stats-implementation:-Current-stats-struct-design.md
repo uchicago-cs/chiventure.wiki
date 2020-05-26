@@ -167,4 +167,23 @@ double max;
 To disambiguate, the max in the global struct differs from the max in stat struct. See Max under Stats struct for more details. 
 </details>
 
+<details>
+<summary>Global effect</summary>
+
+```C
+// GLOBAL EFFECTS STRUCT DEFINITION ----------------------------------------------------
+ /* This struct represents the effects table that keeps track of all available effects
+  * It contains:
+  *      the name of the effect,
+  *      which is also the key to the hashtable
+  * */
+typedef struct effects_global{
+    char *name;
+    UT_hash_handle hh; 
+} effects_global_t;
+typedef struct effects_global effects_global_hash_t;
+
+```
+
+</details>
 </details>
