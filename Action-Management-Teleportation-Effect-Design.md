@@ -1,5 +1,7 @@
 # Team Action Management - Teleportation Effect Design
 ***
+## Note that even though I am leaving this wiki up, this design will NOT be implemented into chiventure - instead, teleportation will be defined through custom actions. 
+***
 ## Introduction - General Ideas
 While the original issue was to "introduce teleportation as an effect of performing an action," I have decided that it would be better to instead introduce teleportation as a new supported action.
 * This action would NOT, under normal circumstances, be allowed to happen
