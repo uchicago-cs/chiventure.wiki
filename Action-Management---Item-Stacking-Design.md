@@ -14,23 +14,35 @@ Some notes:
   * That being said, two completely identical objects should be allowed in the same container
 * Contact the NPC team to inform them of any changes that may become necessary for their functions.
 ***
-## Tentative Design
+## Design Plan
 * Add a field to the `item_t` struct - a pointer to another item
   * This pointer points to an item with the same `item_id` as the current item
-  * The head of the linked list is what is stored in the item hash table
-* When adding an `item_t` to a game/room/inventory:
-  * Check if the item already exists in the hashtable
-  * If so, take the item from the hashtable and make the new item point to it
-  * Store the new item in the hashtable slot
-* When getting an `item_t` from a game/room/inventory:
-  * Remove the item found immediately when hashing into, setting the hashtable to point to next
-  * Additionally, set the removed item's next as NULL
-  * Note that there is currently no function to remove an item from a game/room/player -> should probably write that
-* When converting an item hashtable to an item linked-list:
+* Add two new functions to item.h: `add_item_to_hash` and `remove_item_from_hash`
+  * When adding an item, remove the current hashtable entry, have the new item point to this item, and store the new item in the hashtable
+    * Note that if there is not already an item at this hashtable entry, the new item will just be pointing to NULL
+  * When removing an item, store what the item is pointing to in the hashtable
+    * Note that if the item is not pointing to another item, the new hashtable entry will just be NULL
+    * Afterwards, set the item being removed to be pointing to NULL
+* Replace the body `add_item_to_[blank]` functions with a call to `add_item_to_hash`
+  * Will be necessary to unwrap the item hashtable from the passed struct first
+* Add functions to remove an `item_t` from a game/room/inventory:
+  * Similar to the `add_item_to_[blank]` functions, simply call `remove_item_from_hash` after unwrapping the item hashtable
+* Add a function to convert an item hashtable to an item linked-list
   * Add item to list
   * Check if item's next != NULL
   * If so, iterate to next item and repeat
 * When performing an action on an item: 
   * Try action on head of the list (passed as the item to `do_[blank]_action`)
   * If `possible_action`, `all_conditions_met`, and `do_all_effects all fail`, and item's next != NULL, try again with the next pointer
-* Perhaps (most likely) refactoring by adding `add_item_to_hash` and `remove_item_from_hash` functions would be helpful (similar to `add_attribute_to_hash`)
+***
+## To-Do:
+* Edit item struct with a pointer to another item
+* Write `add_item_to_hash` and `remove_item_from_hash` functions
+  * Update code that uses identical functionality - currently, should only be various add_item_to_[blank] functions
+  * Also in `operations.c` -> `kind1_action_operation` removes item from room and adds it to player inventory
+* Write functions to remove item from game/room/player inventory/NPC inventory (using `remove_item_from_hash` functions)
+* Rework `do_item_action` and `do_item_item_action` to check all identical items if anything fails
+* Create helper function to convert hashtable of items to linked-list of items (ensuring that all identical items are accounted for)
+  * Use it to replace bodies of: `get_all_items_in_inventory`, `get_all_items_in_room`, `get_all_items_in_game`, `get_all_items_in_inv_npc`
+* Update `look_operation` (`operations.c`) to mention there being multiple of an item
+* Update/write tests
