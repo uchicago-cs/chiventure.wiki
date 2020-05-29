@@ -67,7 +67,10 @@ Keeping the same structure as the existing action management code is good for co
 - Functions that execute each kind of npc action.
 
 #### npc_game_action.h
-TBD
+- New, init, and free functions for npc_game_action_t structs
+- Functions that involve searching for and conducting actions
+- Functions that add, check, and delete conditions for actions
+- Functions that add, set, and delete effects of actions
 
 ## Modification of Existing Files
 #### npc.h
