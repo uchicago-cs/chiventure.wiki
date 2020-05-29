@@ -14,11 +14,7 @@ Check out this [Headless VM setup guide](https://howto.cs.uchicago.edu/vm:headle
 
 ## Initial setup: dependencies and cloning
 
-The VM already has some of the required tools, like **GCC**, **make**, and **git**, but there are a few more tools and libraries that need to be installed first.
-
-To install the latest version of CMake:
-
-> `sudo apt install cmake`
+The VM already has some of the required tools, like **GCC**, **make**, and **git** (which we already have), but there are a few more tools and libraries that need to be installed first.
 
 To install the remaining libraries (one line):
 
@@ -29,29 +25,33 @@ To install the remaining libraries (one line):
 Now, from the terminal, clone the raylib repository into a new raylib folder, and make that the new working directory:
 
 > `git clone https://github.com/raysan5/raylib.git raylib`
-> `cd raylib`
+
+> `cd raylib/src/`
 
 Now we are ready for the build step.
 
 ## Building
 
-**Note**: for this step you must be in the raylib directory that we made earlier—this is where the cloned repository is. Your terminal should be looking something like this: `student@cs-vm:~/raylib$ [your commands here]`
+**Note**: for this step you must be in the `src` folder of the raylib directory that we made earlier. Your terminal should be looking something like this: `student@cs-vm:~/raylib/src/$ [your commands here]`
 
-Create a new directory `build` and make it the new working directory:
-> `mkdir build && cd build`
+To compile raylib as a dynamic shared library:
+> `make PLATFORM=PLATFORM_DESKTOP RAYLIB_LIBTYPE=SHARED`
 
-CMake config:
-> `cmake -DSHARED=ON -DSTATIC=ON ..`
+To install the library to the standard directories:
+> `sudo make install RAYLIB_LIBTYPE=SHARED`
 
-These two commands will build all of the specified targets. **Note:** sudo commands will require you to enter your password before the build starts.
+**Note:** sudo commands will require you to enter your password before the build starts.
 
-> `sudo make`
-
-> `sudo make install`
-
-After these two steps, you should see a few lines that show a number of locations where raylib was copied/installed. This is a good sign: now raylib is installed as a dependency for programs that require it, and any C files you make can access functions from raylib with an include statement:
+After these steps, you should see a few lines that show a number of locations where raylib was copied/installed. This is a good sign: now raylib is installed as a dependency for programs that require it, and any C files you make can access functions from raylib with an include statement:
 
 > `#include "raylib.h"`
+
+### Other commands
+If you want to start over and recompile the library:
+> `make clean`
+
+If you want to *remove* raylib from the standard directories:
+> `sudo make uninstall RAYLIB_LIBTYPE=SHARED`
 
 ## Sources
 [raylab Wiki](https://github.com/raysan5/raylib/wiki)
