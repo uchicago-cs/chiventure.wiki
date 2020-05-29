@@ -13,6 +13,7 @@ Some notes:
 * Items with the same item_id should NOT have to be otherwise identical; for example, there could be two items with item_id "apple," but one has the effect of increasing HP when eaten and one has the effect of poisoning the player when eaten
   * That being said, two completely identical objects should be allowed in the same container
 * Contact the NPC team to inform them of any changes that may become necessary for their functions.
+* For reference while coding: [uthash User Guide](http://troydhanson.github.io/uthash/userguide.html), [utlist information](http://troydhanson.github.io/uthash/utlist.html)
 ***
 ## Design Plan
 * Add a field to the `item_t` struct - a pointer to another item
