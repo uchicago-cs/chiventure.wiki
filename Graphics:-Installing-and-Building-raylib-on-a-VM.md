@@ -42,9 +42,6 @@ To install the library to the standard directories:
 
 **Note:** sudo commands will require you to enter your password before the build starts.
 
-After these steps, you should see a few lines that show a number of locations where raylib was copied/installed. This is a good sign: now raylib is installed as a dependency for programs that require it, and any C files you make can access functions from raylib with an include statement:
-
-> `#include "raylib.h"`
 
 ### Other commands
 If you want to start over and recompile the library:
