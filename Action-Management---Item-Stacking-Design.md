@@ -47,3 +47,5 @@ Some notes:
   * Use it to replace bodies of: `get_all_items_in_inventory`, `get_all_items_in_room`, `get_all_items_in_game`, `get_all_items_in_inv_npc`
 * Update `look_operation` (`operations.c`) to mention there being multiple of an item
 * Update/write tests
+## Completed:
+* N/A
