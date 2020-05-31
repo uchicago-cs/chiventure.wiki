@@ -76,33 +76,38 @@ Structs:
 ## Logic Handler Module
 
 ### Relevant Files:
-* battle_state.c
-* battle_state.h
-* 
+* `battle_logic.c`
+* `battle_logic.h`
 
 ### Description:
-The Logic Handler module reads and updates the battle state during the battle. It checks that functions manipulating actions, battle effects, etc are being called and used properly and then manipulates the battle state, such as going to the next turn or according to the logic of the battle. It also checks when the battle ends. 
+The Logic Handler module reads and updates the battle state during battle by managing those functions accordingly. Some functions help keep the battle flow in place by checking if the battle is over or determining what player gets the first move, while other functions use battle logic to manipulate the battle state directly (ex: using an item and applying the item's effects to the stats_t struct). 
 
-Functions: 
-* valid_action(): Given action from a player, checks if that action is valid (e.g. can’t open door during battle)
-* check_target(): Checks the targets of a move to see if they exist and are targetable
-* check_effectiveness(): Checks the move's effectiveness against a certain target
-* mod_STAT(): Modifies a certain STAT value (hp, defense)
-* mod_status_effects(): Applies status effects to a character
-* set_turn(): Sets the turn to the next character
-* battle_over(): checks if battle is over
+**Structs:**
+* `enum battle_status_t`: Specifies the current state of battle; return value of battle_over.
+  * `BATTLE_IN_PROGRESS`: The battle is currently ongoing.
+  * `BATTLE_VICTOR_PLAYER`: The battle has been won by the player.
+  * `BATTLE_VICTOR_ENEMY`: The battle has been won by the enemy.
+
+**Functions:** 
+* `check_target()`: Checks the targets of a move to see if they exist and are targetable
+* `battle_over()`: Checks if battle is over; returns a battle_status_t struct. 
+* `goes_first()`: Determines what player goes first; determined with combatant with the better speed stat. 
+* `find_item()`: Finds the desired item in the given combatant's inventory.
+* `consume_item()`: Consumes an item for the input combatant.
+* `use_item()`: Consumes an item & applies the effects of the item to the combatant's stat struct. 
+* `award_xp()`: Awards XP to a player by increasing the XP stat. 
 
 ## AI Module
 
 ### Relevant Files:
-* battle_ai.c
-* battle_ai.h
+* `battle_ai.c`
+* `battle_ai.h`
 
 ### Description:
 The AI module deals with functions specific to only the AI player. General functions that deal with move effects and applying damage that can apply to both the player and the enemy AI are in the Logic Handler. The AI module focuses on determining the AI’s moves systematically or randomly, depending on the difficulty level of the game. 
 
 **Structs:**
-* `enum difficulty`: Used as an input `give_move()`, `enum difficulty` specifies the type of move to be returned.
+* `enum difficulty_t`: Used as an input in `give_move()`, `enum difficulty` specifies the type of move to be returned.
   * `BATTLE_AI_GREEDY`: Return the move that will deal the most damage.
   * `BATTLE_AI_RANDOM`: Return a random move. 
 
