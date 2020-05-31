@@ -4,7 +4,7 @@ Right now, a workaround is to point CMake to the local Lua folder that would be 
 
 ***
 
-**Step 1:** Download and install Lua on your home directory in the CSIL machine through the following commands:
+**Step 1:** Download and install Lua to the CSIL machines through the following commands:
 
 ```shell
 curl -R -O http://www.lua.org/ftp/lua-5.3.5.tar.gz -o ~/
