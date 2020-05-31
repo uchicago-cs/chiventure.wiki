@@ -5,6 +5,7 @@ Below is the design document for RPG Battle Systems. Each of the four modules, t
 
 In the future, we hope that.......................................................................
 AI module more levels of difficulty
+items are limited to battle_items not general items
  
 ## Battle Flow Module
 
@@ -17,7 +18,10 @@ AI module more levels of difficulty
 ### Description:
 The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime, based off REPL. The functions in Battle Flow provides the order of events in the battle and are at a higher level, so functions like eval_move_effects() make use of the more specific functions in the lower modules to carry out each step of the battle. 
 
-Functions:
+**Structs:**
+* 
+
+**Functions:**
 * start_game(): Starts the battle, calls battle until the battle is over. Makes new battle struct
 * set_player(): sets up character struct
 * set_enemy(): sets up enemy struct
@@ -31,14 +35,73 @@ Functions:
 ## Battle State Module
 
 ### Relevant Files:
-* battle_state.c
-* battle_state.h
-* 
+* `battle_state.c`
+* `battle_state.h`
+* `battle_structs.h`
+* `battle_moves`
 
 ### Description:
-The Battle State Module stores all the information related to a battle. This includes things like the environment, the turn, and the characters and their attributes. Any changes occurring in the battle will eventually make their way here. 
+The Battle State Module stores all the information related to a battle. This includes things like the environment, the turn, and the combatants and their attributes. Any changes occurring in the battle will make their way here. 
 
-Functions:
+**Structs:**
+
+* `item_t`: A doubly-linked list containing all information for an item to be used in battle. 
+  * `int id`: The ID number used to differentiate between items.
+  * `int quantity`: The number of this item in a player's inventory.
+  * `int durability`: The durability of the item (not implemented yet).
+  * `char* description`: A short description of the item.
+  * `bool battle`: ***************************************************************
+  * `int attack`: The attack boost the item will give to combatant if used.
+  * `int defense`: The defense boost the item will give to combatant if used.
+  * `int hp`: The HP boost the item will give to combatant if used.
+  * `struct item *next`: The next item in the inventory. NULL if last item.
+  * `struct item *prev`: The previous item in the inventory. If first item, it points to HEAD.
+
+* `move_t`: A doubly-linked list containing all information for a move that can be used in battle. 
+  * `int id`: The ID number used to differentiate between moves.
+  * `char* info`: A short description of the move.
+  * `bool attack`: ***************************************************************
+  * `int damage`: The power of the move, **_NOT_** the damage dealt.
+  * `int defense`: The defense value of the move.
+  * `struct item *next`: The next move in the list. NULL if last move.
+  * `struct item *prev`: The previous move in the list. If first move, it points to HEAD.
+
+* `stat_t`: A struct containing all information related to a combatant's attributes. 
+  * `int speed`: The combatant's speed. Used to determine who goes first in battle.
+  * `int defense`: The defense value of the player. Used in damage calculations.
+  * `int dexterity`: The dexterity of the player. Not implemented yet.
+  * `int hp`: The current HP of the combatant.
+  * `int max_hp`: The max HP of the combatant.
+  * `int xp`: The current XP of the combatant.
+  * `int level`: The current level of the combatant.
+
+* `combatant_t`: A doubly-linked list struct that contains all information about combatants in battle. 
+  * `char* name`: The combatant's name.
+  * `bool is_friendly`: Boolean differentiating between an enemy and a player.
+  * `class_t *class`: The combatant's class. Refer to `playerclass/class_structs.h` for more information.
+  * `stat_t *stats`: The stats of the combatant.
+  * `move_t *moves`: The available moves to the combatant.
+  * `item_t *items`: The combatant's inventory.
+  * `struct combatant *next`: The next combatant; NULL if last combatant. Adds support for battles between more than 1 enemy or player, but this has not been implemented yet. 
+  * `struct combatant *prev`: The previous combatant; if first move, points to HEAD.
+
+* `enum turn_t`: An enum denoting whose turn it is in battle.
+  * `PLAYER`: It is the player's turn.
+  * `ENEMY`: It is the enemy's turn.
+
+* `enum environment_t`: An enum denoting what environment the battle is taking place in. Effects surrounding this struct have not yet been implemented. 
+  * `ENV_NONE`: There is no environment.
+  * `ENV_DESERT`: It is a desert environment.
+  * `ENV_SNOW`: It is a snowy environment.
+  * `ENV_WATER`: It is an aquatic environment.
+
+* `battle_t`: The struct containing all information about both combatants, environment, and the current turn. 
+  * `combatant_t *player`: The friendly combatant. The user will play as the player.
+  * `combatant_t *enemy`: The enemy combatant. An AI will control the enemy.
+  * `environment_t`: The environment the battle is taking place in.
+  * `turn_t`: The player whose turn it is.
+
+**Functions:**
 * is_alive() - returns true if health stat is above 0
 * get_status() - returns current status
 * set_status() - sets current status
@@ -48,31 +111,6 @@ Functions:
 * set_STAT() - sets character's stat
 * has_move() - checks if player has a certain move
 * get_moves() - returns Moves array
-
-Structs:
-* Battle struct (Stores information about the current battle)
-  * Array of pointers to player character structs
-  * Array of pointers to enemy character structs
-  * Environment (struct / enum?)
-  * Turn (enum)
-* Character struct (Stores information about a character, which could be the player or the enemy; could have data and function pointers)
-  * Status - enum (or struct?)
-  * Items inventory array
-  * Stats Struct- [stub currently]
-  * Moves - Array of pointers to learned Move structs
-* Move struct, database stored in location to be determined in the future
-   * Metadata (could be its own struct or just a category of these fields)
-      * Name (char*)
-      * Description for hit/miss (char*)
-      * Type/Class
-   * Attack Info (could be its own struct or just a category of these fields)
-      * Damage of move (maybe some array based off how stats is implemented?)
-      * Heal of move (maybe some array based off how stats is implemented?)
-      * Target- self vs enemy 
-      * Accuracy (int)
-   * Status Effect - enum
-   * Chance of afflicting status (could be an int representing % chance)
-
 ## Logic Handler Module
 
 ### Relevant Files:
@@ -83,7 +121,7 @@ Structs:
 The Logic Handler module reads and updates the battle state during battle by managing those functions accordingly. Some functions help keep the battle flow in place by checking if the battle is over or determining what player gets the first move, while other functions use battle logic to manipulate the battle state directly (ex: using an item and applying the item's effects to the stats_t struct). 
 
 **Structs:**
-* `enum battle_status_t`: Specifies the current state of battle; return value of battle_over.
+* `enum battle_status_t`: Specifies the current state of battle; return value of `battle_over()`.
   * `BATTLE_IN_PROGRESS`: The battle is currently ongoing.
   * `BATTLE_VICTOR_PLAYER`: The battle has been won by the player.
   * `BATTLE_VICTOR_ENEMY`: The battle has been won by the enemy.
@@ -93,8 +131,8 @@ The Logic Handler module reads and updates the battle state during battle by man
 * `battle_over()`: Checks if battle is over; returns a battle_status_t struct. 
 * `goes_first()`: Determines what player goes first; determined with combatant with the better speed stat. 
 * `find_item()`: Finds the desired item in the given combatant's inventory.
-* `consume_item()`: Consumes an item for the input combatant.
-* `use_item()`: Consumes an item & applies the effects of the item to the combatant's stat struct. 
+* `consume_item()`: Applies the effects of the item to the combatant's stat struct.
+* `use_item()`: Calls `consume_item()` and decrements the quantity of the item by 1. 
 * `award_xp()`: Awards XP to a player by increasing the XP stat. 
 
 ## AI Module
