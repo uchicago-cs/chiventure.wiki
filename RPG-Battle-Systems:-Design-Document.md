@@ -38,7 +38,6 @@ The Battle Flow module depends on the rest of the modules to control what happen
 * `battle_state.c`
 * `battle_state.h`
 * `battle_structs.h`
-* `battle_moves`
 
 ### Description:
 The Battle State Module stores all the information related to a battle. This includes things like the environment, the turn, and the combatants and their attributes. Any changes occurring in the battle will make their way here. 
@@ -102,15 +101,14 @@ The Battle State Module stores all the information related to a battle. This inc
   * `turn_t`: The player whose turn it is.
 
 **Functions:**
-* is_alive() - returns true if health stat is above 0
-* get_status() - returns current status
-* set_status() - sets current status
-* has_item() - checks if player has a certain item
-* use_item() - removes item from inventory
-* get_STAT() - returns character's stat
-* set_STAT() - sets character's stat
-* has_move() - checks if player has a certain move
-* get_moves() - returns Moves array
+* `combatant_new()`: Allocates memory for and calls `combatant_init()` to initialize the `combatant_t` struct.
+* `combatant_init()`: Initializes values in the `combatant_t` struct.
+* `combatant_free()`: Frees the allocated memory for 1 combatant in a `combatant_t` struct.
+* `combatant_free_all()`: Frees all combatants in the doubly-linked `combatant_t` struct.
+* `battle_new()`: Allocates memory for and calls `battle_init()` to initialize the `battle_t` struct.
+* `battle_init()`: Initializes values in the `battle_t` struct.
+* `battle_free()`: Frees allocated memory for a `battle_t` struct
+
 ## Logic Handler Module
 
 ### Relevant Files:
@@ -129,7 +127,7 @@ The Logic Handler module reads and updates the battle state during battle by man
 **Functions:** 
 * `check_target()`: Checks the targets of a move to see if they exist and are targetable
 * `battle_over()`: Checks if battle is over; returns a battle_status_t struct. 
-* `goes_first()`: Determines what player goes first; determined with combatant with the better speed stat. 
+* `goes_first()`: Determines what player goes first; combatant with the higher speed stat goes first. 
 * `find_item()`: Finds the desired item in the given combatant's inventory.
 * `consume_item()`: Applies the effects of the item to the combatant's stat struct.
 * `use_item()`: Calls `consume_item()` and decrements the quantity of the item by 1. 
