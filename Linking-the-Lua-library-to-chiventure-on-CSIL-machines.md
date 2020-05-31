@@ -1,6 +1,6 @@
 As Lua isn't installed on CSIL machines, linking the Lua library is different from linking other libraries that Chiventure has (such as Criterion, LibYAML, etc.) that are in the system directory.
 
-Right now, a workaround is to point CMake to the local Lua folder that would be stored in your home directory on the CSIL machines. This document will describe how to achieve this local linking process.
+Right now, a workaround is to point CMake to the local Lua folder that would be stored in your home directory on the CSIL machines. This document will describe how to achieve the local library linking process.
 
 ***
 
