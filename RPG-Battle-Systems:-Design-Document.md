@@ -1,11 +1,20 @@
+# Overview
 Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
 
-Below is the design document for RPG Battle Systems. Each of the four modules, the Battle Flow, Logic Handler, Battle State, and AI modules, are detailed below with a description and possible functions and structs. The bottom of this document has notes from the 5/8/20 meeting. 
+Below is the design document for RPG Battle Systems. Each of the four modules, the Battle Flow, Logic Handler, Battle State, and AI modules, are detailed below with a description of functions and structs.
 
-Stubs that might be required while working with initial implementations of the battle systems design would be simulating stats (so that Battle State and Logic Handler can work with reading and modifying stats), player class (to test moves that work with different classes), and how we would take in certain actions that use moves. 
+In the future, we hope that.......................................................................
+AI module more levels of difficulty
  
 ## Battle Flow Module
 
+### Relevant Files:
+* battle_flow.c
+* battle_flow.h
+* battle_flow_structs.c
+* battle_flow_structs.h
+
+### Description:
 The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime, based off REPL. The functions in Battle Flow provides the order of events in the battle and are at a higher level, so functions like eval_move_effects() make use of the more specific functions in the lower modules to carry out each step of the battle. 
 
 Functions:
@@ -21,6 +30,12 @@ Functions:
 
 ## Battle State Module
 
+### Relevant Files:
+* battle_state.c
+* battle_state.h
+* 
+
+### Description:
 The Battle State Module stores all the information related to a battle. This includes things like the environment, the turn, and the characters and their attributes. Any changes occurring in the battle will eventually make their way here. 
 
 Functions:
@@ -60,6 +75,12 @@ Structs:
 
 ## Logic Handler Module
 
+### Relevant Files:
+* battle_state.c
+* battle_state.h
+* 
+
+### Description:
 The Logic Handler module reads and updates the battle state during the battle. It checks that functions manipulating actions, battle effects, etc are being called and used properly and then manipulates the battle state, such as going to the next turn or according to the logic of the battle. It also checks when the battle ends. 
 
 Functions: 
@@ -73,13 +94,24 @@ Functions:
 
 ## AI Module
 
-The AI module deals with functions specific to only the AI player. More general functions to deal with move effects and targets that can apply to both the player and the enemy AI are in the Logic Handler. The AI module focuses on determining the AI’s moves either systematically or randomly, as this requirement is unique to the AI. AI difficulty is not yet included here, as it is not necessary to implement right away, but this module can be adapted for it. 
+### Relevant Files:
+* battle_ai.c
+* battle_ai.h
 
-Functions: 
-* get_enemy_move(): Hardcoding to use first move or a random move, or possibly most effective move. Depending on how exactly we want to implement this, we can have the following functions for different implementations and hide the exact implementation within this function. Later, if we add in AI difficulty, we could possibly have an enemy struct point to different move functions that correspond to a particular difficulty. 
-* random_move(): Gets random move for the enemy
-* first_move(): Hardcoding to use first move for the enemy
-* effective_enemy_move(): Calculates most effective move for the AI, for get_enemy_move. 
+### Description:
+The AI module deals with functions specific to only the AI player. General functions that deal with move effects and applying damage that can apply to both the player and the enemy AI are in the Logic Handler. The AI module focuses on determining the AI’s moves systematically or randomly, depending on the difficulty level of the game. 
+
+**Structs:**
+* `enum difficulty`: Used as an input `give_move()`, `enum difficulty` specifies the type of move to be returned.
+  * `BATTLE_AI_GREEDY`: Return the move that will deal the most damage.
+  * `BATTLE_AI_RANDOM`: Return a random move. 
+
+
+**Functions:** 
+* `give_move()`: This is the main function of the AI Module. `give_move()` will call the appropriate functions (below) to return a move consistent with the specifications of the difficulty enum input. This function will be called during battle to simulate an AI.
+* `find_random()`: Returns a random enemy move; called by `give_move()`.
+* `find_greedy()`: Returns the move that will deal the most damage to the player; called by `give_move()`.
+* `damage()`: Calculates the damage to be dealt by enemy to player but does **_NOT_** apply damage; used by `find_greedy()` to find the greediest move. 
 
 ***
 
