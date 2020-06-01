@@ -49,3 +49,4 @@ Some notes:
 * Wrote `remove_item_from_hash` functions
 * Wrote functions to remove item from game/room/player inventory/NPC inventory (using `remove_item_from_hash` functions)
 * Wrote `get_all_items_in_hash` function & updated code that uses identical functionality
+* Wrote/updated tests for refactored code
