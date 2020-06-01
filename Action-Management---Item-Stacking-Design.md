@@ -38,13 +38,14 @@ Some notes:
 ***
 ## To-Do:
 * Edit item struct with a pointer to another item
-* Update `add_item_to_hash` and `remove_item_from_hash` to take pointer into account
+* Update `add_item_to_hash` to take pointer into account
+* Update `remove_item_from_hash` to take pointer into account
+* Update `get_all_items_in_hash` to take pointer into account
 * Rework `do_item_action` and `do_item_item_action` to check all identical items if anything fails
-* Create helper function to convert hashtable of items to linked-list of items (ensuring that all identical items are accounted for)
-  * Use it to replace bodies of: `get_all_items_in_inventory`, `get_all_items_in_room`, `get_all_items_in_game`, `get_all_items_in_inv_npc`
 * Update `look_operation` (`operations.c`) to mention there being multiple of an item
 * Update/write tests
 ## Completed:
-* Wrote `add_item_to_hash` function & update code that uses identical functionality
+* Wrote `add_item_to_hash` function & updated code that uses identical functionality
 * Wrote `remove_item_from_hash` functions
 * Wrote functions to remove item from game/room/player inventory/NPC inventory (using `remove_item_from_hash` functions)
+* Wrote `get_all_items_in_hash` function & updated code that uses identical functionality
