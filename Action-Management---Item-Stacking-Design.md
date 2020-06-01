@@ -38,8 +38,7 @@ Some notes:
 ***
 ## To-Do:
 * Edit item struct with a pointer to another item
-* Write `add_item_to_hash` and `remove_item_from_hash` functions
-  * Update code that uses identical functionality - currently, should only be various add_item_to_[blank] functions
+* Write `remove_item_from_hash` functions
   * Also in `operations.c` -> `kind1_action_operation` removes item from room and adds it to player inventory
 * Write functions to remove item from game/room/player inventory/NPC inventory (using `remove_item_from_hash` functions)
 * Rework `do_item_action` and `do_item_item_action` to check all identical items if anything fails
@@ -48,4 +47,4 @@ Some notes:
 * Update `look_operation` (`operations.c`) to mention there being multiple of an item
 * Update/write tests
 ## Completed:
-* N/A
+* Wrote `add_item_to_hash` function & update code that uses identical functionality
