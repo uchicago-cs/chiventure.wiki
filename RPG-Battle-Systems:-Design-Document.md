@@ -10,10 +10,10 @@ items are limited to battle_items not general items
 ## Battle Flow Module
 
 ### Relevant Files:
-* battle_flow.c
-* battle_flow.h
-* battle_flow_structs.c
-* battle_flow_structs.h
+* `battle_flow.c`
+* `battle_flow.h`
+* `battle_flow_structs.c`
+* `battle_flow_structs.h`
 
 ### Description:
 The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime, based off REPL. The functions in Battle Flow provides the order of events in the battle and are at a higher level, so functions like eval_move_effects() make use of the more specific functions in the lower modules to carry out each step of the battle. 
@@ -126,7 +126,7 @@ The Logic Handler module reads and updates the battle state during battle by man
 
 **Functions:** 
 * `check_target()`: Checks the targets of a move to see if they exist and are targetable
-* `battle_over()`: Checks if battle is over; returns a battle_status_t struct. 
+* `battle_over()`: Checks if battle is over; returns a `battle_status_t` struct. 
 * `goes_first()`: Determines what player goes first; combatant with the higher speed stat goes first. 
 * `find_item()`: Finds the desired item in the given combatant's inventory.
 * `consume_item()`: Applies the effects of the item to the combatant's stat struct.
