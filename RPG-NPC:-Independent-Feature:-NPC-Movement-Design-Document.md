@@ -87,84 +87,162 @@ For each npc we are therefore including the following `npc_mov_t' struct that ad
 
 Using these two types of movement we have created the following basic structs:
 ```C
-/* the hash table that holds the time that the npc should be staying in each room */
-typedef struct time_in_room {
+/* 
+ * Struct to encapsulate the time an NPC should stay in that particular room 
+ *  and the room details
+ * 
+ * Components:
+ *  room_id: The name of the room
+ *  time: Time in miliseconds the NPC will stay in this particular room
+ */
+typedef struct npc_room_time {
     UT_hash_handle hh;
-    char *room_id;
-    int sec;
-} time_in_room_t;
+    char* room_id;
+    int time; 
+} npc_room_time_t;
 
-/* this is to make the struct hashable */
-typedef struct time_in_room time_in_room_hash_t;
+/* To make the struct hashable */
+typedef struct npc_room_time npc_room_time_hash_t;
 
-/* struct for the definite path movement for npcs */
-typedef struct mov_def {
-    path_llist_t *npc_path;
-} mov_def_t;
 
-/* the struct for the indefinite path movement for npcs */
-typedef struct mov_indef {
-    path_llist_t *npc_path;
-    time_in_room_hash_t *room_time;
-} mov_indef_t;
+/* 
+ * Struct for the definite path movement for npcs 
+ *  Definite path: when the NPC has a certain start and end with a 
+ *      role to play in the destination room
+ * 
+ * Component:
+ *  npc_path: The list of rooms that the NPC will go through
+ */
+typedef struct npc_mov_definite {
+    room_list_t *npc_path;
+} npc_mov_definite_t;
 
-/* the union that holds either the definite or indefinite movement */
-typedef union npc_mov_types {
-    mov_def_t *mov_def;
-    mov_indef_t *mov_indef;
-} npc_mov_types_u;
 
-typedef enum mov_type {
-   MOV_DEF, MOV_INDEF
-} mov_type_e;
+/* 
+ * Struct for the indefinite path movement for NPCs 
+ *  Indefinite path: this is the second case when an NPC is simply moving 
+ *      through the map but without a definite end point.
+ * 
+ * Components:
+ *  npc_path: The list of rooms that the NPC will go through
+ *  room_time: Time in miliseconds for the NPC corresponding to each room
+ */
+typedef struct npc_mov_indefinite {
+    room_list_t *npc_path;
+    npc_room_time_hash_t *room_time;
+} npc_mov_indefinite_t;
 
-/* the main struct that deals with the movement of an npc */
+
+/* Union that holds the definite and indefinite movement structs */
+typedef union npc_mov_type {
+    npc_mov_definite_t *npc_mov_definite;
+    npc_mov_indefinite_t *npc_mov_indefinite;
+} npc_mov_type_t;
+
+/* 
+ * Enum to define NPC movement type - to simplify implementation 
+ * Definite movement is 0, Indefinite movement is 1
+ */
+enum mov_type { NPC_MOV_DEFINITE, NPC_MOV_INDEFINITE };
+
+typedef enum mov_type npc_mov_enum_t;
+
+
+/* 
+ * Struct that deals with NPC movement for both types of npc movements 
+ * 
+ * Components:
+ *  npc_id: The NPC being considered
+ *  npc_mov_type: Union with the structs for both mov types
+ *  mov_type: Enum type of movement
+ *  track: tracker variable that returns current room id
+ */
 typedef struct npc_mov {
     char *npc_id;
-    npc_mov_types_u *npc_mov_type;
-    mov_type_e mov_type; //an enum saying which type of movement the npc is doing, this is purely to simplyify the implementation
+    npc_mov_type_t npc_mov_type;
+    npc_mov_enum_t mov_type;
     char *track;
 } npc_mov_t;
 ```
 
-With these structs there are obviously the main new, init, and free structs, there are also the following functions that we will need to implement as well:
+With these structs there are the new, init, and free structs; there are also the following functions that we will implement:
 ```C
-/* extend_path_def()
- * adds a room to the path that the npc will travel through, ONLY when the npc is has a definite path
- * this essentially changes the destination point of the path
- * returns SUCCESS or FAILURE
+/* 
+ * Registers a time spent in a specific room in the hash table, if the room is 
+ *  not yet in the hash table it will create a new entry
+ * 
+ * Parameters:
+ *  npc_mov: The npc_mov struct
+ *  room: The room to be registered
+ *  time: The time to be spent in the room by that NPC in miliseconds
+ * 
+ * Returns:
+ *  SUCCESS on success, FAILURE if an error occurs.
+ */
+int register_npc_room_time(npc_mov_t *npc_mov, room_t *room, int time);
+
+
+/* 
+ * Adds a room to the path of definite NPC movement - changes destination of the NPC
+ * 
+ * Parameters:
+ *  npc_mov: The NPC movement struct
+ *  room_to_add: The room that has to be added to the path
+ * 
+ * Returns:
+ *  SUCCESS on success, FAILURE if an error occurs.
  */
 int extend_path_def(npc_mov_t *npc_mov, room_t *room_to_add);
 
-/* extend_path_indef()
- * adds a room to the path that the npc will travel through, ONLY when the npc is has a indefinite path
- * returns SUCCESS or FAILURE
+
+/* 
+ * Adds a room to the path of indefinite NPC movement (not the corresponding 
+ *  time); changes destination of the NPC
+ * 
+ * Parameters:
+ *  npc_mov: The NPC movement struct
+ *  room_to_add: The room that has to be added to the path
+ *  time: The time the NPC has to stay in that room in miliseconds
+ * 
+ * Returns:
+ *  SUCCESS on success, FAILURE if an error occurs.
  */
 int extend_path_indef(npc_mov_t *npc_mov, room_t *room_to_add, int time);
 
-/* reverse_path()
- * reverses the path, so that the npc goes back to where it started
- * returns SUCCESS or FAILURE
- */
-int reverse_path(npt_mov_t  *npc_mov);
 
-/* change_time_in_room()
- * changes the time spent in a certain room by and npc, ONLY Possible when the npc has an indeinfite path
- * returns SUCCESS or FAILURE
- */
-int change_time_in_room(npc_mov_t  *npc_mov, room_t *room_to_change, int time);
-
-/* track_room()
- * returns the room_id of the room that the npc is currently in
+/* 
+ * Returns the room that the npc is currently in 
+ *
+ * Parameters:
+ *  npc_mov: The NPC movement struct
+ *
+ * Returns:
+ *  The room the NPC is in as a char*, NULL if error.
  */
 char* track_room(npc_mov_t *npc_mov);
 
-/* auto_gen_movement()
- * automatically allows npcs to randomly move through adjacent rooms,
- * while spending an arbitrary time in each room
+
+/* 
+ * Reverses the path, so that the npc goes back to where it started
+ *  (this is only for definite movement paths, because indef will naturally 
+ *  move back and forth)
+ * 
+ * Parameters:
+ *  npc_mov: The NPC movement struct
+ *
+ * Returns:
+ *  SUCCESS on success, FAILURE if an error occurs.
  */
-npc_mov_t *auto_gen_movement(npc_t *npc, room_t *starting_room);
+int reverse_path(npc_mov_t *npc_mov);
 ```
 
-Note that the  final function is more comlpex and therefore may require helper functions.
+Another function we are planning to implement is:
+
+```/* auto_gen_movement()```
+ ```* automatically allows npcs to randomly move through adjacent rooms,```
+ ```* while spending an arbitrary time in each room```
+ ```*/```
+```npc_mov_t *auto_gen_movement(npc_t *npc, room_t *starting_room);```
+
+This function is much more complex and therefore may require helper functions. 
  
