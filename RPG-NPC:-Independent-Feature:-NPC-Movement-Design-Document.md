@@ -238,11 +238,13 @@ int reverse_path(npc_mov_t *npc_mov);
 
 Another function we are planning to implement is:
 
-```/* auto_gen_movement()```
- ```* automatically allows npcs to randomly move through adjacent rooms,```
- ```* while spending an arbitrary time in each room```
- ```*/```
-```npc_mov_t *auto_gen_movement(npc_t *npc, room_t *starting_room);```
+```C
+/* auto_gen_movement()
+ * automatically allows npcs to randomly move through adjacent rooms,
+ * while spending an arbitrary time in each room
+ */
+npc_mov_t *auto_gen_movement(npc_t *npc, room_t *starting_room);
+```
 
 This function is much more complex and therefore may require helper functions. 
  
