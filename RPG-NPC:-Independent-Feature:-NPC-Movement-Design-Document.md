@@ -43,15 +43,22 @@ The entirety of these struct definitions can be found here: https://github.com/u
 The following struct would hold the different npcs in a hash table, this would allow for easy access to each npc in the room. In addition to the following struct, we have also included the following two basic functions.
 
 ```C
-/* Struct for addings npcs to rooms */
+/* 
+ * Struct for adding and handling npcs in rooms 
+ * 
+ * Components:
+ *  room_id: The name of the room
+ *  npc_list: Hash table storing the npcs in the room
+ *  num_of_npcs: Number of npcs in the room
+ */
 typedef struct npcs_in_room {
-    /* hh is used for hashtable, as provided in uthash.h */
     UT_hash_handle hh;
-    char *room_id;
-    npc_hash_t *npc_list; //hash table storing the npcs that are in the room
-    int num_of_npcs; //number of npcs in the room
+    char* room_id;
+    npc_hash_t *npc_list;
+    int num_of_npcs;
 } npcs_in_room_t;
 
+/* To make the struct hashable */
 typedef struct npcs_in_room npcs_in_room_hash_t;
 
 /* Adds an npc to the given npcs_in_room
