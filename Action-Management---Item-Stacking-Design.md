@@ -45,8 +45,11 @@ Some notes:
 * Update `look_operation` (`operations.c`) to mention there being multiple of an item
 * Update/write tests
 ## Completed:
-* Wrote `add_item_to_hash` function & updated code that uses identical functionality
-* Wrote `remove_item_from_hash` functions
-* Wrote functions to remove item from game/room/player inventory/NPC inventory (using `remove_item_from_hash` functions)
-* Wrote `get_all_items_in_hash` function & updated code that uses identical functionality
-* Wrote/updated tests for refactored code
+* REFACTORING:
+  * Wrote `add_item_to_hash` function & updated code that uses identical functionality
+  * Wrote `remove_item_from_hash` functions
+  * Wrote functions to remove item from game/room/player inventory/NPC inventory (using `remove_item_from_hash` functions)
+  * Wrote `get_all_items_in_hash` function & updated code that uses identical functionality
+  * Wrote/updated tests for refactored code
+* ITEM STACKING IMPLEMENTATION:
+  * Wrote tests for handling items with identical ids in the various item hashtable functions
