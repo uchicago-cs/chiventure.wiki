@@ -1,11 +1,9 @@
 # Overview
 Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
 
-Below is the design document for RPG Battle Systems. Each of the four modules, the Battle Flow, Logic Handler, Battle State, and AI modules, are detailed below with a description of functions and structs.
+Below is the design document for RPG Battle Systems. Each of the four modules, the Battle Flow, Logic Handler, Battle State, and AI modules, are detailed below with a description of functions, structs, and relevant files.
 
-In the future, we hope that.......................................................................
-AI module more levels of difficulty
-items are limited to battle_items not general items
+Though we were able to complete a lot this quarter, there were some things we wished have been able to add which would have enhanced the battle system or allowed for more thorough integration with Chiventure. In order to better integrate with Chiventure, the item_t struct we built either needs to integrate with the existing item_t struct in Chiventure or there needs to be a separate battle_item_t struct that is used during battle only. Similarly, we also have to integrate with the stat_t struct giving the combatant's battle stats and the stat_t struct used in the outside of battle by a Chiventure player. As for enhancements, in the future hopefully more intricate AI modes can be used outside of what we currently have (greedy & random). In addition, we would also like to fully implement items being used in battle. We started working on this but found it more important to integrate moves first.
  
 ## Battle Flow Module
 
@@ -116,7 +114,7 @@ The Battle State Module stores all the information related to a battle. This inc
 * `battle_logic.h`
 
 ### Description:
-The Logic Handler module reads and updates the battle state during battle by managing those functions accordingly. Some functions help keep the battle flow in place by checking if the battle is over or determining what player gets the first move, while other functions use battle logic to manipulate the battle state directly (ex: using an item and applying the item's effects to the stats_t struct). 
+The Logic Handler module reads and updates the battle state during battle by managing those functions accordingly. Some functions help keep the battle flow in place by checking if the battle is over or determining what player gets the first move, while other functions use battle logic to manipulate the battle state directly (ex: using an item and applying the item's effects to the `stats_t` struct). 
 
 **Structs:**
 * `enum battle_status_t`: Specifies the current state of battle; return value of `battle_over()`.
@@ -153,62 +151,3 @@ The AI module deals with functions specific to only the AI player. General funct
 * `find_random()`: Returns a random enemy move; called by `give_move()`.
 * `find_greedy()`: Returns the move that will deal the most damage to the player; called by `give_move()`.
 * `damage()`: Calculates the damage to be dealt by enemy to player but does **_NOT_** apply damage; used by `find_greedy()` to find the greediest move. 
-
-***
-
-(5/8/20 Meeting)
-
-* Battle Flow Module - controls overarching logic of the battle, does player/enemy turns
-  * Battle State- tracks the things in the battle, provides a bunch structs to hold battle info
-    * Holds new/init/free, other convenience functions
-    * Battle Struct
-      * Array of pointers to player characters
-      * Array of pointers to enemy characters 
-      * Character Struct- has data and function pointers
-        * Status - enum
-        * Items inventory array
-        * Stats Struct- [stub currently]
-        * Moves - Array of pointers to learned Moves
-        * Moves Struct, database stored in location to be determined in the future
-          * Metadata
-            * Name
-            * Description for hit/miss
-            * Type/Class
-          * Attack Info
-             * Damage of move
-             * Heal of move
-             * Target- self vs enemy
-             * Accuracy
-          * Status Effect - enum
-          * Chance of afflicting status
-       * Environment Struct / Enum?
-       * Turn - enum
-  * Logic Handler- makes sure that everything’s updating ok, Reads and updates battle state during the battle
-      * check_target()- Checks the targets of a move to see if they exist and are targetable
-      * check_effectiveness() - Checks the move's effectiveness against a certain target
-      * mod_STAT() - Modifies a certain STAT value (hp, defense)
-      * battle_over() - checks if battle is over
-      * Applying status effects
-      * Receives action from player, checks if valid (can’t open a door during battle)
-  * AI
-      * Get_enemy_move- Hardcoding to use first move or a random move
-      * Calculates player/enemy health, figures out most effective
-
-* Summary: 
-   * Battle flow- provides the runtime, controls what happens
-   * AI- makes informed/automated decisions, action- makes informed/automated decisions
-   * Logic handler- makes sure we use data responsibly
-   * Battle State- holds data
-
-* Example (to help with description of battle flow): 
-
-While true:
-  - Read
-     - player types “attack goblin”
-  - Eval
-     - Deal damage from player
-     - Determine enemy action
-     - Deal enemy damage to player
-  - Print
-     - Print “you attacked the goblin for 123 damage”
-     - Print “goblin attacked you for 12 damage” or “the goblin died”
