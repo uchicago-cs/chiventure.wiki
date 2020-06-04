@@ -75,6 +75,153 @@ Player stats will allow us to link to the Exp gain functions in their work in or
 </details>
 
 # Design Document for Skill Trees
+## Version 2.1
+
+<details>
+<summary> Updates from last version</summary>
+
+ * `skill_t` struct, fields changed
+
+```C
+typedef struct skill {
+    // The skill ID that uniquely identifies the skill
+    sid_t sid;
+
+    // The skill type
+    skill_type_t type;
+
+    // The name of the skill
+    char* name;
+
+    // The description of the skill
+    char* desc;
+
+    // The player's current level of the skill
+    unsigned int level;
+
+    // The player's current experience points associated with the skill
+    unsigned int xp;
+
+    // The maximum level to which the skill can be upgraded
+    unsigned int max_level;
+
+    // The minimum number of experience points needed to level up
+    unsigned int min_xp;
+
+    // The pointer to the function that will execute the skill effect
+    skill_effect_t effect;
+
+} skill_t;
+```
+
+ * `inventory_t` struct renamed to `skill_inventory_t`, fields changed
+
+```C
+typedef struct skill_inventory {
+    // An array of active skills belonging to a player
+    skill_t** active;
+
+    // The number of active skills belonging to a player
+    unsigned int num_active;
+
+    // The maximum number of active skills a player can possess
+    // (This field helps to enforce skill tree balancing)
+    unsigned int max_active;
+
+    // An array of passive skills belonging to a player
+    skill_t** passive;
+
+    // The number of passive skills belonging to a player
+    unsigned int num_passive;
+
+    // The maximum number of passive skills a player can possess
+    // (This field helps to enforce skill tree balancing)
+    unsigned int max_passive;
+
+} skill_inventory_t;
+```
+
+ * `branch_t` renamed to `skill_node_t`, fields changed
+
+```C
+typedef struct skill_node skill_node_t;
+
+struct skill_node {
+    // The skill represented by the skill node
+    skill_t* skill;
+
+    // Points to a list of prerequisites immediately preceeding the level in the
+    // tree, in which the skill node presides
+    skill_node_t** prereqs;
+
+    // The number of prerequisite skill nodes
+    unsigned int num_prereq_skills;
+
+    // The size of the skill node, for the graphics team
+    unsigned int size;
+
+};
+```
+
+ * `tree_t` renamed to `skill_tree_t`, fields changed
+
+```C
+typedef struct skill_tree {
+    // The tree ID that uniquely identifies the skill tree
+    tid_t tid;
+
+    // The name of the skill tree
+    char* name;
+
+    // The list of tree nodes
+    skill_node_t** nodes;
+
+    // The number of tree nodes
+    unsigned int num_nodes;
+
+} skill_tree_t;
+```
+
+ * Function header changes
+
+```C
+skill_t* skill_new(sid_t sid, skill_type_t type, char* name, char* desc,
+                   unsigned int max_level, unsigned int min_xp,
+                   skill_effect_t effect);
+int skill_init(skill_t* skill, sid_t sid, skill_type_t type, char* name,
+               char* desc, unsigned int level, unsigned int xp,
+               unsigned int max_level, unsigned int min_xp,
+               skill_effect_t effect);
+
+```
+
+ * Function renamed
+
+```C
+skill_node_t* skill_node_new(skill_t* skill, unsigned int num_prereq_skills,
+                              unsigned int size);
+int skill_node_free(skill_node_t* node);
+int node_prereq_add(skill_node_t* node, skill_node_t* prereq);
+int node_prereq_remove(skill_node_t* node, skill_node_t* prereq);
+skill_tree_t* skill_tree_new(tid_t tid, char* name, unsigned int num_nodes);
+int skill_tree_free(skill_tree_t* tree);
+int skill_tree_node_add(skill_tree_t* tree, skill_node_t* node);
+int skill_tree_has_node(skill_tree_t* tree, sid_t sid);
+int skill_tree_node_remove(skill_tree_t* tree, skill_node_t* node);
+skill_t** get_all_skill_prereqs(skill_tree_t* tree, sid_t sid,
+                                int* num_prereq_skills);
+skill_t** get_acquired_skill_prereqs(skill_tree_t* tree,
+                                     skill_inventory_t* inventory, sid_t sid,
+                                     int* num_acquired_prereqs);
+skill_t** skill_prereqs_missing(skill_tree_t* tree,
+                                skill_inventory_t* inventory, sid_t sid,
+                                int* nmissing);
+int inventory_skill_acquire(skill_tree_t* tree, skill_inventory_t* inventory,
+                            skill_t* skill);
+```
+
+</details>
+
 ## Version 2.0
 
 Much of the high-level design philosophy remains the same as from the previous version, which can be seen below. However, there have been a few structural changes, as well as some function-renamings, that justify incrementing the version number, as well as updating documentation regarding the design of this module. 
