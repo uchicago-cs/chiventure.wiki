@@ -37,9 +37,7 @@ Some notes:
   * If `possible_action`, `all_conditions_met`, and `do_all_effects all fail`, and item's next != NULL, try again with the next pointer
 ***
 ## To-Do:
-* Rework `do_item_action` and `do_item_item_action` to check all identical items if anything fails
-* Update `look_operation` (`operations.c`) to mention there being multiple of an item
-* Update/write tests
+* Merge PR
 ## Completed:
 * REFACTORING:
   * Wrote `add_item_to_hash` function & updated code that uses identical functionality
@@ -48,8 +46,10 @@ Some notes:
   * Wrote `get_all_items_in_hash` function & updated code that uses identical functionality
   * Wrote/updated tests for refactored code
 * ITEM STACKING IMPLEMENTATION:
-  * Wrote tests for handling items with identical ids in the various item hashtable functions
   * Edited item struct with a pointer to another item
   * Updated `add_item_to_hash` to take pointer into account
   * Updated `get_all_items_in_hash` to take pointer into account
   * Updated `remove_item_from_hash` to take pointer into account
+  * Reworked `kind1_action_operation` and `kind3_action_operation` to check all identical items if anything fails
+  * Updated `look_operation` (`operations.c`) to mention there being multiple of an item
+  * Wrote/updated tests for handling items with identical ids in the various item hashtable functions
