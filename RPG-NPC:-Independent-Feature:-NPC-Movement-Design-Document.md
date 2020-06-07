@@ -267,10 +267,7 @@ We are not able to finish implementing the functions below by the end of the qua
  * npc_mov: The NPC movement struct
  * 
  * Returns:
- * 0 if move in unsuccessful 
- * 1 npc has reached the end of the path, reverse_path is called, but 
- *   the move is not implemented
- * 2 successful move to the next room
+ * SUCCESS, OR FAILURE
 */
 int move_npc_indef(npc_mov_t *npc_mov);
 
