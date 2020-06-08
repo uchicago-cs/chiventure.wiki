@@ -75,6 +75,10 @@ Player stats will allow us to link to the Exp gain functions in their work in or
 </details>
 
 # Design Document for Skill Trees
+
+## Version 2.1.1
+ * `stdst.h` renamed to `skilltrees_common.h` and `stdst.c` renamed to `skilltrees_common.h`. 
+
 ## Version 2.1
 
 <details>
