@@ -23,7 +23,19 @@ make test
 make install
 ```
 
-**Step 3**: From inside `chiventure/build`, run
+**Step 3**: download, make, and install libzip
+```
+cd ~
+git clone https://github.com/nih-at/libzip.git
+mkdir libzip-build
+cd libzip-build/
+cmake -DCMAKE_INSTALL_PREFIX=~/libfiles/libzip ../libzip
+make
+make test
+make install
+```
+
+**Step 4**: From inside `chiventure/build`, run
 ```
 cmake -DJSONC_INCLUDE_DIR="~/libfiles/json-c/include/json-c/" -DJSONC_LIBRARY=~/libfiles/json-c/lib/libjson-c.so -DLIBZIP_INCLUDE_DIR="~/libfiles/libzip/include/" -DLIBZIP_LIBRARY=~/libfiles/libzip/lib/libzip.so ..
 ```
