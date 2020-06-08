@@ -10,12 +10,12 @@ RPG-Openworld's goal was to implement a feature that allows a room or any multip
 In RPG-Openworld, there are 3 layers:
 
 * autogenerate.c
-* default_rooms.c + default_items.c _ default_npcs.c
-* gen_structs.c
+* default_rooms.c + default_npcs.c
+* gen_structs.c + default_items.c
 
-This layering allows for each layer above to build off the ones below limiting redundant code and creating a well-established module hierarchy. It also represents what openworld does pretty clearly. We have one module, autogenerate.c, which builds off the rest of the code to create a single feature that  
+This layering allows for each layer above to build off the ones below limiting redundant code and creating a well-established module hierarchy. It also represents what openworld does pretty clearly. We have one module, autogenerate.c, which builds off the rest of the code to create the generation feature. 
 
-
+![Hierarchy](https://imgur.com/a/ajuzmnj)
 
 ### **autogenerate.c**
 
