@@ -11,12 +11,15 @@ Idea for our implementation comes from
 The implementation is as follows
 ```C
 typedef struct stats {
+    char *key; 
     stats_global_t *global;
     double val;
     double max;
     double modifier; 
     UT_hash_handle hh; 
 } stats_t;
+
+typedef struct stats stats_hash_t;
 
 typedef struct stats stats_hash_t;
 ```
@@ -69,13 +72,14 @@ Going back to the example we had under the Value and Max. Let's say the cumulati
 The implementation is as follows
 ```C
 typedef struct effects{
-    char *name; 
-    bool status;
+    char *key; //key for hashtable (should be same as name of effect)
+    effects_global_t *global;
     stat_mod_t *stat_list;
     UT_hash_handle hh; 
 } stat_effect_t;
 
 typedef struct effects effects_hash_t;
+
 ```
 <details>
 <summary> Status </summary>
@@ -148,13 +152,14 @@ After meeting with Borja, we want to introduce the global stats and effects stru
 
 The implementation is as follows
 ```C
-typedef struct stats_global{
+typedef struct stats_global {
     char *name;
     double max;
     UT_hash_handle hh; 
-} stat_global_t;
+} stats_global_t;
 
 typedef struct stats_global stats_global_hash_t;
+
 ```
 
 <details>
@@ -180,7 +185,7 @@ To disambiguate, the max in the global struct differs from the max in stat struc
   *      the name of the effect,
   *      which is also the key to the hashtable
   * */
-typedef struct effects_global{
+typedef struct effects_global {
     char *name;
     UT_hash_handle hh; 
 } effects_global_t;
