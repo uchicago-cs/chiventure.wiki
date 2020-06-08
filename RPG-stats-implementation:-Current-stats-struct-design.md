@@ -70,7 +70,7 @@ Going back to the example we had under the Value and Max. Let's say the cumulati
 The implementation is as follows
 ```C
 typedef struct effects{
-    char *key; //key for hashtable (should be same as name of effect)
+    char *key; 
     effects_global_t *global;
     stat_mod_t *stat_list;
     UT_hash_handle hh; 
