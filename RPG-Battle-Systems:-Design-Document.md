@@ -86,21 +86,39 @@ Though we were able to complete a lot this quarter, there were some things we wi
 * `battle_flow_structs.h`
 
 ### Description:
-The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime, based off REPL. The functions in Battle Flow provides the order of events in the battle and are at a higher level, so functions like eval_move_effects() make use of the more specific functions in the lower modules to carry out each step of the battle. 
+The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime. The functions in Battle Flow are at a higher level, so functions can make use of the more specific functions in the lower modules to carry out each step of the battle. 
 
 **Structs:**
+* `player_t()`: The player struct in the general chiventure game.
+  * `char* player_id`: A short description of the player.
+  * `class_t* class`: The class of the player.
+  * `stat_t* stats`: The stats of the player.
+  * `move_t* moves`: The moves of the player.
+  * `item_t* items`: The inventory of the player
 
+* `game_t()`: Struct representing the game for game-state
+  * `player_t* player`: The player.
+  * `battle_t* battle`: The battle.
+
+* `npc_enemy_t()`: 
+  * `char* enemy_id`: A short description of the enemy.
+  * `class_t* class`: The class of the enemy.
+  * `stat_t* stats`: The stats of the enemy.
+  * `move_t* moves`: The moves of the enemy.
+  * `item_t* items`: The inventory of the enemy
+  * `difficulty_t* ai`: The type of move the AI module will return.
+  * `struct npc_enemy_t *next`: The next enemy in the battle. NULL if last enemy.
+  * `struct npc_enemy_t *prev`: The previous enemy in the battle. If first enemy, it points to HEAD.
 
 **Functions:**
-* start_game(): Starts the battle, calls battle until the battle is over. Makes new battle struct
-* set_player(): sets up character struct
-* set_enemy(): sets up enemy struct
-* battle(): Calls other battle flow functions in the order that the battle will run in and uses logic handler functions to check if the game is over
-* player_move(): Takes in the player’s action in runtime and uses logic handler to check if it’s valid, until we get a valid player move
-* enemy_move(): Uses AI module to run the enemy player’s move
-* eval_move_effects(): Given a valid move and a target, the effects of a move are applied 
-* move_print(): Generates a message string that tells the player the results of a move 
-* end_battle(): Finishes the battle, cleans up, generates message string 
+* `start_battle()`: Begins the battle and initializes all required structs using `set_battle()`.
+* `set_player()`: Converts a chiventure player struct into a combatant struct.
+* `set_enemies()`: Converts an NPC enemy struct into a combatant struct.
+* `set_battle()`: Initializes all required structs.
+* `battle_flow()`: Runs the battle itself; controls turns, players, manages HP, among other items.
+* `new_ctx_player()`: Allocates memory for and initializes values for a new player struct.
+* `new_npc_enemy()`: Allocates memory for and initializes values for a new enemy struct.
+* `new_game()`: Allocates memory for and initializes values for a new game struct.
 
 ## Battle State Module
 
@@ -110,9 +128,6 @@ The Battle Flow module depends on the rest of the modules to control what happen
 
 ### Description:
 The Battle State Module stores all the information related to a battle. This includes things like the environment, the turn, and the combatants and their attributes. Any changes occurring in the battle will make their way here. 
-
-**Structs:**
-* None. 
 
 **Functions:**
 * `combatant_new()`: Allocates memory for and calls `combatant_init()` to initialize the `combatant_t` struct.
@@ -130,7 +145,7 @@ The Battle State Module stores all the information related to a battle. This inc
 * `battle_logic.h`
 
 ### Description:
-The Logic Handler module reads and updates the battle state during battle by managing those functions accordingly. Some functions help keep the battle flow in place by checking if the battle is over or determining what player gets the first move, while other functions use battle logic to manipulate the battle state directly (ex: using an item and applying the item's effects to the `stats_t` struct). 
+The Logic Handler module reads and updates the battle state during battle by managing those functions accordingly. Some functions help keep the battle flow in place by checking if the battle is over or determining what player gets the first move, while other functions use battle logic to manipulate the battle state directly (ex: using an item and applying the item's effects to the `stat_t` struct). 
 
 **Functions:** 
 * `check_target()`: Checks the targets of a move to see if they exist and are targetable
@@ -149,10 +164,6 @@ The Logic Handler module reads and updates the battle state during battle by man
 
 ### Description:
 The AI module deals with functions specific to only the AI player. General functions that deal with move effects and applying damage that can apply to both the player and the enemy AI are in the Logic Handler. The AI module focuses on determining the AI’s moves systematically or randomly, depending on the difficulty level of the game. 
-
-**Structs:**
-
-
 
 **Functions:** 
 * `give_move()`: This is the main function of the AI Module. `give_move()` will call the appropriate functions (below) to return a move consistent with the specifications of the difficulty enum input. This function will be called during battle to simulate an AI.
