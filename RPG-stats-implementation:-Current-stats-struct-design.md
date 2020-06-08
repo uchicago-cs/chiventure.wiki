@@ -20,8 +20,6 @@ typedef struct stats {
 } stats_t;
 
 typedef struct stats stats_hash_t;
-
-typedef struct stats stats_hash_t;
 ```
 <details>
 <summary> global </summary>
