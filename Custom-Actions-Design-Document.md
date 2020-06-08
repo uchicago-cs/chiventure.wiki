@@ -164,6 +164,18 @@ Current Contexts:
 * Item
 * Item-item
 
+```
+typedef struct custom_action
+{
+    char *action_name;
+    char *context;
+    char *item;
+    char *type;
+    AST_block_t *head;
+    UT_hash_handle hh;
+} custom_action_t;
+```
+
 ### Blocks
 
 Structs
@@ -190,6 +202,8 @@ typedef union block {
 typedef struct AST_block {
     block_t block;
     enum block_type block_type;
+    struct AST_block *next;
+    struct AST_block *prev;
 } AST_block_t;
 ```
 
