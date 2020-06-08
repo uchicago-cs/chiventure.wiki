@@ -17,7 +17,7 @@ This layering allows for each layer above to build off the ones below limiting r
 
 ### **autogenerate.c**
 
-As stated before, this is the module that runs the show. It gathers room specifications from the default's, generates the room, and then puts it directly into chiventure. We will talk more about how this module functions later on. For now, it's important to realize that this file is doing the generating of rooms into chiventure. This module also contains some functions related to NPCs. 
+As stated before, this is the module that runs the show. It gathers room specifications from the default's, generates the room, and then puts it directly into chiventure. We will talk more about how this module functions later on. For now, it's important to realize that this file is doing the generating of rooms into chiventure. 
 
 ### **default_rooms.c + default_npcs.c** 
 
