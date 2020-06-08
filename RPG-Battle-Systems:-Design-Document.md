@@ -91,18 +91,18 @@ Though we were able to complete a lot this quarter, there were some things we wi
 The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime. The functions in Battle Flow are at a higher level, so functions can make use of the more specific functions in the lower modules to carry out each step of the battle. The `battle_print` files, though not initially part of our design, were included in this module because they keep track of the battle flow by returning messages relevant to the current battle.
 
 **Structs:**
-* `player_t()`: The player struct in the general chiventure game.
+* `player_t`: The player struct in the general chiventure game.
   * `char* player_id`: A short description of the player.
   * `class_t* class`: The class of the player.
   * `stat_t* stats`: The stats of the player.
   * `move_t* moves`: The moves of the player.
   * `item_t* items`: The inventory of the player
 
-* `game_t()`: Struct representing the game for game-state
+* `game_t`: Struct representing the game for game-state
   * `player_t* player`: The player.
   * `battle_t* battle`: The battle.
 
-* `npc_enemy_t()`: Stub used for demonstration purposes; this is outdated and we have since mostly converted over to combatant_t but did not have time to change this over. 
+* `npc_enemy_t`: Stub used for demonstration purposes; this is outdated and we have since mostly converted over to combatant_t but did not have time to change this over. 
   * `char* enemy_id`: A short description of the enemy.
   * `class_t* class`: The class of the enemy.
   * `stat_t* stats`: The stats of the enemy.
@@ -112,7 +112,7 @@ The Battle Flow module depends on the rest of the modules to control what happen
   * `struct npc_enemy_t *next`: The next enemy in the battle. NULL if last enemy.
   * `struct npc_enemy_t *prev`: The previous enemy in the battle. If first enemy, it points to HEAD.
 
-* `chiventure_ctx_battle()`: Similar to chiventure_ctx_t, but with an additional field for status. 
+* `chiventure_ctx_battle`: Similar to chiventure_ctx_t, but with an additional field for status. 
   * `game* game`: The current game.
   * `battle_status_t status`: The status of the current battle.
 
