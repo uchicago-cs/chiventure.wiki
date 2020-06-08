@@ -15,7 +15,7 @@ In RPG-Openworld, there are 3 layers:
 
 This layering allows for each layer above to build off the ones below limiting redundant code and creating a well-established module hierarchy. It also represents what openworld does pretty clearly. We have one module, autogenerate.c, which builds off the rest of the code to create the generation feature. 
 
-<blockquote class="imgur-embed-pub" lang="en" data-id="a/ajuzmnj" data-context="false" ><a href="//imgur.com/a/ajuzmnj"></a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
+[Imgur](https://i.imgur.com/KYF2wj8.png?1)
 
 ### **autogenerate.c**
 
