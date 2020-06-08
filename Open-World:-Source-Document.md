@@ -49,3 +49,17 @@ Now that we know what a roomspec_t is, we can take a look at the speclist_t stru
 
 Now, you're problably wondering. What is the purpose of the gencontext_t? The gencontext_t holds the speclist_t. That way when we pass a gencontext to the autogenerate module, it can access the speclist_t as well. The gencontext also holds additional info for generation. 
 
+### ***default_items.c***
+
+This module just holds the necessary info for generating a roomspec in default_rooms. Each room needs a set of items, so these values needed to be stored somewhere. 
+
+> get_default_items() - call this function to access the default list of items.
+
+Anyone on chiventure can use this module if they would like to have access to a list of default items. However, its first and foremost purpose is for the default_rooms module which we will get into next. 
+
+### **Hardcoding rooms, items, and NPCs**
+
+As we mentioned earlier, we need to have hardcoded values in order for the generation to work. We saw what default_items does and default_rooms and npcs builds off of that. 
+
+### **default_rooms** 
+
