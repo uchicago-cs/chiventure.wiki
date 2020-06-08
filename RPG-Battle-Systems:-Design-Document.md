@@ -3,7 +3,7 @@ Team: Alex Sheen, Celia Anderson, Isaaq Khader, Nathaniel Martinez, Sophie Veys
 
 Below is the design document for RPG Battle Systems. Each of the four modules, the Battle Flow, Logic Handler, Battle State, and AI modules, are detailed below with a description of functions, structs, and relevant files. There is an additional section explaining all relevant structs in `battle_common.h` and `battle_structs.h`. 
 
-Though we were able to complete a lot this quarter, there were some things we wished have been able to add which would have enhanced the battle system or allowed for more thorough integration with Chiventure. In order to better integrate with Chiventure, the `item_t` struct we built either needs to integrate with the existing `item_t` struct in Chiventure or there needs to be a separate `battle_item_t` struct that is used during battle only. Similarly, we also have to integrate with the stat_t struct giving the combatant's battle stats and the `stat_t` struct used in the outside of battle by a Chiventure player. As for enhancements, in the future hopefully more intricate AI modes can be used outside of what we currently have (greedy & random). In addition, we would also like to fully implement items being used in battle. We started working on this but found it more important to integrate moves first.
+Though we were able to complete a lot this quarter, there were some things we wished have been able to add which would have enhanced the battle system or allowed for more thorough integration with Chiventure. In order to completely integrate with Chiventure, our team still needs to communicate with CLI or action management give control of the game to our battle flow control loop. As for enhancements, in the future hopefully more intricate AI modes can be used outside of what we currently have (greedy & random). In addition, we would also like to fully implement items being used in battle. We started working on this but found it more important to integrate moves first.
  
 ## General Structs
 
@@ -27,7 +27,7 @@ Though we were able to complete a lot this quarter, there were some things we wi
 * `move_t`: A doubly-linked list containing all information for a move that can be used in battle. 
   * `int id`: The ID number used to differentiate between moves.
   * `char* info`: A short description of the move.
-  * `bool attack`: ***************************************************************
+  * `bool attack`: Clarifies if the item can be used in battle.
   * `int damage`: The power of the move, **_NOT_** the damage dealt.
   * `int defense`: The defense value of the move.
   * `struct item *next`: The next move in the list. NULL if last move.
@@ -84,9 +84,11 @@ Though we were able to complete a lot this quarter, there were some things we wi
 * `battle_flow.h`
 * `battle_flow_structs.c`
 * `battle_flow_structs.h`
+* `battle_print.c`
+* `battle_print.h`
 
 ### Description:
-The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime. The functions in Battle Flow are at a higher level, so functions can make use of the more specific functions in the lower modules to carry out each step of the battle. 
+The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime. The functions in Battle Flow are at a higher level, so functions can make use of the more specific functions in the lower modules to carry out each step of the battle. The `battle_print` files, though not initially part of our design, were included in this module because they keep track of the battle flow by returning messages relevant to the current battle.
 
 **Structs:**
 * `player_t()`: The player struct in the general chiventure game.
@@ -119,15 +121,22 @@ The Battle Flow module depends on the rest of the modules to control what happen
 * `new_ctx_player()`: Allocates memory for and initializes values for a new player struct.
 * `new_npc_enemy()`: Allocates memory for and initializes values for a new enemy struct.
 * `new_game()`: Allocates memory for and initializes values for a new game struct.
+* `print_start_battle()`: Returns a message to be printed at the start of the battle.
+* `print_battle_move()`: Returns a message describing a combatant's move.
+* `print_hp()`: Returns a message describing a combatant's HP.
+* `print_battle_winner()`: Returns a message describing the combatant who won and the amount of XP gained.
+
 
 ## Battle State Module
 
 ### Relevant Files:
 * `battle_state.c`
 * `battle_state.h`
+* `battle_moves.c`
+* `battle_moves.h`
 
 ### Description:
-The Battle State Module stores all the information related to a battle. This includes things like the environment, the turn, and the combatants and their attributes. Any changes occurring in the battle will make their way here. 
+The Battle State Module initializes, allocates, and frees memory for all of the structs needed for battle. This includes things like the `battle_t`, `move_t` and `combatant_t` structs. The moves files were separate from the state files since we had to work in close partnership with player class to create class-specific moves.  
 
 **Functions:**
 * `combatant_new()`: Allocates memory for and calls `combatant_init()` to initialize the `combatant_t` struct.
@@ -137,6 +146,9 @@ The Battle State Module stores all the information related to a battle. This inc
 * `battle_new()`: Allocates memory for and calls `battle_init()` to initialize the `battle_t` struct.
 * `battle_init()`: Initializes values in the `battle_t` struct.
 * `battle_free()`: Frees allocated memory for a `battle_t` struct
+* `move_new()`: Allocates memory for and calls `move_init()` to initialize the `move_t ` struct.
+* `move_init()`: Initializes values in the `move_t ` struct.
+* `move_free()`: Frees allocated memory for a `move_t` struct
 
 ## Logic Handler Module
 
