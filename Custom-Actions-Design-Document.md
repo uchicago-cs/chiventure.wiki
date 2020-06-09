@@ -235,7 +235,6 @@ Initially, a branch block will support a simple AND/OR for all its Conditional b
 typedef struct branch_block {
     int num_conditionals;
     conditional_block_t** conditionals;
-    enum conditional_union_type conditional_union_type;
     int num_controls;
     control_block_t** controls;
 } branch_block_t;
