@@ -39,7 +39,7 @@ There are a few approaches that come to mind:
 
 These two implementations would greatly increase the possibility and ease of use of openworld in chiventure. 
 
-***WDL and Speclist_t's***
+***WDL and Speclist_t's:***
 
 Right now, there is only a single, hardcoded speclist in default_rooms. It would be nice if there was a way for game authors to make there own speclist_t's. That would help diversify options for what rooms the author would like to generate and would help more complex games flow more smoothly. 
 
