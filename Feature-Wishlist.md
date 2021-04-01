@@ -2,7 +2,6 @@ This page is intended as a space to list and brainstorm possible new features fo
 
 For most features, we have included a list of "reasons to pick this feature" and caveats, to help guide whether that particular feature can be a good fit for your interests.  
 
-  * [WDL++](#wdl)
   * [Adding graphics/images to interface](#adding-graphicsimages-to-interface)
   * [Sound support](#sound-support)
   * [NPCs](#npcs)
@@ -16,21 +15,9 @@ For most features, we have included a list of "reasons to pick this feature" and
   * [Support for custom scripts](#support-for-custom-scripts)
 
 
-
-## WDL++
-
-The World Description Language (WDL) is currently a YAML file, which was good as a simple format for the first iterations of chiventure, but which won't really scale as we add more feature to chiventure. The goal of this component is to add support for a new and more versatile format for specifying games. Senior developers would provide a lot of guidance on the specification of this new format, which we expect to be JSON-based (using the [JSON-C library](https://github.com/json-c/json-c))
-
-Note: This format would still be a fairly low-level specification of a game. It is not yet intended to be a language that non-technical users would be able to write.
-
-**Reasons to pick this feature:**
-- You will get experience working with a third-party library
-- You will get experience implementing a file format specification (understanding/implementing specifications in general is a very useful skill)
-
-**Caveats:**
-- The WDL++ specification will evolve quickly. Not the best component if you're hoping to make steady progress towards a relatively stable goal (on the other hand, knowing how to deal with rapidly changing requirements can be a valuable skill)
-
 ## Adding graphics/images to interface
+
+**NOTE: Work on this feature began in 2020, but can be continued in 2021**
 
 chiventure currently has a purely-text based interface, but it could have a more graphical interface while still being a text adventure game engine at its core. For example, consider the following screenshot from [King's Quest](https://en.wikipedia.org/wiki/King%27s_Quest):
 
@@ -53,6 +40,8 @@ Add support for playing background music (which could be room-dependent, etc.), 
 - You will probably end up learning quite a bit about sound formats, etc.
 
 ## NPCs
+
+**NOTE: Work on this feature began in 2020, but can be continued in 2021**
 
 Right now, the game has a single player who can only interact with objects. While a game could technically have an object that represent a character in the game, you would be limited to interacting with them with the standard actions (push, pull, etc.) We should add support for [Non-Player Characters](https://en.wikipedia.org/wiki/Non-player_character), where
 the player can have more meaningful interactions with these characters.
@@ -124,6 +113,8 @@ Those games could then be created solely within automated tests, or invoked from
 
 ## RPG features
 
+**NOTE: Work on this feature began in 2020, but can be continued in 2021, including by exploring new RPG-related features**
+
 If we wanted to allow game authors to write RPG-style games, there are a large number of features we could add to chiventure:
 
   - Player classes (monk, knight, healer, ninja, etc.) with different skills/stats
@@ -150,6 +141,8 @@ To be clear, it would be infeasible for a single team to implement all of the ab
 
 
 ## Custom actions
+
+**NOTE: Work on this feature began in 2020, but can be continued in 2021**
 
 chiventure currently support a set of built-in actions. We would like to allow the game author to define custom actions (beyond the standard ones)
 
@@ -208,6 +201,8 @@ Right now, we envision WDL++ as being a pretty low-level file format that is eas
 Related to the previous feature, we may want to eventually have tools that make it even easier to write games, like map editors, dialogue tree editors, etc.
 
 ## Support for custom scripts
+
+**NOTE: Work on this feature began in 2020, but can be continued in 2021**
 
 chiventure currently has an Action Management component that allows actions to have certain effects, where the set of possible effects is fairly constrained, and has to be baked into the chiventure code. It is effectively impossible for a game author to express actions like "if the player pushes the wall, remove the wall only if the user has three amulets in their inventory, and more than 500 coins in their money bag", unless we added support in Action Management (and in the WDL!) for expressing conditions, checking the inventory, comparing integer amounts, etc.
 
