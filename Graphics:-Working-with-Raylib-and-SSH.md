@@ -16,8 +16,11 @@ Once this is complete, go back into the chiventure directory, and run the follow
 mkdir build
 cmake -DCMAKE_FIND_ROOT_PATH="~/.local" -B build/
 ```
-To build the chiventure executable you can now just run
-```make```
+To build the chiventure executable you'll need to run make from inside the build directory, so you'll need to do the following:
+```
+cd build
+make
+```
 
 To actually see the graphics, you’ll need to log into [http://vdesk.cs.uchicago.edu/](http://vdesk.cs.uchicago.edu/) to get an Ubuntu desktop (log in w your cnet and password) — this has the same file system as if you’d ssh’ed, so you can even go as far as building and making chiventure ssh’ed from your terminal and then just running it from vdesk
 
