@@ -50,4 +50,4 @@
 * Free a playerclass
   * void class_free(class_t* c);
 
-Updated 4/23/2021
+Updated 4/23/2021 to account for changes to structures or unimplemented parts of the design.
