@@ -16,7 +16,7 @@
   * game_action_t** Non-combat Actions
 ## Modules
 ### Playerclass 
-  * Note: although these functions seem helpful, only class_new seems to have been implemented.
+  * Note: although these functions seem helpful, only class_new and class_free seems to have been implemented.
 
 * Create a new playerclass
   * class_t* class_new(char* name, char* shortdesc, char* longdesc, obj_t* attr, stats_hash_t* stat, effects_hash_t* effect);
