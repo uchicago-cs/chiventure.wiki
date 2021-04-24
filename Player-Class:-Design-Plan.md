@@ -18,7 +18,7 @@
 ### Playerclass 
 * Create a new playerclass
 
-  * class_t* = class_new(char* name, char* desc, attribute_t** attributes, stats_t* stat, combat_action_t** combat, game_action_t** custom);
+  * class_t* class_new(char* name, char* shortdesc, char* longdesc, obj_t* attr, stats_hash_t* stat, effects_hash_t* effect);
 * Set values inside the playerclass
   * Set the name of the class
     * int class_setname(class_t* c, char* name);
