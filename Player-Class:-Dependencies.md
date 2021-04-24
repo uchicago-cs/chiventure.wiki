@@ -21,9 +21,8 @@ _**CHIVENTURE DEPENDENCIES**_
 
 **Game State**
 * Player Module: creates character, modifies players inventory + attire, modifies health + game level
-* Takeaway: 
-* Likely, playerstat will be passing our info to game_state for health, game level  modification. Doublecheck this is happening.
-* Will need to ask Game State to include the additional characteristics we want in the player struct (but, then again, this might fall on playerstat)
+* _Takeaway 1: Likely, playerstat will be passing our info to game_state for health, game level  modification. Doublecheck this is happening_
+* _Takeaway 2: Will need to ask Game State to include the additional characteristics we want in the player struct (but, then again, this might fall on playerstat)_
 
 **CLI**
 * _Takeaway: If we want game developers to be able to create their own classes, need to interface between CLI → playerstat → game_state_
