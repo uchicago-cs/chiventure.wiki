@@ -17,7 +17,7 @@ _**CHIVENTURE DEPENDENCIES**_
 **WDL**
 * Each item has an “action section”
 * The range of these actions should change based on player class
-_* Takeaway: talk to WDL about how to vary actions based on class_
+* _Takeaway: talk to WDL about how to vary actions based on class_
 
 **Game State**
 * Player Module: creates character, modifies players inventory + attire, modifies health + game level
