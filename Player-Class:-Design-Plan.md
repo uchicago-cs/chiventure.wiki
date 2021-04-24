@@ -17,6 +17,7 @@
 ## Modules
 ### Playerclass 
 * Create a new playerclass
+  * Note: although these functions seem helpful, only class_new seems to have been implemented.
 
   * class_t* class_new(char* name, char* shortdesc, char* longdesc, obj_t* attr, stats_hash_t* stat, effects_hash_t* effect);
 * Set values inside the playerclass
