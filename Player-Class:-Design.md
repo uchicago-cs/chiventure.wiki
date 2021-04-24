@@ -4,7 +4,7 @@
 * Provide framework for game developers to create their own classes in place of or in addition to our provided classes
 * Work with rpg-battle team to implement specific combat statistics / effects for different classes
 * Work with other teams to implement additional game functionality based on class, such as custom dialogue, custom NPC names, custom item usage, etc.
-  * Currently supports class restrictions on items.
+  * Currently supports npc class and class restrictions on items.
 ## Data Structures
 * class_t struct
   * char* Name
