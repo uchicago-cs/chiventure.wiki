@@ -18,7 +18,6 @@
 ### Playerclass 
 * Create a new playerclass
 
-Updated 4/23/2021
   * class_t* = class_new(char* name, char* desc, attribute_t** attributes, stats_t* stat, combat_action_t** combat, game_action_t** custom);
 * Set values inside the playerclass
   * Set the name of the class
@@ -48,3 +47,5 @@ Updated 4/23/2021
     * game_action_t** class_getcustom_action(class_t* c);
 * Free a playerclass
   * void class_free(class_t* c);
+
+Updated 4/23/2021
