@@ -16,10 +16,11 @@
   * game_action_t** Non-combat Actions
 ## Modules
 ### Playerclass 
-* Create a new playerclass
   * Note: although these functions seem helpful, only class_new seems to have been implemented.
 
+* Create a new playerclass
   * class_t* class_new(char* name, char* shortdesc, char* longdesc, obj_t* attr, stats_hash_t* stat, effects_hash_t* effect);
+
 * Set values inside the playerclass
   * Set the name of the class
     * int class_setname(class_t* c, char* name);
