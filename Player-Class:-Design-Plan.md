@@ -7,14 +7,18 @@
 ## Data Structures
 * class_t struct
   * char* Name
-  * char* Description
+  * char* Short description
+  * char* Long description
   * attribute_t** Array of attributes
   * stats_t* Base Stats 
+  * effects_hash_t* Effects
   * combat_action_t** Combat Actions
   * game_action_t** Non-combat Actions
 ## Modules
 ### Playerclass 
 * Create a new playerclass
+
+Updated 4/23/2021
   * class_t* = class_new(char* name, char* desc, attribute_t** attributes, stats_t* stat, combat_action_t** combat, game_action_t** custom);
 * Set values inside the playerclass
   * Set the name of the class
