@@ -4,6 +4,7 @@
 * Provide framework for game developers to create their own classes in place of or in addition to our provided classes
 * Work with rpg-battle team to implement specific combat statistics / effects for different classes
 * Work with other teams to implement additional game functionality based on class, such as custom dialogue, custom NPC names, custom item usage, etc.
+  * Currently supports class restrictions on items.
 ## Data Structures
 * class_t struct
   * char* Name
@@ -15,7 +16,10 @@
   * combat_action_t** Combat Actions
   * game_action_t** Non-combat Actions
 ## Modules
-### Playerclass 
+### class_structs
+* Holds the class structure, but has no functions.
+
+### class 
   * Note: although these functions seem helpful, only class_new and class_free seems to have been implemented.
 
 * Create a new playerclass
@@ -49,5 +53,11 @@
     * game_action_t** class_getcustom_action(class_t* c);
 * Free a playerclass
   * void class_free(class_t* c);
+
+### class_item_restriction
+  * Set a class restriction on an item
+    * int set_item_restriction(item_t* item, class_t* class);
+  * Get the class restriction on an item
+    * bool get_class_restriction(item_t* item, class_t* class);
 
 Updated 4/23/2021 to account for changes to structures or unimplemented parts of the design.
