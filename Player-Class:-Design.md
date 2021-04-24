@@ -5,6 +5,7 @@
 * Work with rpg-battle team to implement specific combat statistics / effects for different classes
 * Work with other teams to implement additional game functionality based on class, such as custom dialogue, custom NPC names, custom item usage, etc.
   * Currently supports npc class and class restrictions on items.
+  * Does not seem to support custom or modified dialogue.
 ## Data Structures
 * class_t struct
   * char* Name
