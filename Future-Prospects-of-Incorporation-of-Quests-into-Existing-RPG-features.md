@@ -56,7 +56,7 @@ Suppose an NPC had three dialogue options at a current speaking point. Such a sc
 
 Depending on the player’s current stats as shown in game-state/stats.h, they may or may not even be able to accept the quest in the first place. We’d most likely have quick collaboration with the playerstats team as well on this.
 
-**Potential Future Issues:**
+# **Potential Future Issues:**
 
 Speak with NPC team on incorporating quest into their API
 
