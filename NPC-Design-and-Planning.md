@@ -118,6 +118,8 @@ void runConvo(Convo_t* c);
 ```
 
 
+## Proposed Changes to Dialogue Module
+
 
 
 ## Integration of NPC Module
