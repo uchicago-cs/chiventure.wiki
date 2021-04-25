@@ -62,7 +62,7 @@ Talk with playerstats team on using their existing code to create limitations on
 Speak with the battle team about inclusion of battles into quests. Current idea for implementation:
 Adding an npc_t* for an npc to kill
 
-
+```C
 typedef union mission {
     item_t *item_to_collect;
     npc_t *npc_to_meet;
