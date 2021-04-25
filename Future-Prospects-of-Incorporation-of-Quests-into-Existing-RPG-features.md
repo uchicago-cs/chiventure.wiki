@@ -67,7 +67,7 @@ typedef union mission {
     item_t *item_to_collect;
     npc_t *npc_to_meet;
 } mission_u;
-
+```
 
 Then to check if an npc has been killed we could check to see if the health of the npc_to_kill is zero. 
 
