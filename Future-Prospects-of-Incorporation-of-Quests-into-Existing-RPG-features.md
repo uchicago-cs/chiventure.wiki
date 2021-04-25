@@ -63,9 +63,7 @@ Speak with NPC team on incorporating quest into their API
 Talk with playerstats team on using their existing code to create limitations on a player trying to accept a quest
 
 
-Speak with the battle team about inclusion of battles into quests. Current idea for implementation:
-
-Adding an npc_t* for an npc to kill
+Speak with the battle team about inclusion of battles into quests. Current idea for implementation: Adding an npc_t* for an npc to kill
 
 ```C
 typedef union mission {
