@@ -45,6 +45,7 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `int level`: The current level of the combatant.
 
 * `enum difficulty_t`: Used as an input in `give_move()`, `enum difficulty` specifies the type of move to be returned.
+  * `BATTLE_AI_NONE`: No AI setting.
   * `BATTLE_AI_GREEDY`: Return the move that will deal the most damage.
   * `BATTLE_AI_RANDOM`: Return a random move. 
 
@@ -59,6 +60,12 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `PLAYER`: It is the player's turn.
   * `ENEMY`: It is the enemy's turn.
 
+* `enum battle_status_t`: Specifies the current state of battle; return value of `battle_over()`.
+  * `BATTLE_IN_PROGRESS`: The battle is currently ongoing.
+  * `BATTLE_VICTOR_PLAYER`: The battle has been won by the player.
+  * `BATTLE_VICTOR_ENEMY`: The battle has been won by the enemy.
+  * `NO_BATTLE`: There is currently no battle.
+
 * `combatant_t`: A doubly-linked list struct that contains all information about combatants in battle. 
   * `char* name`: The combatant's name.
   * `bool is_friendly`: Boolean differentiating between an enemy and a player.
@@ -68,11 +75,6 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `item_t *items`: The combatant's inventory.
   * `struct combatant *next`: The next combatant; NULL if last combatant. Adds support for battles between more than 1 enemy or player, but this has not been implemented yet. 
   * `struct combatant *prev`: The previous combatant; if first move, points to HEAD.
-
-* `enum battle_status_t`: Specifies the current state of battle; return value of `battle_over()`.
-  * `BATTLE_IN_PROGRESS`: The battle is currently ongoing.
-  * `BATTLE_VICTOR_PLAYER`: The battle has been won by the player.
-  * `BATTLE_VICTOR_ENEMY`: The battle has been won by the enemy.
 
 * `battle_t`: The struct containing all information about both combatants, environment, and the current turn. 
   * `combatant_t *player`: The friendly combatant. The user will play as the player.
