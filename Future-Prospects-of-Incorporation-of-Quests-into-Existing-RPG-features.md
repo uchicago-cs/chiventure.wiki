@@ -40,7 +40,8 @@ typedef struct node {
    char *dialogue;
    int connection_count;
    edge_hash_t *edges;
-} node_t;```
+} node_t;
+```
 
 This is a single node in the double linked list of nodes, and we foresee that we could include an uninitialized quest inside nodes, and only initialize it if a character dialogue has a potential quest. It would also be interesting to see how a players stats could also be incorporated in this, for example:
 
