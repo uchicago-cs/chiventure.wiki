@@ -138,6 +138,10 @@ Specifying an NPC should not be too difficult, as the struct is essentially a mi
 - Players should battle NPCs with similar battle stats
 - NPC death
 - NPC item drop post death
+#### New Ideas in 2021
+- We can add battle related stats to the NPC struct directly. To avoid clutter, we can have an npc-battle struct including health, moves, stats, etc.
+- Then in the battle module, they can get rid of the npc_enemy struct because all of that information would already be stored in the npc struct. The set_enemies function could just take a list of NPCs and return a combatant struct. 
+- Finally, to address item drop post death, we were thinking that players should be presented with a list of items owned by the NPC they killed and should get to choose whether or not to add those to their items. We aren't totally sure how to implement this yet but will keep this in mind as a future step. 
 
 
 ## Task allocation between team-npc and team-rpg-npc
