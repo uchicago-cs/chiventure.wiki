@@ -7,6 +7,7 @@ This document will outline how existing interfaces of Chiventure will be used to
  * [New NPC Module](#new-npc-module)
  * [New Dialogue Tree Module](#new-dialogue-tree-module)
  * [Dialogue Tree Implementation](#dialogue-tree-implementation)
+ * [Proposed Changes to Dialogue Module](#proposed-changes-to-dialogue-Module)
  * [Integration of NPC Module](#integration-of-NPC-module)
  * [RPG-Battle Ideas](#rpg-battle-ideas)
  * [Task allocation between team-npc and team-rpg-npc](#task-allocation)
