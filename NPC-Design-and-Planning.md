@@ -36,6 +36,8 @@ NPC struct should include:
 - dialogue tree hash table
 - item hash table inventory
 - int health
+- player class **(should clean this up because right now there are two)
+- npc-battle struct: moves, stats, maybe health, ai, hostility level (friendly, conditional friendly, hostile), and surrender level (ie the level of health at which the NPC will surrender the battle)
 
 Code mockup:
 ```C
