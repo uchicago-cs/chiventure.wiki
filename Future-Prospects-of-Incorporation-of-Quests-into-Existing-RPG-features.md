@@ -70,6 +70,7 @@ Adding an npc_t* for an npc to kill
 typedef union mission {
     item_t *item_to_collect;
     npc_t *npc_to_meet;
+    npc_t *npc_to_kill;
 } mission_u;
 ```
 
