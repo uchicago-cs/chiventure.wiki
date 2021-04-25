@@ -16,6 +16,7 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `int id`: The ID number used to differentiate between items.
   * `int quantity`: The number of this item in a player's inventory.
   * `int durability`: The durability of the item (not implemented yet).
+  * `char* name`: The name of the item.
   * `char* description`: A short description of the item.
   * `bool battle`: Clarifies if the item can be used in battle.
   * `int attack`: The attack boost the item will give to combatant if used.
@@ -25,13 +26,14 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `struct item *prev`: The previous item in the inventory. If first item, it points to HEAD.
 
 * `move_t`: A doubly-linked list containing all information for a move that can be used in battle. 
+  * `item_t *item`: The item to be used in a move.
   * `int id`: The ID number used to differentiate between moves.
   * `char* info`: A short description of the move.
   * `bool attack`: Clarifies if the item can be used in battle.
   * `int damage`: The power of the move, **_NOT_** the damage dealt.
   * `int defense`: The defense value of the move.
-  * `struct item *next`: The next move in the list. NULL if last move.
-  * `struct item *prev`: The previous move in the list. If first move, it points to HEAD.
+  * `struct move *next`: The next move in the list. NULL if last move.
+  * `struct move *prev`: The previous move in the list. If first move, it points to HEAD.
 
 * `stat_t`: A struct containing all information related to a combatant's attributes. 
   * `int speed`: The combatant's speed. Used to determine who goes first in battle.
@@ -58,6 +60,7 @@ Though we were able to complete a lot this quarter, there were some things we wi
 
 * `enum environment_t`: An enum denoting what environment the battle is taking place in. Effects surrounding this struct have not yet been implemented. 
   * `ENV_NONE`: There is no environment.
+  * `ENV_GRASS`: It is a grassy environment.
   * `ENV_DESERT`: It is a desert environment.
   * `ENV_SNOW`: It is a snowy environment.
   * `ENV_WATER`: It is an aquatic environment.
