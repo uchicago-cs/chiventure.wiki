@@ -108,7 +108,7 @@ The Battle Flow module depends on the rest of the modules to control what happen
   * `battle_t* battle`: The battle.
 
 * `npc_enemy_t`: Stub used for demonstration purposes; this is outdated and we have since mostly converted over to combatant_t but did not have time to change this over. 
-  * `char* enemy_id`: A short description of the enemy.
+  * `char* npc_id`: A short description of the enemy.
   * `class_t* class`: The class of the enemy.
   * `stat_t* stats`: The stats of the enemy.
   * `move_t* moves`: The moves of the enemy.
