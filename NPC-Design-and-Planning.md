@@ -119,12 +119,21 @@ void runConvo(Convo_t* c);
 
 
 ## Proposed Changes to Dialogue Module
+#### Numeric Options
+Currently, the dialogue trees are designed with the intent that the user input the keyword which dictates which dialogue path is taken. This presents a couple of problems, namely: (1) keyword options must be present in the conversation node (to inform the player of which options are available), (2) this raises possible conflicts with how the CLI parses commands.
+
+Our solution: Instead of offering dialogue options based on keywords, we offer the player multiple dialogue options which the player can selecting by inputting 1, 2, 3, ... or some other identifier. This is not a significant structural change to how the dialogue functions, but it adheres to dialogue styles present in many other games.
+
+#### Conditional Branches
+Currently, the player can always act on every dialogue option. We propose a system for offering conditional options in which the player must meet certain conditions to be offered certain dialogue options. This offers game design flexibility that could be useful for quests, skill trees, player classes, and other RPG features.
 
 
 
 ## Integration of NPC Module
 #### game-state
 npc.c and npc.h would take the form of game-state modules listed above.
+
+Currently, the main game struct includes lists of all items and rooms present in the game. We would propose a similar list for NPCs so the game has access to that information.
 #### WDL/WDL++
 Specifying an NPC should not be too difficult, as the struct is essentially a mix of components of items and players. The only issue I foresee is dialogue trees. As mentioned above, it is relatively simple to code dialogue trees using functions that print different text then call another function based on user input. It will be more of a challenge to program a framework for WDL/WDL++ specification of dialogue trees.
 
