@@ -1,7 +1,8 @@
 Currently, there exists a good foundation for inclusion of Quests API into chiventure, but there only exists example code in the quests directory. The other half of our group (team-a) is working on remodeling the linked list of achievements that stores missions for a quest into a tree, and will change the existing codebase to incorporate this. The current code base includes functions to create quests, achievements, and missions, but it seems that quests are on their own island and aren’t incorporated yet into the full chiventure. We want to be able to collaborate with the NPC team in order to allow quests to be obtainable from NPCs. Every NPC should have a quest function, but not every NPC would have one initialized. 
 
 The current NPC structure is below:
-```C typedef struct npc {
+```C 
+typedef struct npc {
    /* hh is used for hashtable, as provided in uthash.h */
    UT_hash_handle hh;
 
@@ -28,11 +29,13 @@ The current NPC structure is below:
    /* pointer to an existing class struct */
    class_t *class;
 
-} npc_t;```
+} npc_t;
+```
 
 It would be interesting to include starting a quest inside of the existing conversation struct, and in particular, the node_t typedef struct:
 
-```C typedef struct node {
+```C 
+typedef struct node {
    char *node_id;
    char *dialogue;
    int connection_count;
