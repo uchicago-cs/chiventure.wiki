@@ -44,6 +44,21 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `int xp`: The current XP of the combatant.
   * `int level`: The current level of the combatant.
 
+* `enum difficulty_t`: Used as an input in `give_move()`, `enum difficulty` specifies the type of move to be returned.
+  * `BATTLE_AI_GREEDY`: Return the move that will deal the most damage.
+  * `BATTLE_AI_RANDOM`: Return a random move. 
+
+* `enum environment_t`: An enum denoting what environment the battle is taking place in. Effects surrounding this struct have not yet been implemented. 
+  * `ENV_NONE`: There is no environment.
+  * `ENV_GRASS`: It is a grassy environment.
+  * `ENV_DESERT`: It is a desert environment.
+  * `ENV_SNOW`: It is a snowy environment.
+  * `ENV_WATER`: It is an aquatic environment.
+
+* `enum turn_t`: An enum denoting whose turn it is in battle.
+  * `PLAYER`: It is the player's turn.
+  * `ENEMY`: It is the enemy's turn.
+
 * `combatant_t`: A doubly-linked list struct that contains all information about combatants in battle. 
   * `char* name`: The combatant's name.
   * `bool is_friendly`: Boolean differentiating between an enemy and a player.
@@ -53,21 +68,6 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `item_t *items`: The combatant's inventory.
   * `struct combatant *next`: The next combatant; NULL if last combatant. Adds support for battles between more than 1 enemy or player, but this has not been implemented yet. 
   * `struct combatant *prev`: The previous combatant; if first move, points to HEAD.
-
-* `enum turn_t`: An enum denoting whose turn it is in battle.
-  * `PLAYER`: It is the player's turn.
-  * `ENEMY`: It is the enemy's turn.
-
-* `enum environment_t`: An enum denoting what environment the battle is taking place in. Effects surrounding this struct have not yet been implemented. 
-  * `ENV_NONE`: There is no environment.
-  * `ENV_GRASS`: It is a grassy environment.
-  * `ENV_DESERT`: It is a desert environment.
-  * `ENV_SNOW`: It is a snowy environment.
-  * `ENV_WATER`: It is an aquatic environment.
-
-* `enum difficulty_t`: Used as an input in `give_move()`, `enum difficulty` specifies the type of move to be returned.
-  * `BATTLE_AI_GREEDY`: Return the move that will deal the most damage.
-  * `BATTLE_AI_RANDOM`: Return a random move. 
 
 * `enum battle_status_t`: Specifies the current state of battle; return value of `battle_over()`.
   * `BATTLE_IN_PROGRESS`: The battle is currently ongoing.
