@@ -128,7 +128,6 @@ Our solution: Instead of offering dialogue options based on keywords, we offer t
 Currently, the player can always act on every dialogue option. We propose a system for offering conditional options in which the player must meet certain conditions to be offered certain dialogue options. This offers game design flexibility that could be useful for quests, skill trees, player classes, and other RPG features.
 
 
-
 ## Integration of NPC Module
 #### game-state
 npc.c and npc.h would take the form of game-state modules listed above.
@@ -136,8 +135,10 @@ npc.c and npc.h would take the form of game-state modules listed above.
 Currently, the main game struct includes lists of all items and rooms present in the game. We would propose a similar list for NPCs so the game has access to that information. Additionally, the presence of NPCs in various rooms also needs to be stored either through the NPC struct or the room struct.
 #### WDL/WDL++
 Specifying an NPC should not be too difficult, as the struct is essentially a mix of components of items and players. The only issue I foresee is dialogue trees. As mentioned above, it is relatively simple to code dialogue trees using functions that print different text then call another function based on user input. It will be more of a challenge to program a framework for WDL/WDL++ specification of dialogue trees.
+#### Dialogue integration
+A current issue with the way conversations are run is that it requires opportunities for players to select options that are not specifically actions. The problem with this is that it puts the user in a state where they can both take actions and select dialogue options. This would let them, for example, leave the room in the middle of a conversation.
 
-
+Possible solution: Modify the CLI to offer two different "modes" - (1) normal mode for regular interactions (including talk that could initiate a conversation), (2) conversation mode (in which the program only checks for dialogue options). This solution has other benefits, such as it potentially being used by the battle team if they need a way to isolate battle options from game actions.
 
 
 ## RPG-Battle Ideas
