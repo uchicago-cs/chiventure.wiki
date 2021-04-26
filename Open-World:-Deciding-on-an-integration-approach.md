@@ -59,14 +59,15 @@ We thought that 1 and 2 could be placed into slightly broader categories:
 
 # Final approach/Priority List:
 
-Each of the three methods have highly desirable features that make a combined approach appealing. Since a good game engine would be able to cater to different games, we would like game authors to have the ability to decide between or use a combination of generation methods.Using a combined approach for world generation is actually quite normal. For example: Hades stitches together pre-built rooms (static) in a highly randomized manner to create different runs (dynamic); however, there are fixed locations/landmarks (static) that you are guaranteed to encounter in each run.
+Each of the three methods have highly desirable features that make a combined approach appealing. Since a good game engine would be able to cater to different games, we would like game authors to have the ability to decide between or use a combination of generation methods. Using a combined approach for world generation is actually quite normal. For example: Hades stitches together pre-built rooms (static) in a highly randomized manner to create different runs (dynamic); however, there are fixed locations/landmarks (static) that you are guaranteed to encounter in each run.
 
 We think it’s practical to start with a static generation framework because it’s the simplest to implement–– it loads the entire map just once during setup. It would be our fastest way to integrate openworld into chiventure. 
 
 Our next objective would be to work on a dynamic generation framework because it offers a natural segue into many exciting features/possibilities like:
 1. Procedural generation, which is the usage of algorithms (not human design) to automate world generation (c.f. minecraft)
-2. Game-state dependent world generation (e.g. Dynamically generating more difficult rooms as player stats increase)
 Note: As maps become large (or even infinite), we might need to consider ways to unload/optimize room storage.
+2. Game-state dependent world generation (e.g. Dynamically generating more difficult rooms as player stats increase)
+
 
 However, with a multi-method approach, we would need to be more cautious about interactions between methods. Some questions that we might consider: 
 * Do we want parsing/dynamic generation to overwrite pre-built rooms?
