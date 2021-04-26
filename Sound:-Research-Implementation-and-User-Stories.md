@@ -39,24 +39,21 @@ Documentation: http://files.portaudio.com/docs/v19-doxydocs/portaudio_8h.html
 
 Sample Programs: http://files.portaudio.com/docs/v19-doxydocs/group__examples__src.html
 
-### 2. Libsoundio
+### 2. [Libsoundio](https://github.com/andrewrk/libsoundio)
 
 Libsoundio is an open source API that provides cross-platform audio input and output. The library linked to the GitHub is an abstraction with an emphasis on performance for heavy, real-time software like digital audio workstations and consumer software like music players. (VW)
 
-I think the library just standardizes all the different sound drivers into the same API. A sound driver converts ‘raw signals’ into a format that can be understood by speakers, and the library enables you to program using the same API regardless of the sound driver (e.g. mac, windows, linux can have different sound drivers).  
-It supports the following backends, though I’m not sure what that means (is it the driver?):
+I think the library just standardizes all the different sound drivers into the same API. A sound driver converts ‘raw signals’ into a format that can be understood by speakers, and the library enables you to program using the same API regardless of the sound driver (e.g. mac, windows, linux can have different sound drivers). A backend is a sound server that can be installed to serve as 'middleware' between software applications and hardware. 
 
-A backend is a sound server that can be installed to serve as 'middleware' between software applications and hardware.
-
-- JACK: A low-latency audio server, used to connect several client applications to an audio device, and allow them to share audio with each other. There is no difference in how an application sends or receives data regardless of whether it comes from/goes to another application or an audio interface. [JACK Audio](https://jackaudio.org/)
+- [JACK](https://jackaudio.org/): A low-latency audio server, used to connect several client applications to an audio device, and allow them to share audio with each other. There is no difference in how an application sends or receives data regardless of whether it comes from/goes to another application or an audio interface. 
 
 - PulseAudio: A modular, general purpose sound server. Its main purpose is to ease audio configuration, its modular design allows more advanced users to configure the daemon precisely to best suit their needs. [PulseAudio](https://wiki.archlinux.org/index.php/PulseAudio)
 
-- ALSA
+- [ALSA](https://wiki.archlinux.org/index.php/Advanced_Linux_Sound_Architecture): The Advanced Linux Sound Architecture (ALSA) provides kernel driven sound card drivers. It replaces the original Open Sound System (OSS). Besides the sound device drivers, ALSA also bundles a user space driven library for application developers. They can then use those ALSA drivers for high level API development. 
 
-- CoreAudio
+- [CoreAudio](https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/Introduction/Introduction.html): Core Audio is the digital audio infrastructure of iOS and OS X. It includes a set of software frameworks designed to handle the audio needs in your applications. Read this chapter to learn what you can do with Core Audio.
 
-- WASAPI
+- [WASAPI](https://docs.microsoft.com/en-us/windows/win32/coreaudio/wasapi): The Windows Audio Session API (WASAPI) enables client applications to manage the flow of audio data between the application and an audio endpoint device. Every audio stream is a member of an audio session. Through the session abstraction, a WASAPI client can identify an audio stream as a member of a group of related audio streams. The system can manage all of the streams in the session as a single unit.
 
 - Dummy (silence)
 
@@ -65,9 +62,8 @@ A backend is a sound server that can be installed to serve as 'middleware' betwe
 Repository: https://github.com/andrewrk/libsoundio
 
 
-https://wiki.archlinux.org/index.php/PulseAudio
 
-https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/Introduction/Introduction.html
+
 ### 3. SDL
 SDL is a widely used library that allows access to many features such as video and audio. The SDL wiki provided useful information regarding documentation, installation, and tutorials which aided in building the library in Visual Studio. The library was tested by making a simple project using the SDL_INIT_EVERYTHING function which initialized the timer, audio, video, joystick, haptic, controller, and events subsystems. 
 
