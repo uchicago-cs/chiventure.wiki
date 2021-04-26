@@ -10,6 +10,8 @@ PortAudio is an open-source API that supports the development of audio programs 
 
 Some of the initial difficulties began with the unclear tutorial instructions. Visual or video aids would have been a huge help. Another drawback was the need to use Visual Studio to build the PortAudio library for Windows users. Visual Studio is a very large (~20GB) program therefore downloading Visual Studio may not be ideal. However, PortAudio is currently maintained by a community of developers and the PortAudio API was through documentation. The next step would be to familiarize the structs and functions within PortAudio to develop a greater understanding of PortAudio's capabilities. 
 
+Repository: `https://github.com/PortAudio/portaudio`
+
 Tutorial: `http://files.portaudio.com/docs/v19-doxydocs/tutorial_start.html`
 
 Documentation: `http://files.portaudio.com/docs/v19-doxydocs/portaudio_8h.html`
