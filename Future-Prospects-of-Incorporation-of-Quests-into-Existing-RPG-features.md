@@ -56,6 +56,10 @@ Suppose an NPC had three dialogue options at a current speaking point. Such a sc
 
 Depending on the player’s current stats as shown in game-state/stats.h, they may or may not even be able to accept the quest in the first place. We’d most likely have quick collaboration with the playerstats team as well on this.
 
+**With regards to the linked list to trees switch: **
+
+We have determined that the optimal data structure for quests with multiple possible ways to complete is a doubly-linked non-binary tree. This way, a player can complete achievements along multiple paths, and once one branch is complete (i.e. each achievement's completion status as true) a quest is complete. The existing code is not well-documented, and we'll need to go through it more thoroughly to better understand how exactly the current infrastructure works.
+
 # **Potential Future Issues:**
 
 Speak with NPC team on incorporating quest into their API
