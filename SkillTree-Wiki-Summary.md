@@ -79,7 +79,7 @@ To improve the combat experience in Chiventure, it is plausible that the inclusi
 Open World:
 Skill trees need not necessarily be only combat related. Turning on a lantern could be as much a skill in a skill tree as shooting a fireball. 
 Metroidvania:
-“Metroidvania” games are modeled after the classic game “Metroid” where parts of the map and story progression are inaccessible until a certain skill is unlocked. For example, a jump that the player cannot make until they unlock a double jump.
+“Metroidvania” games are modeled after the classic games “Metroid” and "Castlevania" where parts of the map and story progression are inaccessible until a certain skill is unlocked. For example, a jump that the player cannot make until they unlock a double jump.
 Player class:
 Player class is extremely interrelated with player skill tree, with player class influencing large amounts of if not all of the skills present in the tree. Numerous games have skill trees tied to player class, it is likely the two are connected in Chiventure as well.
 Player race:
