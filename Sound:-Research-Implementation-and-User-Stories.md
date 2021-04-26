@@ -4,6 +4,27 @@ The following wiki will document the progress of implementing sound.
 ## User Stories
 1. As a player, I want audio that will enhance the story-telling experience by having appropriate soundtracks and sound effects for various elements of the game. (JIG)
 
+2. As a player, I’d like to listen to music while on the chiventure start screen, before I build a game therefore using sound to mark the beginning of chiventure. 
+
+3. As a player, I want background music to play while in different rooms of a game in order to create ambience that supports the narrative experience.
+ 
+4. As a player, I want a sound effect upon room changes in order to receive auditory feedback of movement throughout chiventure.
+
+5. As a player, I want a sound effect upon action or object selection so that I may receive feedback when I successfully perform an action or use an object. 
+
+6. As a player, I want an option to locate and listen to all music, with titles and composers, found in chiventure. 
+
+7. As a player, I want to change the volume of sound effects, background music, and ambient sounds, independently, therefore having customizable sound settings. 
+
+8. As a player, I want to have control of a master volume setting that can change the volume of sound effects, background music, and ambient sounds all at once. 
+
+9. As a player, I want to toggle on or off sound effects, background music, ambient sounds, and the master volume, so that I can conveniently, and quickly, customize my sound settings. 
+
+10. As a player, I want music that plays upon finishing a game to convey accomplishment and remain consistent with music found at the start of chiventure. 
+
+11. As a player, I want different sound effects or music to play when new characters are introduced which would allow sound to support each character’s development and their relative differences.  
+
+
 ## Sound Library Research
 ### 1. PortAudio
 PortAudio is an open-source API that supports the development of audio programs across many platforms such as Windows, macOS, and Linux. PortAudio also other functionalities that may prove useful outside of the playback of audio, but that is currently beyond the scope of this initial research. Compiling the PortAudio library creates a dynamically linked library that allows us to utilize the many functions, structs, and definitions. The repository also contains many sample programs that allow the user to generate executable files that playback sound.
