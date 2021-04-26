@@ -141,6 +141,16 @@ A current issue with the way conversations are run is that it requires opportuni
 
 Possible solution: Modify the CLI to offer two different "modes" - (1) normal mode for regular interactions (including talk that could initiate a conversation), (2) conversation mode (in which the program only checks for dialogue options). This solution has other benefits, such as it potentially being used by the battle team if they need a way to isolate battle options from game actions.
 
+## RPG - Player Class and Skill Trees Overview
+### Overview provided by npc2 team (Matias, Andrew, Dylan)
+- NPC struct currently contains two class_t structs defined ambiguously:
+  - 1. npc_class (the npc’s class)
+  - 2. class (pointer to existing class struct)
+- There is no clear distinction between these, as mentioned in the New NPC Module Section
+- Class struct currently contains a skilltree_stub_t struct
+  - This skilltree is stubbed, but is currently being integrated properly into the class struct
+- New ideas:
+  - Implementing a set of passive skills or a “player_class_skill_tree” where alignment with a specific player class results in a set of passive skills then added to a player/npc general skill set.
 
 ## RPG-Battle Ideas
 #### ideas provided by the rpg-battle team including Sophie Veys and Celia Anderson
@@ -158,13 +168,14 @@ Possible solution: Modify the CLI to offer two different "modes" - (1) normal mo
 - Then in the battle module, they can get rid of the npc_enemy struct because all of that information would already be stored in the npc struct. The set_enemies function could just take a list of NPCs and return a combatant struct. 
 - Finally, to address item drop post death, we were thinking that players should be presented with a list of items owned by the NPC they killed and should get to choose whether or not to add those to their items. We aren't totally sure how to implement this yet but will keep this in mind as a future step. 
 
-
-## Task allocation between team-npc and team-rpg-npc
-#### these are based on the meeting which took place on 05/05. We will update this as we move along.
-- team-npc: will handle dialogue trees entirely
-- team-npc and team-rpg-npc: work on the initial design of structs
-- team-rpg-npc: will handle the battle aspects 
-- team-rpg-npc: will handle movement
+## Task allocation between NPC teams (updated for Spring 2021)
+### (Will be updated upon first meeting of NPC teams)
+- NPC:
+  - Movement
+  - Rooms
+- NPC2:
+  - Dialogue trees
+  - Skill trees / Player classes
 
 For a different document revision of this Wiki:
 [Design Doc.pdf](https://github.com/uchicago-cs/chiventure/files/4576969/Design.Doc.pdf)
