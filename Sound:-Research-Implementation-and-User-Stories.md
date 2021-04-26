@@ -24,12 +24,19 @@ https://github.com/andrewrk/libsoundio
 
 I think the library just standardizes all the different sound drivers into the same API. A sound driver converts ‘raw signals’ into a format that can be understood by speakers, and the library enables you to program using the same API regardless of the sound driver (e.g. mac, windows, linux can have different sound drivers).  
 It supports the following backends, though I’m not sure what that means (is it the driver?):
+
 JACK
+
 PulseAudio
+
 ALSA
+
 CoreAudio
+
 WASAPI
+
 Dummy (silence)
+
 `https://jackaudio.org/`
 
 `https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/Introduction/Introduction.html`
