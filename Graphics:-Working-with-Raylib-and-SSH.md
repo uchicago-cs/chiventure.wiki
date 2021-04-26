@@ -3,7 +3,7 @@ First, ssh into one of the csil linux machines. Then, run the following:
 cd ~
 git clone https://github.com/raysan5/raylib.git raylib
 cd raylib
-cmake -DBUILD_SHARED_LIBS=ON -B build/
+cmake -DBUILD_SHARED_LIBS=ON -DOPENGL_VERSION=2.1 -B build/
 make -C build
 mkdir -p ~/.local/
 cd build
