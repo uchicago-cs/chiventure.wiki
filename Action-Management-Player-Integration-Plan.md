@@ -14,8 +14,8 @@ typedef struct player {
     item_hash_t *inventory;
 } player_t;
 ```
-Need to meet with the current, 2021, RPG teams to discuss features. The following features were desired by a previous, 2020, RPG teams and may be subject to change:
-The RPG team wants the following features (copied from [here](https://github.com/uchicago-cs/chiventure/wiki/%22Player%22-Implementation:-Current-Support-&-Integration-with-WDL)):
+Need to meet with the current, 2021, RPG teams to discuss features. The following features were desired by previous, 2020, RPG teams and may be subject to change:
+The RPG teams want the following features (copied from [here](https://github.com/uchicago-cs/chiventure/wiki/%22Player%22-Implementation:-Current-Support-&-Integration-with-WDL)):
 * Player class (monk, knight, healer, ninja, etc.) with different skills/stats 
   * Handled by team RPG player class
 * Player race (human, orc, elf, etc.)
@@ -218,7 +218,7 @@ typedef struct effects{
 
 typedef struct effects effects_hash_t;
 ```
-Although the there is an `effects_hash_t` field present in `class_structs.h` (for both the `dev` branch and the branch with the most updated version of `class_structs.h` the `playerclass/skilltree-integration` branch), there may be effects that are not relevant to the player's class. Therefore, it might be beneficial to add an `effects_hash_t` field to the player struct. However, this may change after further discussion with the current, 2021, RPG teams.
+Although there is an `effects_hash_t` field present in `class_structs.h` (for both the `dev` branch and the branch with the most updated version of `class_structs.h` the `playerclass/skilltree-integration` branch), there may be effects that are not relevant to the player's class. Therefore, it might be beneficial to add an `effects_hash_t` field to the player struct. However, this may change after further discussion with the current, 2021, RPG teams.
 ***
 
 ### Summary of Ideas
