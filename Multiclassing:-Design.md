@@ -16,6 +16,8 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
    * Something for this is implemented, but I don't know if it works.
  * Combine the effects for the classes.
    * This will likely require creating a get_all function for effects_hash_t.
+ * Currently, component classes are held in a list, and an ht would work better.
+ * In the multiclass function, the component classes are not actually added.
 * Update outside implementation
  * This will likely only be replacing functions that check a classes name to check the names of all component classes.
 * Update skill tree.
