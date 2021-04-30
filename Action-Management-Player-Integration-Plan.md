@@ -243,7 +243,9 @@ typedef struct player {
     /* A string containing the player's race */
     char *player_race;
 
-    /* The player's current class */
+    /* The player's current class. class_t contains the base health, stats, and skills for that class at
+    the beginning of a game. These may change throughout the game, so their current states are stored 
+    in the health, player_stats, player_skills fields in this player struct */
     class_t *player_class;
 
     /* All of the stats, with their values, the player has */
