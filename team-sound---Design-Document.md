@@ -1,7 +1,8 @@
 
 # Data Structure
 
-```Struct Sound{
+```
+Struct Sound{
 Path_to_sound_file
 File_type
 Duration
