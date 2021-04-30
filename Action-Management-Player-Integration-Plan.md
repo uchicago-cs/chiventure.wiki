@@ -20,11 +20,11 @@ The following features were desired by previous (2020) and current (2021), itera
 * Player race (human, orc, elf, etc.)
   * Handled by ?
 * Player stats, such as health, experience, speed, attack, mana, stamina, charisma, etc. 
-  * Handled by team RPG player stats
+  * Handled by team RPG player stats (no 2021 iteration, may be handled by other parties)
 * Skill trees (unlock spells like teleportation, lock-picking, or magic light sources for some random underwater room that would put a normal torch out) 
   * Handled by team RPG skill trees
 * Player statuses: these would be effects that modify a player's stats for a given amount of time or until a condition is fulfilled 
-  * Handled by team RPG player stats
+  * Handled by team RPG player stats (no 2021 iteration, may be handled by other parties)
 
 ***
 ### Player Class
