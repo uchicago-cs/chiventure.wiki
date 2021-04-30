@@ -14,8 +14,8 @@ typedef struct player {
     item_hash_t *inventory;
 } player_t;
 ```
-Need to meet with the current, 2021, RPG teams to discuss features. The following features were desired by previous, 2020, RPG teams and may be subject to change:
-The RPG teams want the following features (copied from [here](https://github.com/uchicago-cs/chiventure/wiki/%22Player%22-Implementation:-Current-Support-&-Integration-with-WDL)):
+The following features were desired by previous (2020) and current (2021), iterations of RPG teams:
+These feature RPG teams want the following features (copied from [here](https://github.com/uchicago-cs/chiventure/wiki/%22Player%22-Implementation:-Current-Support-&-Integration-with-WDL)):
 * Player class (monk, knight, healer, ninja, etc.) with different skills/stats 
   * Handled by team RPG player class
 * Player race (human, orc, elf, etc.)
@@ -72,11 +72,11 @@ typedef struct class {
 } class_t;
 ```
 
-Since the `class_t *player_class` has been added to the player struct there are no apparent additions necessary from the class module. This may be subject to change after discussing with current, 2021, RPG teams.
+Since the `class_t *player_class` has been added to the player struct there are no apparent additions necessary from the class module.
 ***
 
 ### Player Race
-As of right now, April 25th, 2021, it seems like a player's race will have no effects on stats/skills/etc. Therefore, it can simply be an additional string field in the player struct. This may be subject to change after discussing with current, 2021, RPG teams.
+As of April 30th, 2021, it seems like a player's race will have no effects on stats/skills/etc. Therefore, it can simply be an additional string field in the player struct.
 
 ***
 
@@ -127,7 +127,7 @@ typedef struct stats {
 
 typedef struct stats stats_hash_t;
 ```
-Note: In the `rpg-stats/effects` branch in the file `include/game-state/stats.h` there is no field `char *key; // key for hashtable (same as global stat name)` in the stats struct ([link](https://github.com/uchicago-cs/chiventure/blob/rpg-stats/effects/include/game-state/stats.h)) (Valid link as of April 25th, 2021). Will need to discuss whether or not it will be in the stats struct or any other possible changes.
+Note: In the `rpg-stats/effects` branch in the file `include/game-state/stats.h` there is no field `char *key; // key for hashtable (same as global stat name)` in the stats struct ([link](https://github.com/uchicago-cs/chiventure/blob/rpg-stats/effects/include/game-state/stats.h)) (Valid link as of April 25th, 2021).
 ***
 
 ### Player Skill Trees
@@ -191,7 +191,7 @@ typedef struct skill_inventory {
 } skill_inventory_t;
 ```
 
-Although there are `skill_inventory_t` fields present in the class struct, the addition of a `skill_inventory_t` to the player struct may be necessary to track all of the acquired skills of the player. Subject to change after discussing with the current, 2021, RPG teams.
+Although there are `skill_inventory_t` fields present in the class struct, the addition of a `skill_inventory_t` to the player struct is necessary to track all of the acquired skills of the player.
 
 ***
 
@@ -218,27 +218,45 @@ typedef struct effects{
 
 typedef struct effects effects_hash_t;
 ```
-Although there is an `effects_hash_t` field present in `class_structs.h` (for both the `dev` branch and the branch with the most updated version of `class_structs.h` the `playerclass/skilltree-integration` branch), there may be effects that are not relevant to the player's class. Therefore, it might be beneficial to add an `effects_hash_t` field to the player struct. However, this may change after further discussion with the current, 2021, RPG teams.
+Although there is an `effects_hash_t` field present in `class_structs.h` (for both the `dev` branch and the branch with the most updated version of `class_structs.h` the `playerclass/skilltree-integration` branch), there may be effects that are not relevant to the player's class. Therefore, a seperate `effects_hash_t` field must be in the player struct.
 ***
 
 ### Summary of Ideas
-There may be edits to what the desired player struct will look like after speaking with the current, 2021, RPG teams. The representation from 2020 may be outdate:
-Based on the structs built by the RPG teams, the player struct will end up looking something like this:
+After communicating with the current (2021) iterations of relevant RPG teams, the player struct will need to look like this:
 ```C
 /* A player in game */
 typedef struct player {
     /* hh is used for hashtable, as provided in uthash.h*/
     UT_hash_handle hh;
+
+    /* Unique id identifying the player */
     char *player_id;
-    int level;
+
+    /* The player's current health, separate from their maximum health */
     int health;
+
+    /* The player's current level */
+    int level;
+
+    /* The cumulative total of experience points acquired by the player */
     int xp;
-    class_t *player_class;
+
+    /* A string containing the player's race */
     char *player_race;
+
+    /* The player's current class */
+    class_t *player_class;
+
+    /* All of the stats, with their values, the player has */
     stats_hash_t *player_stats;
-    effects_hash_t *player_effects;
+
+    /* The current skills known to the player */
     skill_inventory_t *player_skills;
+
+    /* All of the effects the player is currently experiencing */
+    effects_hash_t *player_effects;
+
+    /* The current items held by the player*/
     item_hash_t *inventory;
 } player_t;
 ```
-Note: I edited the field from `inventory_t` to `skill_inventory_t` to best fit the current state of the code.
