@@ -1,0 +1,22 @@
+# Multiclassing
+## What is multiclassing
+Multiclassing is a rpg mechanic where a player can enter multiple classes. For example, a player could multiclass between a knight and an elementalist to become a character who combines physical and magical attacks.
+## Key Feature
+* provide framework for game designers to combine two classes
+## Implementation
+* multiclassing works by combining two classes to create one new multiclass.
+ * The base stats of the original class will be kept.
+ * The attributes, effects, and abilities of both classes will be combined.
+ * The new class will have access to both classes skilltrees, or two the corresponding sections of the main skill tree (see below).
+* only two classes can be combined with one function call, but, with repeated function calls, any number of classes can be combined.
+## TODO
+* Finish direct implementation of the multiclass function within the class module.
+ * Combine the descriptions in a logical way that fits the character limit.
+ * Combine the attributes of both class.
+   * Something for this is implemented, but I don't know if it works.
+ * Combine the effects for the classes.
+   * This will likely require creating a get_all function for effects_hash_t.
+* Update outside implementation
+ * This will likely only be replacing functions that check a classes name to check the names of all component classes.
+* Update skill tree.
+ * It is currently unclear how class skill trees are meant to be implemented. This will need to be determined.
