@@ -6,7 +6,8 @@ Path_to_sound_file
 File_type
 Duration
 Name
-} sound_t```
+} sound_t
+```
 
 
 Hash table struct: 
