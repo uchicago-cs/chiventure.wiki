@@ -14,8 +14,7 @@ typedef struct player {
     item_hash_t *inventory;
 } player_t;
 ```
-The following features were desired by previous (2020) and current (2021), iterations of RPG teams:
-These feature RPG teams want the following features (copied from [here](https://github.com/uchicago-cs/chiventure/wiki/%22Player%22-Implementation:-Current-Support-&-Integration-with-WDL)):
+The following features were desired by previous (2020) and current (2021), iterations of RPG teams (copied from [here](https://github.com/uchicago-cs/chiventure/wiki/%22Player%22-Implementation:-Current-Support-&-Integration-with-WDL)):
 * Player class (monk, knight, healer, ninja, etc.) with different skills/stats 
   * Handled by team RPG player class
 * Player race (human, orc, elf, etc.)
