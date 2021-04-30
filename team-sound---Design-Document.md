@@ -1,14 +1,14 @@
 
 # Data Structure
 
-Struct Sound {
+`Struct Sound {`
 
-- Path_to_sound_file 
-- File_type
-- Duration
-- Name
+`- Path_to_sound_file `
+`- File_type`
+`- Duration`
+`- Name`
 
-} sound_t
+`} sound_t`
 
 Hash table struct: 
 - A data structure to hold sound structs 
