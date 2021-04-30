@@ -1,7 +1,7 @@
 
 # Data Structure
 
-Sound struct:
+Sound struct attributes: 
 - Path_to_sound_file 
 - File_type
 - Duration
