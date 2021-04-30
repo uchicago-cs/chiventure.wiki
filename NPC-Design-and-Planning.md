@@ -34,9 +34,11 @@ This document will outline how existing interfaces of Chiventure will be used to
 NPC struct should include:
 - hash handle
 - string id
+- short description
+- long description
+- int health
 - dialogue tree hash table
 - item hash table inventory
-- int health
 - player class **(should clean this up because right now there are two)
 - npc-battle struct: moves, stats, maybe health, ai, hostility level (friendly, conditional friendly, hostile), and surrender level (ie the level of health at which the NPC will surrender the battle)
 
@@ -45,9 +47,12 @@ Code mockup:
 typedef struct npc {
     UT_hash_handle hh;
     char *npc_id;
+    char *short_desc;
+    char *long_desc;
     int health;
     convo_t *dialogue;
     item_hash_t *inventory;
+    class_t *class; 
 } npc_t;
 ```
 
