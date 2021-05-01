@@ -41,7 +41,7 @@ NPC struct should include:
 - item hash table inventory
 - player class **(should clean this up because right now there are two)
 - npc-battle struct: moves, stats, maybe health, ai, hostility level (friendly, conditional friendly, hostile), and surrender level (ie the level of health at which the NPC will surrender the battle)
-- npc-movement struct: room npc is currently in, movement type (definite or indefinite)
+- npc_mov struct: room npc is currently in, movement type (definite or indefinite)
 
 Code mockup:
 ```C
