@@ -19,6 +19,6 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
  * Currently, component classes are held in a list, and an ht would work better.
  * In the multiclass function, the component classes are not actually added.
 * Update outside implementation
- * This will likely only be replacing functions that check a classes name to check the names of all component classes.
+ * Currently, all implementation of the class function will work with multiclassing. Future additions (like an update to skill prereqs currently being considered by the skill tree group) may change this. These mainly preclude to checking a classes name directly.
 * Update skill tree.
  * It is currently unclear how class skill trees are meant to be implemented. This will need to be determined.
