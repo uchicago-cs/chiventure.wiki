@@ -4,20 +4,56 @@ This document will outline how new sound modules of will be designed to load, pl
 
 # SDL Library
 
-SDL library is a cross-platform development library designed to provide low level access to audio, keyboard, mouse, joystick, and graphics hardware via OpenGL and Direct3D.
+SDL library is a cross-platform development library designed to provide low level access to audio, keyboard, mouse, joystick, and graphics hardware via OpenGL and Direct3D. More information could be found [here](https://www.libsdl.org).
 
 # Main Sound Structure  
 
 ```C
-Struct Sound{
-Path_to_sound_file
-File_type
-Duration
-Name
+typedef struct Sound{
+char* Path_to_sound_file
+char* File_type
+int Duration
+char* Name
 } sound_t
 ```
 
-# Hash Table Structure
+The current sound structure includes Path_to_sound_file, File_type, Duration, Name. Path_to_sound_file will locate the directory where the sound folder will be. File_type will specify the sound file extension that will be used. Duration describes the length of the sound file to be played. Name specifies the name of the sound that will be used.
+
+# Modules 
+## Load Module
+This module will initialize and dynamically allocate memory for the structs we will be using in our Game Sound and Edit Sound modules. We will include function to load 
+
+
+### functions: 
+
+loads sound 
+Inputs: raw_file: probably .wav format 
+Returns: Mix_Chunk* struct 
+Mix_Chunk* load_sound (raw_file); 
+
+## Game Sound Module:
+This module will provide functions that play and pause the loaded sounds in game.
+
+
+### Functions:
+play sound
+Inputs: Sound struct
+Returns: Plays the sound file in the given struct
+
+pause sound
+Inputs: Sound to be paused
+Returns: Pauses the sound  
+
+## Edit Sound Module:
+The purpose of this module is to manipulate the sound properties, including Path_to_sound_file, File_type, Duration, Name. 
+
+# Hashtable
+
+Hash table will be used to store Sound structs information. To implement the hash table, uthash.h will be used. More information could be achieved from [here](https://www.cs.bu.edu/~jappavoo/Resources/psml/apps/hashy/uthash/doc/userguide.html).
+
+## Hash Table Structure
+
+The hash table of Sound struct will look like the following.
 
 ```C
 U hash tutorial struct:
@@ -30,24 +66,9 @@ struct my_struct {
 };
 ```
 
-# Modules 
-## Load Module
-This module will initialize and dynamically allocate memory for the structs we will be using in our Game Sound and Edit Sound modules. We will include function to load 
+## Hash Table Function
 
-
-### functions: 
-
-loads sound 
-Inputs: raw_file: probably .wav format 
-returns: Mix_Chunk* struct 
-Mix_Chunk* load_sound (raw_file); 
-
-## Game Sound Module:
-
-## Edit Sound Module:
-The purpose of this module is to manipulate sound properties. 
-
-
+find_sound() finds the sound 
 ```C
 //If we are using a key of type int, use HASH_FIND_INT macro 
 //To find a sound struct in a hash with an int key:
