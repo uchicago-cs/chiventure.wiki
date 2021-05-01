@@ -90,8 +90,8 @@ A potential other feature we can implement would be to integrate an npc movement
 
 For each npc we are therefore including the following `npc_mov_t' struct that addresses the movement of the npcs between rooms. This struct will holds a union determining what kind of movement the npc is participating in, and this can fall under two categories:
  - A definite path (labelled mov_def_t): this is the first case when an npc is required to move from point A to point B for a specific reason (that being for a quest, etc.). In this case the npc is merely moving from point A to point B and the movement ends at point B.
-   - If an npc is static and will only stays in one room, it will still falls into the definite path category. In this case, the field room_list_t will only have one element.
- - An  indefinite path (labelled mov_indef_t): this is the second case when an npc is simply moving through the map but without a definite end point. This is simulate the open-world so that npcs will be continuously moving through the world. In this case the npc will also hold a linked list of rooms to move through, but in addition it must have contain a hash table that holds the time that it should spend in each room in seconds.
+   - If an npc is static and will only stay in one room, it will still fall into the definite path category. In this case, the field room_list_t will only have one element.
+ - An indefinite path (labelled mov_indef_t): this is the second case when an npc is simply moving through the map but without a definite end point. This is simulate the open-world so that npcs will be continuously moving through the world. In this case the npc will also hold a linked list of rooms to move through, but in addition it must have contain a hash table that holds the time that it should spend in each room in seconds.
 
 Using these two types of movement we have created the following basic structs:
 ```C
