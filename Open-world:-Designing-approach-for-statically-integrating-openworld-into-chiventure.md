@@ -37,6 +37,6 @@ Besides initializing gencontext fields, we hope to be able to specify generation
 
 # Conclusion
 
-So far, we’ve provided a very general overview of our integration approach. Ideally, we would have looked more closely at the specifics of parsing to allow us to fully integrate openworld into chiventure.
+So far, we’ve provided a very general overview of our integration approach. Ideally, we would have looked more closely at the specifics of parsing to allow us to build a more detailed design (e.g. outline basic modules/functions).
 
 However, we have been informed that game-loading is about to be revamped. Since the parsing implementation will likely change, we must postpone these considerations to a later sprint.
