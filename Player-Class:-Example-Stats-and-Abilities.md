@@ -1,3 +1,5 @@
+**NOTE: Prefab classes are currently being worked on (#867), so the stats and information presented here may be out of date as we figure out what we can and will end up implementing.**
+
 # Overview and Description 
 We currently envision classes customizing 3 aspects of gameplay: stats, non-combat abilities, and combat-specific abilities.
 
