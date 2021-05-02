@@ -4,7 +4,7 @@ Last sprint (see [wiki](https://github.com/uchicago-cs/chiventure/wiki/Open-Worl
 
 # Summary of needed changes
 
-Autogeneration is simply the alteration of which room specifications to the game struct to create a unique map/environment. Chiventure already has a parser that allows it to load a game struct from a WDL file. Our static integration of openworld would merely provide an alternative way of loading the game.
+Autogeneration is simply the alteration of which room specifications are added to the game struct to create a unique map/environment. Chiventure already has a parser that allows it to load a game struct from a WDL file. Our static integration of openworld would merely provide an alternative way of loading the game.
 
 The openworld module relies on a special struct called `gencontext_t` to organize the information needed for generation. Currently, openworld relies on hardcoded defaults in default_rooms.c and default_items.c to create gencontexts. To allow openworld auto generation to occur during game setup, we need to be able to automatically generate a gencontext from the WDL file–– i.e. add more parser functionality.
 
