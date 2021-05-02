@@ -30,7 +30,7 @@ Since `open_paths` is a set, we need a new parsing method that ignores repeated 
 `speclist_t *speclist`
 …`speclist_t`, which is a list of `roomspec_t` structs, is essentially a verbatim copy of room specification in WDL. Parsing would be very similar to the existing method used for adding rooms.
 
-## Expanding parsing functionality
+## Generation method specification
 
 Besides initializing gencontext fields, we hope to be able to specify generation method in the WDL file in anticipation of new generation methods that we might add (e.g. dynamic generation, which allows the map to evolve throughout gameplay).
 
