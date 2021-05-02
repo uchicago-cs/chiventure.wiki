@@ -1,6 +1,6 @@
 # Introduction
 
-Last sprint (see wiki for more details), we decided to work on a static approach (as part of a multi-method approach) to integrate openworld into chiventure. The rationale for this is quite simple: it has the fewest working components and thus would be the fastest to implement.
+Last sprint (see [wiki](https://github.com/uchicago-cs/chiventure/wiki/Open-World:-Deciding-an-integration-approach) for more details), we decided to work on a static approach (as part of a multi-method approach) to integrate openworld into chiventure. The rationale for this is quite simple: it has the fewest working components and thus would be the fastest to implement.
 
 # Summary of needed changes
 
@@ -25,7 +25,7 @@ We compared the fields of gencontext and the objects that can be specified in WD
 Since `open_paths` is a set, we need a new parsing method that ignores repeated path instances in the WDL file. Alternatively we can create a new WDL format that allows us to specify this set of unique paths in file, which would more directly translate into `open_paths`.
 
 `int level`: (player level)
-…is derived from the `player_t` struct for which parsing is not yet supported. We use it to generate maps of variable difficulty that correspond to player stats–– see level_oriented_generation issue for more info (link).
+…is derived from the `player_t` struct for which parsing is not yet supported. We use it to generate maps of variable difficulty that correspond to player stats–– see [level_oriented_generation issue](https://github.com/uchicago-cs/chiventure/issues/882) for more info.
 
 `speclist_t *speclist`
 …`speclist_t`, which is a list of `roomspec_t` structs, is essentially a verbatim copy of room specification in WDL. Parsing would be very similar to the existing method used for adding rooms.
