@@ -25,7 +25,7 @@ We compared the fields of gencontext and the objects that can be specified in WD
 Since `open_paths` is a set, we need a new parsing method that ignores repeated path instances in the WDL file. Alternatively we can create a new WDL format that allows us to specify this set of unique paths in file, which would more directly translate into `open_paths`.
 
 `int level`: (player level)
-…is derived from the `player_t` struct for which parsing is not yet supported. We use it to generate maps of variable difficulty that correspond to player stats–– see [level_oriented_generation issue](https://github.com/uchicago-cs/chiventure/issues/882) for more info.
+…can be accessed as a field in the `player_t` struct for which parsing is supported. We use it to generate maps of variable difficulty that correspond to player stats–– see [level_oriented_generation issue](https://github.com/uchicago-cs/chiventure/issues/882) for more info.
 
 `speclist_t *speclist`
 …`speclist_t`, which is a list of `roomspec_t` structs, is essentially a verbatim copy of room specification in WDL. Parsing would be very similar to the existing method used for adding rooms.
