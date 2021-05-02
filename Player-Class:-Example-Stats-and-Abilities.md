@@ -136,7 +136,7 @@ The ranger is the embodiment of an apex predator: while they may tend to lurk aw
 * 25 Ranged Attack
 * 10 Magic Def.
 * 10 Magic Attack
-* 10 Magic Energy
+* 10 Mana
 
 ### Non-combat abilities:
 **Scouting Affinity:** By using his or her refined recon abilities, the ranger can occasionally find hidden paths to a destination.
@@ -168,7 +168,7 @@ The Bard combines their skill as a magician and musician to support their allies
 * 5 Ranged Attack
 * 20 Magic Def.
 * 20 Magic Attack
-* 20 Magic Energy
+* 20 Mana
 
 # Rogue
 The Rogue embodies stealth and the shadows. They are feared by many, and for good reason. The rogue uses their exceptional Speed and agility to surprise their enemies and attack when least expected. They may not be the strongest blade-wielder, but are thought to be by many the most deadly. All it takes is one critical strike, and the rogue is certainly master of ambushing their target. Their Mana, Ranged and Physical Attack demonstrates that they are familiar with a wide range of weapons. In the eyes of the rogue, any weapon is an option, so long as it gets the job done. 
