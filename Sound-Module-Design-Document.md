@@ -26,19 +26,24 @@ This module will initialize and dynamically allocate memory for the structs we w
 
 ### functions: 
 
-loads sound 
-Inputs: raw_file: probably .wav format 
-Returns: Mix_Chunk* struct 
-Mix_Chunk* load_sound (raw_file); 
-
 ```C
 '''
-Plays sound 
-Input: 
-delay (int): time to delay before playing the sound when the function is called
-sound: (sound_t*) the sound to play 
+loads sound 
+Inputs: 
+- raw_file: probably .wav format 
+returns: 
+- sound_t* struct 
 '''
-void play_sound(sound_t* sound, int delay); 
+sound_t* load_sound (raw_file); 
+
+(should load function instead load it into the hash table and return void? should the sound_t* struct only be buried within the hash table?) 
+(should there be a function that loads all existing sounds & create the hash table?) 
+'''
+frees sound 
+Inputs: 
+- sound_t* sound to free 
+'''
+void sound_free(sound_t* sound); 
 ```
 
 ## Game Sound Module:
@@ -50,6 +55,16 @@ play sound
 Inputs: Sound struct
 Returns: Plays the sound file in the given struct
 
+```C
+'''
+Plays sound 
+Input: 
+delay (int): time to delay before playing the sound when the function is called
+sound: (sound_t*) the sound to play 
+'''
+void play_sound(sound_t* sound, int delay); 
+```
+
 pause sound
 Inputs: Sound to be paused
 Returns: Pauses the sound  
@@ -60,8 +75,8 @@ The purpose of this module is to manipulate the sound properties, including Path
 '''
 set a new volume for the sound
 Inputs: 
-sound_t* sound: the sound to change volume for
-volume: the volume to be set
+- sound_t* sound: the sound to change volume for
+- volume: the volume to be set
 '''
 void set_volume(sound_t* sound, volume); 
 
@@ -69,21 +84,21 @@ void set_volume(sound_t* sound, volume);
 '''
 get the volume for the sound 
 Inputs: 
-sound_t* sound: the sound 
+- sound_t* sound: the sound 
 Outpus: 
-integer representing volume 
+- integer representing volume 
 '''
-int get_volume(sound_t* sound);
+int get_volume(sound_t* sound_id);
 
 
 '''
 clip a duration of sound 
 Inputs: 
-sound_t* sound: the original sound 
-start: start time of the new sound 
-end: end time of the new sound 
+- sound_t* sound: the original sound 
+- start: start time of the new sound 
+- end: end time of the new sound 
 Returns:
-sound_t*: new sound object with clipped duration 
+- sound_t*: new sound object with clipped duration 
 '''
 sound_t* clip_sound(sound_t* sound, int start, int end); 
 (note: start, end maye not be in form of int but some time-related struct) 
