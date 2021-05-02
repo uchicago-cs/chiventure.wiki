@@ -36,7 +36,8 @@ returns:
 '''
 sound_t* load_sound (raw_file); 
 
-(What if we load the file straight into the hash table and the user will only call the sound's hash id instead of the sound_t* struct? I feel having to switch between the hash table and sound_t* struct can be confusing to the user.) 
+(What if we load the file straight into the hash table and the user will only call the sound's hash id instead of the sound_t* struct? 
+I feel having to switch between the hash table and sound_t* struct can be confusing to the user.) 
 
 (should there be a function that loads all existing sounds & create the hash table?) 
 '''
