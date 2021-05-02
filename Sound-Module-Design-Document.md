@@ -20,8 +20,8 @@ char* Name
 The current sound structure includes Path_to_sound_file, File_type, Duration, Name. Path_to_sound_file will locate the directory where the sound folder will be. File_type will specify the sound file extension that will be used. Duration describes the length of the sound file to be played. Name specifies the name of the sound that will be used.
 
 # Modules 
-## Load Module
-This module will initialize and dynamically allocate memory for the structs we will be using in our Game Sound and Edit Sound modules. We will include function to load 
+## Load & Save Module
+This module will initialize and dynamically allocate memory for the structs we will be using in our Game Sound and Edit Sound modules. We will include function to sve 
 
 
 ### functions: 
@@ -36,7 +36,8 @@ returns:
 '''
 sound_t* load_sound (raw_file); 
 
-(should load function instead load it into the hash table and return void? should the sound_t* struct only be buried within the hash table?) 
+(What if we load the file straight into the hash table and the user will only call the sound's hash id instead of the sound_t* struct? I feel having to switch between the hash table and sound_t* struct can be confusing to the user.) 
+
 (should there be a function that loads all existing sounds & create the hash table?) 
 '''
 frees sound 
@@ -44,7 +45,24 @@ Inputs:
 - sound_t* sound to free 
 '''
 void sound_free(sound_t* sound); 
+
+
+''' 
+saves edited sound as raw file 
+Inputs: 
+- the sound_t* sound to save 
+'''
+void save_file(sound_t* sound); 
+
+'''
+saves raw file to hash table (uses raw file to ensure the file can be accessed next time) 
+Inputs: 
+- the raw file to save 
+- hash_table: the hash table to add the raw file to 
+'''
+void save_to_hash(raw_file, uthash* hash_table)
 ```
+
 
 ## Game Sound Module:
 This module will provide functions that play and pause the loaded sounds in game.
@@ -60,9 +78,9 @@ Returns: Plays the sound file in the given struct
 Plays sound 
 Input: 
 delay (int): time to delay before playing the sound when the function is called
-sound: (sound_t*) the sound to play 
+sound: (char*) the hash id of the sound 
 '''
-void play_sound(sound_t* sound, int delay); 
+void play_sound(char* sound, int delay); 
 ```
 
 pause sound
@@ -103,6 +121,7 @@ Returns:
 sound_t* clip_sound(sound_t* sound, int start, int end); 
 (note: start, end maye not be in form of int but some time-related struct) 
 ```
+ 
 # Hashtable
 
 Hash table will be used to store Sound structs information. To implement the hash table, uthash.h will be used. More information could be achieved from [here](https://www.cs.bu.edu/~jappavoo/Resources/psml/apps/hashy/uthash/doc/userguide.html).
