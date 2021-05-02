@@ -8,6 +8,10 @@ SDL library is a cross-platform development library designed to provide low leve
 
 # Main Sound Structure  
 
+Questions: 
+Hash table for the sound_t* structs (takes time & space) vs for only a path_to_file and then we load it after 
+- can hash tables come with the sound_t* structs without users having to load it each time when using our library? 
+
 ```C
 typedef struct Sound{
 char* Path_to_sound_file
@@ -36,13 +40,7 @@ returns:
 '''
 sound_t* load_sound (raw_file); 
 
-(What if we load the file straight into the hash table and the user will only call the sound's 
-hash id instead of the sound_t* struct? 
-I feel like having to switch between the hash table and sound_t* struct can be confusing to the user.) 
 
-(How to interact with the hash table? Should it store the sound_t* structs (which would require loading all the 
-raw files and would take time & space) or should it only store only a path_to_file and then we load it after 
-calling it?) 
 '''
 frees sound 
 Inputs: 
@@ -57,6 +55,7 @@ Inputs:
 - the sound_t* sound to save 
 '''
 void save_file(sound_t* sound); 
+
 
 '''
 saves raw file to hash table (uses raw file to ensure the file can be accessed next time) 
