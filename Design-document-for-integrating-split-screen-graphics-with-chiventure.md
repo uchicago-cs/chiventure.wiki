@@ -5,7 +5,7 @@ We want to be able to integrate split screen with chiventure so that it will dis
 # Details and Implementation
 In draw_images.h there will be functions to create the graphics for the split screen. It will make use of raylib.h to load images. We assume the game developers would provide the correct path for their images and have their room images be labeled room{{room-id}}.png For the next sprint we will be implementing the draw_room function and updating the ui.c file. We will be looking at the cli files and ui files to decide how to efficiently implement calling the draw_room function. Right now, ui.c only calls print_banner to display the chiventure banner. An idea we have is in the game while loop of start_ui function, using the context struct we can see which room the player is in and call the draw_room function based on that. This would happen continuously as it is in the game while loop. However, if there is a more efficient way by connecting cli to ui then we will implement it that way.
 
-# draw_images.h file
+# draw_images.h design
 #ifndef DRAW_IMAGES_H
 #define DRAW_IMAGES_H
 
