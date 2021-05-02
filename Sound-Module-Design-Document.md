@@ -31,6 +31,16 @@ Inputs: raw_file: probably .wav format
 Returns: Mix_Chunk* struct 
 Mix_Chunk* load_sound (raw_file); 
 
+```C
+'''
+Plays sound 
+Input: 
+delay (int): time to delay before playing the sound when the function is called
+sound: (sound_t*) the sound to play 
+'''
+void play_sound(sound_t* sound, int delay); 
+```
+
 ## Game Sound Module:
 This module will provide functions that play and pause the loaded sounds in game.
 
@@ -46,7 +56,38 @@ Returns: Pauses the sound
 
 ## Edit Sound Module:
 The purpose of this module is to manipulate the sound properties, including Path_to_sound_file, File_type, Duration, Name. 
+```C
+'''
+set a new volume for the sound
+Inputs: 
+sound_t* sound: the sound to change volume for
+volume: the volume to be set
+'''
+void set_volume(sound_t* sound, volume); 
 
+
+'''
+get the volume for the sound 
+Inputs: 
+sound_t* sound: the sound 
+Outpus: 
+integer representing volume 
+'''
+int get_volume(sound_t* sound);
+
+
+'''
+clip a duration of sound 
+Inputs: 
+sound_t* sound: the original sound 
+start: start time of the new sound 
+end: end time of the new sound 
+Returns:
+sound_t*: new sound object with clipped duration 
+'''
+sound_t* clip_sound(sound_t* sound, int start, int end); 
+(note: start, end maye not be in form of int but some time-related struct) 
+```
 # Hashtable
 
 Hash table will be used to store Sound structs information. To implement the hash table, uthash.h will be used. More information could be achieved from [here](https://www.cs.bu.edu/~jappavoo/Resources/psml/apps/hashy/uthash/doc/userguide.html).
