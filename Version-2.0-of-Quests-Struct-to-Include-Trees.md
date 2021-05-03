@@ -4,9 +4,7 @@ Currently, the achievements that must be completed to complete a quest are in a 
 New Structure:
 Currently there exists an achievement linked list structure as follows:
 
-`typedef struct achievement_llist{
-
-}`
+`typedef struct achievement_llist{}`
 
 `typedef struct achievement_llist {
     achievement_t *achievement;
