@@ -15,12 +15,12 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
      * Something for this is implemented, but I don't know if it works. It is also not a deepcopy.
    * Combine the effects for the classes.
      * This will likely require creating a get_all function for effects_hash_t.
-   * Currently, component classes are held in a list, and an ht would work better.
 * Update outside implementation
    * Currently, all implementation of the class function will work with multiclassing. Future additions (like an update to skill prereqs currently being considered by the skill tree group) may change this. These mainly preclude to checking a classes name directly.
 * Update skill tree.
    * It is currently unclear how class skill trees are meant to be implemented. This will need to be determined.
 ## Less important TODO
+* Currently, component classes are held in a list, and an ht would work better.
 * Catch potential overflow in short and long description concatenation (of multiclasses with 6+ components);
 * Format shortdescs to have the word and in them, for proper grammar.
 * In case class_new fails, free memory allocated for subclass.
