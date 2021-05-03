@@ -3,10 +3,8 @@ This document will cover a rough design of any features that the rpg-npc team wi
 * [NPCs in the Open World](#npcs-in-the-open-world)
 * [Spawning NPCs in Rooms](#spawning-npcs-in-rooms)
 * [NPC Movement Through the World](#npc-movement-through-the-world)
-* []()
-* []()
-* []()
-
+* [npc-move Module](#npc_move-module)
+* [rooms-npc Module](#rooms-npc-module)
 
 # Features
 ## NPCs in the open world
