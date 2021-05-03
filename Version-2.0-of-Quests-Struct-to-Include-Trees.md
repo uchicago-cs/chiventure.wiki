@@ -19,7 +19,7 @@ typedef struct achievement_tree{
     struct achievement_tree *parent;
     struct_achievement_tree  *rsibling;
     struct_achievement_tree *lmostchild;
-}achievement_tree_t;
+} achievement_tree_t;
 ```
 
 This doubly-linked tree will allow us to progress down the tree to reach further achievements, climb back up the tree to reach other quest paths, and traverse across the tree to take different paths within a subquest.
