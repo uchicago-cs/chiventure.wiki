@@ -48,4 +48,4 @@ typedef struct quest  {
 } quest_t; 
 ```
 
-This change in structure will require the refactoring of existing code to accommodate the tree structure. Furthermore, we will need to implement different types of searches (breadth, depth, etc.) to facilitate the pursuit of multiple subquests. 
+This change in structure will require the restructuring of existing code to accommodate the tree structure particularly in the initialization functions.  Furthermore, we will also need to create new functions which implement different types of searches (breadth, depth, etc.) to meet the requirements of the add_achievement_to_quest as well as the status functions. We still need to discuss how we will incorporate the original code or if the new code allows for a "linked list" quest to be satisfied as well as the new tree structure.
