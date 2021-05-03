@@ -25,7 +25,7 @@ It is important to note that these functions will likely not involve much of the
 This file contains the interface for the new, init, and free functions for the action_type_t struct. It also includes a function that creates a list of all supported actions. Finally, it has one function for each kind to execute an action of that kind.
 
 ### game-state/game_action.h
-This file gets a little complicated. It deals with a new struct (game_action_t) which is actually defined in item.h. A game_action_t contains a hash handle, a string action name, a list of action_conditions, a list of action_effects, and strings for both success and failure. Both an action_contintion (game_action_condition_t) and an action_affect (game_action_effect_t) contain an item, an attribute, an attribute_value_t, and it is a linked list, containing a *next pointer to another of itself. I believe (and hope) that our version of this will get to be less complicated, as we don't currently have anything like "attributes" currently implemented. However, after much review of game-state/item.h, I do not really understand why attributes, so it is possible that we will have to attach them to NPCs or create our own version of them for NPCs.
+This file contains the interface for the new, init, and free functions for the game_action_t struct defined in game-state/item.h. A game_action_t contains a hash handle, a string action name, a list of action_conditions, a list of action_effects, and strings for both success and failure. Both an action_condition (game_action_condition_t) and an action_affect (game_action_effect_t) contain an item, an attribute, an attribute_value_t, and it is a linked list, containing a *next pointer to another of itself.
 
 
 ## NPC Action Module
@@ -83,7 +83,6 @@ typedef struct game_action {
 Using the same game_action struct as located in game-state/item.h
 
 #### Struct Functions:
-- New, init, and free functions for game_action_t structs
 - Functions that involve searching for and conducting actions
 - Functions that add, check, and delete conditions for actions
 - Functions that add, set, and delete effects of actions
