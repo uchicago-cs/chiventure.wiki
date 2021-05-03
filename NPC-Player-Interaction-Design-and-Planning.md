@@ -28,7 +28,7 @@ This file contains the interface for the new, init, and free functions for the a
 This file gets a little complicated. It deals with a new struct (game_action_t) which is actually defined in item.h. A game_action_t contains a hash handle, a string action name, a list of action_conditions, a list of action_effects, and strings for both success and failure. Both an action_contintion (game_action_condition_t) and an action_affect (game_action_effect_t) contain an item, an attribute, an attribute_value_t, and it is a linked list, containing a *next pointer to another of itself. I believe (and hope) that our version of this will get to be less complicated, as we don't currently have anything like "attributes" currently implemented. However, after much review of game-state/item.h, I do not really understand why attributes, so it is possible that we will have to attach them to NPCs or create our own version of them for NPCs.
 
 
-## New NPC Action Module
+## NPC Action Module
 ### npc_action.h
 #### Overview: Contains structures for npc actions, npc action kinds, and npc action types in addition to functions utilizing these structs
 If we base this struct on the current action_type_t struct and its supporting enums, it will look something like this:
@@ -69,9 +69,21 @@ Keeping the same structure as the existing action management code is good for co
 
 ### npc_game_action.h
 #### Overview: Contains structures for npc game actions (how NPC actions interact with current game state) in addition to functions utilizing these structs
-NOTE: npc_game_action_t structs are to be implemented at a later date, at which point they will be added here
+
+``` C
+typedef struct game_action {
+    UT_hash_handle hh;
+    char* action_name;
+    condition_list_t *conditions; //must be initialized to NULL
+    action_effect_list_t *effects; //must be initialized to NULL
+    char* success_str;
+    char* fail_str;
+} game_action_t;
+```
+Using the same game_action struct as located in game-state/item.h
+
 #### Struct Functions:
-- New, init, and free functions for npc_game_action_t structs (soon to be added as per note above)
+- New, init, and free functions for game_action_t structs
 - Functions that involve searching for and conducting actions
 - Functions that add, check, and delete conditions for actions
 - Functions that add, set, and delete effects of actions
