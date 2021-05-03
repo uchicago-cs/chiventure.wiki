@@ -38,7 +38,7 @@ Inputs:
 returns: 
 - sound_t* struct 
 '''
-sound_t* load_sound (raw_file); 
+hash_t* load_sound (raw_file); 
 
 
 '''
@@ -49,22 +49,6 @@ Inputs:
 void sound_free(sound_t* sound); 
 
 
-''' 
-saves edited sound as raw file 
-Inputs: 
-- the sound_t* sound to save 
-'''
-void save_file(sound_t* sound); 
-
-
-'''
-saves raw file to hash table (uses raw file to ensure the file can be accessed next time) 
-Inputs: 
-- the raw file to save 
-- hash_table: the hash table to add the raw file to 
-'''
-void save_to_hash(raw_file, uthash* hash_table)
-```
 
 
 ## Game Sound Module:
