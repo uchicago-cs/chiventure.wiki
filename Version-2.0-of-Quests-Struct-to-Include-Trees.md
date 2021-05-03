@@ -1,4 +1,3 @@
-Discussion of Current Structure:
 Currently, the achievements that must be completed to complete a quest are in a linked list structure. With a linked list, all achievements must be complete in order to complete the quest. However, we would like to add the ability to create multiple path ways within a quest - a common RPG element. To accomplish this we wish to implement a tree data-type struct as this would best facilitate the multiple paths of achievements a player could take in order to complete a quest.
 
 New Structure:
