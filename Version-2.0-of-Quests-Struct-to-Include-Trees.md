@@ -28,13 +28,14 @@ This doubly-linked tree will allow us to progress down the tree to reach further
 This would result in the revision of the quest struct from:
 
 ```C
-typedef struct quest  {
+typedef struct quest{
     UT_hash_handle hh;
     long int quest_id;
     achievement_llist_t *achievement_list;
     item_t *reward;
     int status;  
-} quest_t;```
+} quest_t;
+```
 
 to 
 ```C
@@ -44,7 +45,7 @@ typedef struct quest  {
     achievement_tree_t *achievement_tree;
     item_t *reward;
     int status;  
-} quest_t;
+} quest_t; ```
 
 
 Revision to Existing Functions:
