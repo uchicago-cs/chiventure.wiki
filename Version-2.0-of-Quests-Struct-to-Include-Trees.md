@@ -17,8 +17,8 @@ We would like to alter this to something similar to the following:
 typedef struct achievement_tree{
     achievement_t *achievement;
     struct achievement_tree *parent;
-    struct_achievement_tree  *rsibling;
-    struct_achievement_tree *lmostchild;
+    struct achievement_tree  *rsibling;
+    struct achievement_tree *lmostchild;
 } achievement_tree_t;
 ```
 
