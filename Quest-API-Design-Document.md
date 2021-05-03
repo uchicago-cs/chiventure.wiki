@@ -85,8 +85,7 @@ typedef struct quest  {
     achievement_llist_t *achievement_list;
     reward_t *reward;
     int status;  
-} quest_t;
-`
+} quest_t;`
 
 We are also interested in exploring stats requirements for a mission. How the player acquires the mission could go one of two ways, and we plan on using the sandbox to experiment with this:
 
