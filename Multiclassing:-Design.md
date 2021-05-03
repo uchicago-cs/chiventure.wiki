@@ -12,7 +12,7 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 ## Critical TODO
 * Finish direct implementation of the multiclass function within the class module.
    * Combine the attributes of both class.
-     * Something for this is implemented, but I don't know if it works.
+     * Something for this is implemented, but I don't know if it works. It is also not a deepcopy.
    * Combine the effects for the classes.
      * This will likely require creating a get_all function for effects_hash_t.
    * Currently, component classes are held in a list, and an ht would work better.
@@ -23,3 +23,4 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 ## Less important TODO
 * Catch potential overflow in short and long description concatenation (of multiclasses with 6+ components);
 * Format shortdescs to have the word and in them, for proper grammar.
+* In case class_new fails, free memory allocated for subclass.
