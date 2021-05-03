@@ -89,16 +89,18 @@ The function above adds an npc into the struct created above that essentially co
 A potential other feature we can implement would be to integrate an npc movement element in which it can move through adjacent rooms similar to how the player can. The primary issue with this is that often times adjacent rooms may not have the same room_tag, thus the npc will be restricted to a single room. But in the case that adjacent rooms may be of a room_tag that that particular npc_class has been associated to both room_tag, then this can facilitate movement between rooms.
 
 NPC movement has been split into two modules: 'npc-move' and 'rooms_npc'
-The first struct, npc_move, 'npc_move' contains the struct 'npc_mov_t' and various functions that encapsulate basic NPC movement possibilities. For each npc we are therefore including the 'npc_mov_t' struct that addresses the movement of the npcs between rooms. This struct holds a union determining what kind of movement the npc is participating in, and this can fall under two categories:
+The first struct, npc_move, 'npc_move' contains the struct 'npc_mov_t' and various functions that encapsulate basic NPC movement possibilities. This struct can be seen in the npc module included as part of the npc_t struct:
+```C
+    /*pointer to an exisitng npc_move struct */
+     npc_mov_t *movement;
+```
+For each npc we are therefore including the 'npc_mov_t' struct that addresses the movement of the npcs between rooms. This struct holds a union determining what kind of movement the npc is participating in, and this can fall under two categories:
  - A definite path (labelled mov_def_t): this is the first case when an npc is required to move from point A to point B for a specific reason (that being for a quest, etc.). In this case the npc is merely moving from point A to point B and the movement ends at point B.
    - If an npc is static and will only stay in one room, it will still fall into the definite path category. In this case, the field room_list_t will only have one element.
  - An indefinite path (labelled mov_indef_t): this is the second case when an npc is simply moving through the map but without a definite end point. This is simulate the open-world so that npcs will be continuously moving through the world. In this case the npc will also hold a linked list of rooms to move through, but in addition it must have contain a hash table that holds the time that it should spend in each room in seconds.
    - Note that the functionality for moving NPCs with indefinite paths has not yet been implemented, however, the framework to do so exists. This will be touched on again below.
-This struct can be seen in the npc module included as part of the npc_t struct:
-`
-    /*pointer to an exisitng npc_move struct */
-     npc_mov_t *movement;
-`
+
+
 Using these two types of movement we have created the following basic structs in the npc_move module:
 ```C
 /* 
