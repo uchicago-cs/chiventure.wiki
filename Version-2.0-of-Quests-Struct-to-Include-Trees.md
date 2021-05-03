@@ -45,7 +45,7 @@ typedef struct quest  {
     achievement_tree_t *achievement_tree;
     item_t *reward;
     int status;  
-} quest_t; ```
+} quest_t; 
+```
 
-
-Revision to Existing Functions:
+This change in structure will require the refactoring of existing code to accommodate the tree structure. Furthermore, we will need to implement different types of searches (breadth, depth, etc.) to facilitate the pursuit of multiple subquests. 
