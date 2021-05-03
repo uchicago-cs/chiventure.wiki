@@ -41,7 +41,7 @@ What exactly does this mean? A passive mission is one that the player doesn't ac
 ```C
 typedef union mission {
     active_mission a_mission;
-    Passive_mission p_mission;
+    passive_mission p_mission;
 } mission_u;
 ```
 The achievement struct would also be updated accordingly:
