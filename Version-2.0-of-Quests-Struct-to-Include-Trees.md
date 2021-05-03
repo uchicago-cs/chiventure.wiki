@@ -4,10 +4,10 @@ Currently, the achievements that must be completed to complete a quest are in a 
 New Structure:
 Currently there exists an achievement linked list structure as follows:
 
-`typedef struct achievement_llist {`
-    `achievement_t *achievement;`
-    `struct achievement_llist *next;`
-`} achievement_llist_t;`
+`typedef struct achievement_llist {
+    achievement_t *achievement;
+    struct achievement_llist *next;
+} achievement_llist_t;`
 
 We would like to alter this to something similar to the following:
 
