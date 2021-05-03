@@ -70,6 +70,9 @@ Also considering:
  - get_health and change_health (borrow from player.h?)
  - get_inventory (borrow from player.h?)
 
+#### npc movement
+ - See https://github.com/uchicago-cs/chiventure/wiki/RPG-NPC:-Independent-Feature:-NPC-Movement-Design-Document for current documentation and design of NPC movement
+
 ## New Dialogue Tree Module
 #### Branching Dialogue
 See https://github.com/uchicago-cs/chiventure/issues/446, https://docs.google.com/document/d/1Spzbc8UwZFTfwSKW1F6798EveGqcn-vX-kmCl5YR6pU/edit?usp=sharing
