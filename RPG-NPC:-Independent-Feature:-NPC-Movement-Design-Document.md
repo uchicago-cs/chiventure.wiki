@@ -2,9 +2,11 @@
 This document will cover a rough design of any features that the rpg-npc team will be working on independently. These features have been established following inter-team discussions upon which we have been able to delineate which features/tasks should be worked upon by each team and where there are dependencies. The features described in this document will later be integrated into another team's feature, for example the npc movement feature is ultimately part of the rpg open-world module.
 * [NPCs in the Open World](#npcs-in-the-open-world)
 * [Spawning NPCs in Rooms](#spawning-npcs-in-rooms)
+* [NPC Movement Through the World](#npc-movement-through-the-world)
 * []()
 * []()
 * []()
+
 
 # Features
 ## NPCs in the open world
@@ -94,7 +96,8 @@ The function above adds an npc into the struct created above that essentially co
 A potential other feature we can implement would be to integrate an npc movement element in which it can move through adjacent rooms similar to how the player can. The primary issue with this is that often times adjacent rooms may not have the same room_tag, thus the npc will be restricted to a single room. But in the case that adjacent rooms may be of a room_tag that that particular npc_class has been associated to both room_tag, then this can facilitate movement between rooms.
 
 NPC movement has been split into two modules: 'npc-move' and 'rooms_npc'
-The first struct, npc_move, 'npc_move' contains the struct 'npc_mov_t' and various functions that encapsulate basic NPC movement possibilities. This struct can be seen in the npc module included as part of the npc_t struct:
+####npc_move module
+The first module, npc_move, 'npc_move' contains the struct 'npc_mov_t' and various functions that encapsulate basic NPC movement possibilities. This struct can be seen in the npc module included as part of the npc_t struct:
 ```C
     /*pointer to an exisitng npc_move struct */
      npc_mov_t *movement;
@@ -338,7 +341,7 @@ npc_mov_t *auto_gen_movement(npc_t *npc, room_t *starting_room);
 
 This function is much more complex and therefore may require helper functions. 
  
-
+####rooms-npc module
 The second module facilitating NPC movement is the rooms-npc module, which contains the struct 'npcs_in_room_t.' This module keeps track of which NPCs are in one specific room using a hash table and is otherwise a very straightforward module. 
 
 Currently, the only struct that exists in the rooms-npc module is the npcs_in_room_t struct:
