@@ -86,14 +86,20 @@ int get_num_of_npcs(npcs_in_room_t *npcs_in_room);
 The function above adds an npc into the struct created above that essentially contains all the npcs that exist in a room.  This needs to be then further integrated into the room struct where the room struct will hold this specific npcs_in_room struct for each room. This would therefore contain a list of npcs that exist in the room.
 
 ### NPC movement through the world
-A potential other feature we can implement would be to integrate an npc movement element in which it can movement through  adjacent rooms similar to how the player can. The primary issue with this is that often times adjacent rooms may not have the same room_tag, thus the npc will be restricted to a single room. But in the case that adjacent rooms may be of a room_tag that that particular npc_class has been associated to both room_tag, then this can facilitate movement between rooms.
+A potential other feature we can implement would be to integrate an npc movement element in which it can move through adjacent rooms similar to how the player can. The primary issue with this is that often times adjacent rooms may not have the same room_tag, thus the npc will be restricted to a single room. But in the case that adjacent rooms may be of a room_tag that that particular npc_class has been associated to both room_tag, then this can facilitate movement between rooms.
 
-For each npc we are therefore including the following `npc_mov_t' struct that addresses the movement of the npcs between rooms. This struct will holds a union determining what kind of movement the npc is participating in, and this can fall under two categories:
+NPC movement has been split into two modules: 'npc-move' and 'rooms_npc'
+The first struct, npc_move, 'npc_move' contains the struct 'npc_mov_t' and various functions that encapsulate basic NPC movement possibilities. For each npc we are therefore including the 'npc_mov_t' struct that addresses the movement of the npcs between rooms. This struct holds a union determining what kind of movement the npc is participating in, and this can fall under two categories:
  - A definite path (labelled mov_def_t): this is the first case when an npc is required to move from point A to point B for a specific reason (that being for a quest, etc.). In this case the npc is merely moving from point A to point B and the movement ends at point B.
    - If an npc is static and will only stay in one room, it will still fall into the definite path category. In this case, the field room_list_t will only have one element.
  - An indefinite path (labelled mov_indef_t): this is the second case when an npc is simply moving through the map but without a definite end point. This is simulate the open-world so that npcs will be continuously moving through the world. In this case the npc will also hold a linked list of rooms to move through, but in addition it must have contain a hash table that holds the time that it should spend in each room in seconds.
-
-Using these two types of movement we have created the following basic structs:
+   - Note that the functionality for moving NPCs with indefinite paths has not yet been implemented, however, the framework to do so exists. This will be touched on again below.
+This struct can be seen in the npc module included as part of the npc_t struct:
+`
+    /*pointer to an exisitng npc_move struct */
+     npc_mov_t *movement;
+`
+Using these two types of movement we have created the following basic structs in the npc_move module:
 ```C
 /* 
  * Struct to encapsulate the time an NPC should stay in that particular room 
@@ -166,14 +172,58 @@ typedef enum mov_type npc_mov_enum_t;
  *  track: tracker variable that returns current room id
  */
 typedef struct npc_mov {
-    char *npc_id;
     npc_mov_type_t npc_mov_type;
     npc_mov_enum_t mov_type;
     char *track;
 } npc_mov_t;
 ```
 
-With these structs there are the new, init, and free structs; there are also the following functions that we will implement:
+With these structs there are the init, new, and free functions:
+```C
+/*
+ * Initializes the struct that handles the movement of an npc
+ *
+ * Parameters:
+ *  npc_mov: The id of the npc that is being addressed; must point to already
+ *          allocated memory
+ *  npc_id: The npc that is being referred to; must ppint to allocated
+ *          memory
+ *  mov_type: The tpye of movement that the npc will have
+ *  room: The room that the npc will start in
+ *
+ * Returns:
+ *  SUCCESS on success, FAILURE if an error occurs.
+ */
+int npc_mov_init(npc_mov_t *npc_mov, npc_mov_enum_t mov_type, room_t *room);
+
+
+/*
+ * Allocates a new npc_mov struct in the heap
+ *
+ * Parameters:
+ *  npc_id: The ID of the NPC that is being referred to; must ppint to 
+ *          allocated memory
+ *  mov_type: The tpye of movement that the npc will have
+ *  room: The room that the npc will begin in
+ *
+ * Returns:
+ *  SUCCESS on success, FAILURE if an error occurs.
+ */
+npc_mov_t *npc_mov_new(npc_mov_enum_t mov_type, room_t *room);
+
+
+/*
+ * Frees resources associated with an npc_mov struct
+ *
+ * Parameters:
+ *  npc_mov: The npc_mov struct to be freed
+ *
+ * Returns:
+ *  SUCCESS on success, FAILURE if an error occurs.
+ */
+int npc_mov_free(npc_mov_t *npc_mov);
+```
+As well as additional functionalities to complete the npc_move module:
 ```C
 /* 
  * Registers a time spent in a specific room in the hash table, if the room is 
@@ -200,7 +250,7 @@ int register_npc_room_time(npc_mov_t *npc_mov, room_t *room, int time);
  * Returns:
  *  SUCCESS on success, FAILURE if an error occurs.
  */
-int extend_path_def(npc_mov_t *npc_mov, room_t *room_to_add);
+int extend_path_definite(npc_mov_t *npc_mov, room_t *room_to_add);
 
 
 /* 
@@ -215,7 +265,7 @@ int extend_path_def(npc_mov_t *npc_mov, room_t *room_to_add);
  * Returns:
  *  SUCCESS on success, FAILURE if an error occurs.
  */
-int extend_path_indef(npc_mov_t *npc_mov, room_t *room_to_add, int time);
+int extend_path_indefinite(npc_mov_t *npc_mov, room_t *room_to_add, int time);
 
 
 /* 
@@ -243,6 +293,7 @@ char* track_room(npc_mov_t *npc_mov);
  */
 int reverse_path(npc_mov_t *npc_mov);
 
+
 /*
  * Moves the npc to the next room for npcs with definite movement
  * 
@@ -255,9 +306,8 @@ int reverse_path(npc_mov_t *npc_mov);
  *   the move is not implemented
  * 2 successful move to the next room
 */
-int move_npc_def(npc_mov_t *npc_mov);
+int move_npc_definite(npc_mov_t *npc_mov);
 ```
-
 We are not able to finish implementing the functions below by the end of the quarter, but the following functions are for future implementation.
 
 ```C
@@ -281,3 +331,4 @@ npc_mov_t *auto_gen_movement(npc_t *npc, room_t *starting_room);
 
 This function is much more complex and therefore may require helper functions. 
  
+
