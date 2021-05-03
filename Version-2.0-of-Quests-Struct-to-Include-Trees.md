@@ -22,7 +22,7 @@ typedef struct achievement_tree{
 } achievement_tree_t;
 ```
 
-This doubly-linked tree will allow us to progress down the tree to reach further achievements, climb back up the tree to reach other quest paths, and traverse across the tree to take different paths within a subquest.
+This doubly-linked tree will allow us to progress down the tree to reach further achievements, climb back up the tree to reach other quest paths, and traverse across the tree to take different paths within a subquest. We plan on having the player stay on the same branch they chose and not being able to go back or change their path. We also want the player to complete the achievements in order. In the future, we may also write code to allow the game author to show the full paths in order to show their players all options. We might want to talk to the graphics team after we implement trees to discuss this possible feature.
 
 This would result in the revision of the quest struct from:
 
