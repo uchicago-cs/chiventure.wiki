@@ -116,4 +116,45 @@ The Range effect_component is a bit trickier: It is constructed with a range of 
 
 ### The Switch Block
 
-*This section is under construction*
+"Chaos Beam" _could_ be done with what we have so fair, but it is rather ugly: 
+```
+// A loose representation of the effect structure
+Either{
+    if:   Chance(.33),
+    then: Apply("Stun"), 
+    else: Either{
+        if:   Chance(.5),
+        then: Apply("Freeze")
+        else: Apply("Burn")
+    }
+}  
+```
+Awful. What if we wanted 5 possible effects! This cannot do!
+
+We should introduce another effect_component, the Switch effect (or maybe the Options effect).  It would take a list of possible outcomes, and (maybe) a list of ranges that cause each effect to trigger. For example, our chaos beam effect looks something like:
+```
+Sequence{
+    Range(1, 3)
+    Options{
+        1-1: Apply("Freeze")
+        2-2: Apply("Burn")
+        3-3: Apply("Stun")
+    }
+} 
+```
+
+Why ranges instead of just a list?  Ranges allow for giving different effects different weights; also, it opens up another type of skill.  What if we have some skill "Intimidate," which lowers an opponent's Confidence based on their ~~height~~ Charisma stat.  We can feasibly do this now:
+```
+Sequence{
+    Reader_Stat("Charisma", SINGLE_TARGET_TYPE)
+    Options{
+        0-5: Constant(20) // You can figure out what this helper effect does
+        6-10: Constant(10)
+        11-15: Constant(5)
+        16+: Always_Fail() // This too
+    }
+    Variable_Strength_Stat_Mod("Confidence", duration:5)
+}
+```
+
+That all being said, we might include convenience constructors for the cases where all the weights are equal (and for when a random range + options in sequence pattern), because they are likely to be used much more than the full Options effect.
