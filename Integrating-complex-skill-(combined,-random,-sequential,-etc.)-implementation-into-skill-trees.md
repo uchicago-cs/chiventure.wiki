@@ -4,7 +4,7 @@ The current implementation of skill effects supported by chiventure only assumes
 
 There can be several types of complex skills that we can implement in chiventure. The most common ones, as well as the easiest ones to incorporate into skill effect execution, are _combined skills_, _sequential skills_, _random skills_, and _conditional skills_. 
 
-While we are unable to execute several skills at the same time with the current implementation, complex skills can be executed in order, where one complex skill consists of several simple skill effects are executed one by one while a given condition is true (for example, if the first attack that works 70% of the time is successful).
+While we are unable to execute several skills at the same time with the current implementation, complex skills can be executed in order, where one complex skill consists of several simple skill effects that are executed one by one while a given condition is true (for example, if the first attack that works 70% of the time is successful).
 
 # Types of complex skills
 
@@ -34,7 +34,7 @@ _Heads up: While the rest of the wiki article above reflects well-discussed idea
 For the most part, the skill effects above are missing one thing: context. RPGs often include skills that are aware of the world they exist in. Consider the following example skills we may want to implement:
 - "Holy Blast: Deal 20 damage if the target is undead, or deal 10 damage otherwise."  This skill somehow needs to determine if the enemy has a specific attribute ("undead") before splitting into one of two options.
 - "Enrage: If the player is below 50% health, gain 30 physical attack."  In this case, the skill checks something about the player before proceeding.
-- "Impatience: Gain equal to the number of rounds that have passed this combat."  This skill is particularly tricky, since the effect's strength depends directly on the result of any check on the world. 
+- "Impatience: Gain strength equal to the number of rounds that have passed this combat."  This skill is particularly tricky, since the effect's strength depends directly on the result of any check on the world. 
 
 While some of the details of these effects might be challenging / overly specific, this pattern of skills that depend on context is common and is something we would definitely like to support at some point (even with limited conditions).
 
