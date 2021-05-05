@@ -129,7 +129,7 @@ Either{
     }
 }  
 ```
-Awful. What if we wanted 5 possible effects! This cannot do!
+Awful. What if we wanted 5 possible effects?! This cannot do!
 
 We should introduce another effect_component, the Switch effect (or maybe the Options effect).  It would take a list of possible outcomes, and (maybe) a list of ranges that cause each effect to trigger. For example, our chaos beam effect looks something like:
 ```
