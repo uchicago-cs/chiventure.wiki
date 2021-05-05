@@ -98,7 +98,7 @@ It is possible to do Random Skills without Conditional Skills, but Random Skills
 Some skills we might want:
 - "All Out Attack: Deal 100 damage; misses 30% of the time."  This effect succeeds or fails randomly.
 - "Flex: Gain 10 strength up for 3-5 turns" This effect has a random range in the outcome.
-- "Chaos Beam: Equal chance to Stun, Freeze, or Burn target" This executes one of tree potential outcomes
+- "Chaos Beam: Equal chance to Stun, Freeze, or Burn target" This executes one of tree potential outcomes.
 
 For these, we need just a few more effect types.
 
