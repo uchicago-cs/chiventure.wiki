@@ -34,7 +34,7 @@ _Heads up: While the rest of the wiki article above reflects well-discussed idea
 For the most part, the skill effects above are missing one thing: context. RPGs often include skills that are aware of the world they exist in. Consider the following example skills we may want to implement:
 - "Holy Blast: Deal 20 damage if the target is undead, or deal 10 damage otherwise."  This skill somehow needs to determine if the enemy has a specific attribute ("undead") before splitting into one of two options.
 - "Enrage: If the player is below 50% health, gain 30 physical attack."  In this case, the skill checks something about the player before proceeding.
-- "Impatience: Gain strength equal to the number of rounds that have passed this combat."  This skill is particularly tricky, since the effect's strength depends directly on the result of any check on the world. 
+- "Impatience: Gain equal to the number of rounds that have passed this combat."  This skill is particularly tricky, since the effect's strength depends directly on the result of any check on the world. 
 
 While some of the details of these effects might be challenging / overly specific, this pattern of skills that depend on context is common and is something we would definitely like to support at some point (even with limited conditions).
 
@@ -72,9 +72,48 @@ new_attribute_reader_effect("undead", SINGLE_TARGET_TYPE);
 The SINGLE_TARGET_TYPE tells the reader to go to "whatever the player is targeting," and to check it for the "undead" attribute. While this may still seem hard, note that finding the target is something many skills have to do, and accessing the attribute would be easy after that.
 
 ### Complex information flow
+The third example skill, "Impatience," is troublesome under our framework; we need some way to allow more complex information to flow from effect to effect. The solution is simple, but means changing some things about every other effect type. We need to, at the very least, have our effects return any int, instead of just SUCCESS and FAIL signals (or booleans).  We may, instead of this, have a `effect_result` or `effect_context` struct, that contains both relevant information (the int), and the success code (a bool), and maybe some other stuff (the result string, the targets, the caster, etc).  This would be passed into and returned by effects.
 
-_This section is under construction_
+### Using complex information: Variable Effects
+Typically, we would specify how strong an effect is when we generate it, something like:
+```
+//Pseudocode
+new_damage_effect(15) //Creates a damage effect that deals 15 damage;
+new_stats_mod_effect("strength", duration=4, change=8) //A stat changing effect that buffs strength by 8 and lasts for 4 turns
+```
+What if we also have effects that wait to be given some of their arguments: 
+```
+//Pseudocode
+new_variable_damage_effect()
+new_variable_strength_stats_mod_effect("strength", duration=4) // Unfortunately this function name is massive
+```
+Now, when this effect executes, it receives an int through the effect_context object, and uses that as its variable.  If it doesn't find anything, it simply fails.
+
+The once impossible "Impatience" is impossible no more; it requires a Reader that finds the turn number, in sequence with a variable strength stat up effect.
 
 ## Random skills
 
-_This section is under construction_
+It is possible to do Random Skills without Conditional Skills, but Random Skills become fairly easy if the full power of Conditional Skills are realized first (for the most part).  In fact, Random skills are a huge reason to go all out on conditional skills.
+
+Some skills we might want:
+- "All Out Attack: Deal 100 damage; misses 30% of the time."  This effect succeeds or fails randomly.
+- "Flex: Gain 10 strength up for 3-5 turns" This effect has a random range in the outcome.
+- "Chaos Beam: Equal chance to Stun, Freeze, or Burn target" This executes one of tree potential outcomes
+
+For these, we need just a few more effect types.
+
+### Random Chance
+
+The Chance effect_component is super simple: when constructed, it is given a double that represents its success rate.  When it executes, it generates a random number that determines whether it succeeds or it fails.
+
+"All Out Attack" simply becomes a Chance(70%) in sequence with Damage(100).  We actually do not need Conditional Skills in this case.
+
+### Random Range
+
+The Range effect_component is a bit trickier: It is constructed with a range of values, representing the lower and upper bound.  When it executes, it generates a number between those bounds, and passes that result forward through the effect_result type.
+
+"Flex" is now possible: It is a Range(3, 5) effect in sequence with a Variable_Duration_Stat_Mod("strength", 10).
+
+### The Switch Block
+
+*This section is under construction*
