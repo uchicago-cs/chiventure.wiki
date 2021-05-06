@@ -29,21 +29,21 @@ Sequential skills are very similar to combined skills, but are meant to be execu
 There implementation that can be used for sequential skills also involves simple boolean logic (similar to combined skills), but instead of using OR conditions in the skill_execute() function, we can use AND (if skill_1 is true AND skill_2 is true) so that the function only returns true if both skills were successfully executed.
 
 ## Conditional skills
-_Heads up: While the rest of the wiki article above reflects well-discussed ideas, the ideas below are much more work in progress (and certainly subject to change)._
+_Heads up: While the rest of the wiki article above reflects well-discussed ideas, the ideas below are more work in progress (and certainly subject to change)._
 
 For the most part, the skill effects above are missing one thing: context. RPGs often include skills that are aware of the world they exist in. Consider the following example skills we may want to implement:
 - "Holy Blast: Deal 20 damage if the target is undead, or deal 10 damage otherwise."  This skill somehow needs to determine if the enemy has a specific attribute ("undead") before splitting into one of two options.
 - "Enrage: If the player is below 50% health, gain 30 physical attack."  In this case, the skill checks something about the player before proceeding.
 - "Impatience: Gain strength equal to the number of rounds that have passed this combat."  This skill is particularly tricky, since the effect's strength depends directly on the result of any check on the world. 
 
-While some of the details of these effects might be challenging / overly specific, this pattern of skills that depend on context is common and is something we would definitely like to support at some point (even with limited conditions).
+While some of the details of these effects might be challenging or overly specific, this pattern of skills that depend on context is common, and it is something we would definitely like to support at some point, even if the conditions we can check are limited at first.
 
 Somehow, we need the information to flow from skill effect to skill effect; how might we do this?
 
-### Sequential Skills get a lot of Work Done
-In some sense, sequential skills already have some of the capabilities of conditional skills: they stop executing once one skill fails.  What if we added a type of effect (although perhaps the name has lost its meaning, effect_component might be more accurate) that looks at the world, and either fails or succeeds depending on what it sees.
+### Sequential Skills Revisited
+In some sense, sequential skills already have some of the capabilities of conditional skills: they stop executing once one skill fails.  What if we added a type of effect (perhaps the name "effect_component" is more apt) that looks at the world, and either fails or succeeds depending on what it sees.
 
-Consider the *Enrage* effect again; if we somehow had a skill with execution logic that looked like this:
+Consider the *Enrage* effect again. Imagine for a moment that we had an effect with the following execution logic: 
 ```
 // Pseudocode
 if (player_below_50_health):
@@ -51,74 +51,80 @@ if (player_below_50_health):
 else:
     return FAILURE;
 ```
-We would simply be able the put that in a sequential effect.  If the check failed, the sequential effect would halt; if it succeeded, the trivial "gain 30 physical attack" would trigger.
+If that were the case, we would simply be able the put it in a sequential effect.  If the check failed, the sequential effect would halt; if it succeeded, the trivial "gain 30 physical attack" would trigger.
 
-### Otherwise
-This strategy won't work for every skill; consider next the "Holy Blast" Skill (Technically, this could be implemented with sequential logic: Deal 10 damage, then check if the opponent is undead, then deal 10 damage; however, 2 attacks dealing 10 damage could be handled differently than 1 attack dealing 20).
+### The Either Effect
+Sequential Effects will not work for every skill; consider the "Holy Blast" skill, which breaks into different branches depending on if a condition is true. _Technically, the effect could be implemented as the Sequence: deal 10 damage, check if the opponent is undead, and deal 10 damage. However, this relies on two 10 damage attacks being treated the same as one 20 damage attack, and it will not work for other skills like this._
 
-Sometimes, failure of a sub-effect doesn't mean the whole effect fails.  We need something like an if-else block in our logic (though I will advocate for making it a switch statement later).  For now, I will call it the "Either" effect.  The either effect is structurally quite simple; it points to three sub effects (which can be any type of effect themselves, perhaps even another either if we really went off the deep end).  The first one is the "if", it executes (maybe just looking at the world, maybe actually doing something), and returns either a success signal or a fail signal.  On success, the "then" pointer executes, on failure, the "else" pointer executes (at some point, we have to decide what the Either effect returns itself, it is not obvious what it should do).
+Sometimes, failure of a sub-effect doesn't mean the whole effect fails.  We need something like an if-else block in our logic. For now, I will call it the "Either" effect.  The Either Effect is structurally quite simple; it points to three sub effects (which can be any type of effect themselves). The first one is the "if", it executes (maybe just looking at the world, maybe actually doing something), and returns either a success signal or a fail signal.  On success, the "then" pointer executes, but on failure, the "else" pointer executes. The Either effect itself returns the result of its last executed sub-effect, so for "Holy Blast", successfully dealing 10 damage is considered a success, even though the initial check failed.
 
-### Reading the Room
-> if we somehow had a skill with execution logic that looked like this...
+### The Reader Effect
+So far, we have relied upon a not-yet-explained mechanism for "looking at the world."  This may be the hardest part of conditional skills to actually implement; while figuring out something about the world is relatively easy (with access to the chiventure_ctx object), being able to allow the game devs to specify what they are looking at will be very tricky.
 
-This may be the hardest part of conditional skills; while figuring out something about the world is relatively easy (with access to the chiventure_ctx object), being able to allow the game devs to specify what they are looking at will be very tricky.
-
-Let's add a class of effects (effect_components) called "Readers", each of which looks at something in the world and returns a value (a bool, or SUCCESS / FAILURE, for now) to be used by the parent effect.  Perhaps we have one that looks at stats, one that looks at attributes, and so on. If each reader only has one thing it looks at, this actually might be quite feasible.  For the "Holy Blast" effect, we might expect the construction of such a reader to look like this:
+In order to allow skills to understand context, we must add a group of effects (effect_components) called "Readers", each of which looks at something in the world and returns a value (a bool, or SUCCESS / FAILURE) to be used by the parent effect (Sequential or Either, as of now).  Perhaps we have one that looks at stats, one that looks at attributes, and so on. If each reader only has one type of thing it looks at, this actually might be quite feasible. For the "Holy Blast" effect, we might expect the constructor function for such a reader to look like this:
 ``` 
 //Pseudo code
-new_attribute_reader_effect("undead", SINGLE_TARGET_TYPE);
+new_attribute_reader_effect("undead", SINGLE_TARGET);
 ```
 
-The SINGLE_TARGET_TYPE tells the reader to go to "whatever the player is targeting," and to check it for the "undead" attribute. While this may still seem hard, note that finding the target is something many skills have to do, and accessing the attribute would be easy after that.
+The SINGLE_TARGET enum tells the reader to go to "whatever the player is targeting." The first argument is simply the attribute to look at. While this may still seem hard, note that finding the target is something even simple skills will have to do, and accessing the attribute would be easy after that.
 
-### Complex information flow
-The third example skill, "Impatience," is troublesome under our framework; we need some way to allow more complex information to flow from effect to effect. The solution is simple, but means changing some things about every other effect type. We need to, at the very least, have our effects return any int, instead of just SUCCESS and FAIL signals (or booleans).  We may, instead of this, have a `effect_result` or `effect_context` struct, that contains both relevant information (the int), and the success code (a bool), and maybe some other stuff (the result string, the targets, the caster, etc).  This would be passed into and returned by effects.
+### Complex Information Flow
+Up until this point, we have relied on parent effects (Alternative and Sequential) to determine what sub-effects are executed.  In order to move forward, we need to rethink the idea that SUCCESS and FAIL signals (or booleans) are sufficient for creating complex skills.
 
-### Using complex information: Variable Effects
+The third example skill, "Impatience," is troublesome under our previous framework; we need some way to allow more complex information to flow from effect to effect. The solution is simple, but it means changing some things about every other effect type. We need to, at the very least, have our effects return any int, instead of just SUCCESS and FAIL signals (or booleans). Doing this is feasible, if we declare certain numbers to represent success and failure when not being used for complex information, but this is messy. We may, instead of this, have a `effect_result` or `effect_context` struct, that contains both relevant information (the int), and the success code (a bool), and maybe some other stuff (the result string, the targets, the caster, etc). This would be passed into, modified, and returned by effects.
+
+Now, in addition to succeeding and failing, effects might read some info about the world into memory. This could then be utilized by events downstream.
+
+### Variable Effects
+We can now read in complex information about the state of the game; how do we use it?
+
 Typically, we would specify how strong an effect is when we generate it, something like:
 ```
 //Pseudocode
 new_damage_effect(15) //Creates a damage effect that deals 15 damage;
 new_stats_mod_effect("strength", duration=4, change=8) //A stat changing effect that buffs strength by 8 and lasts for 4 turns
 ```
-What if we also have effects that wait to be given some of their arguments: 
+This will not work for "Impatience," since it needs a different effect strength each time it is used.  Instead, we might declare "Variable" effects, which wait until execution time to determine how much damage they do, or how strong an effect is:
 ```
 //Pseudocode
-new_variable_damage_effect()
-new_variable_strength_stats_mod_effect("strength", duration=4) // Unfortunately this function name is massive
+new_variable_damage_effect() // The damage argument is read at execution time, instead of being locked in here.
+new_variable_strength_stats_mod_effect("strength", duration=4) // The change argument is variable.
 ```
-Now, when this effect executes, it receives an int through the effect_context object, and uses that as its variable.  If it doesn't find anything, it simply fails.
+Now, when this effect executes, it receives an int through the effect_context object, which it uses that as its missing argument.  If it doesn't find anything (-1, or perhaps an uninitialized flag in the context object), it simply fails.
 
-The once impossible "Impatience" is impossible no more; it requires a Reader that finds the turn number, in sequence with a variable strength stat up effect.
+The once impossible "Impatience" is impossible no more; it requires a Reader that finds the turn number, in sequence with a variable strength stat-up effect.
 
 ## Random skills
 
-It is possible to do Random Skills without Conditional Skills, but Random Skills become fairly easy if the full power of Conditional Skills are realized first (for the most part).  In fact, Random skills are a huge reason to go all out on conditional skills.
+It is possible to do Random Skills without Conditional Skills, but Random Skills become fairly easy if the full power of Conditional Skills is realized first (for the most part).  In fact, Random skills are a huge reason to go all out on conditional skills.
 
 Some skills we might want:
-- "All Out Attack: Deal 100 damage; misses 30% of the time."  This effect succeeds or fails randomly.
-- "Flex: Gain 10 strength up for 3-5 turns" This effect has a random range in the outcome.
-- "Chaos Beam: Equal chance to Stun, Freeze, or Burn target" This executes one of tree potential outcomes.
+- "All-Out Attack: Deal 100 damage; misses 30% of the time."  This effect succeeds or fails randomly.
+- "Flex: Gain 10 strength-up for 3-5 turns." This effect has a random range in the outcome.
+- "Chaos Beam: Equal chance to Stun, Freeze, or Burn target." This executes one of three potential outcomes.
 
-For these, we need just a few more effect types.
+In order to implement these skills, we need a few more effect types.
 
 ### Random Chance
 
-The Chance effect_component is super simple: when constructed, it is given a double that represents its success rate.  When it executes, it generates a random number that determines whether it succeeds or it fails.
+The Chance effect_component is super simple: when constructed, it is given a double that represents its success rate.  When it executes, it generates a random number that determines whether it succeeds or fails (which it returns in the effect_context).
 
-"All Out Attack" simply becomes a Chance(70%) in sequence with Damage(100).  We actually do not need Conditional Skills in this case.
+"All-Out Attack" simply becomes Chance(70%) in sequence with Damage(100). We actually do not need Conditional Skills in this case.
 
 ### Random Range
 
-The Range effect_component is a bit trickier: It is constructed with a range of values, representing the lower and upper bound.  When it executes, it generates a number between those bounds, and passes that result forward through the effect_result type.
+The Range effect_component is a bit trickier: It is constructed with a range of values, representing the lower and upper bounds (inclusive).  When it executes, it generates a number between those bounds, and passes that result forward through the effect_context type.
 
 "Flex" is now possible: It is a Range(3, 5) effect in sequence with a Variable_Duration_Stat_Mod("strength", 10).
 
 ### The Switch Block
 
-"Chaos Beam" _could_ be done with what we have so fair, but it is rather ugly: 
+The previous two effect types are "simple" in that they do not execute any other effects. This next effect type will join the ranks of Sequential, Either, and Combined effects as a "compound" effect that executes sub-effects.
+
+"Chaos Beam" _could_ be done with what we have so far, but it is rather ugly: 
 ```
-// A loose representation of the effect structure
+// A loose representation of the effect structure. Perhaps the DSL method of creating effects could look something vaguely similar.
 Either{
     if:   Chance(.33),
     then: Apply("Stun"), 
@@ -129,9 +135,9 @@ Either{
     }
 }  
 ```
-Awful. What if we wanted 5 possible effects?! This cannot do!
+It is good that we can do this, but this is a solution for devs, who will likely shy away from nesting and weird math. Also, the nesting only gets worse as we add more possible outcomes.
 
-We should introduce another effect_component, the Switch effect (or maybe the Options effect).  It would take a list of possible outcomes, and (maybe) a list of ranges that cause each effect to trigger. For example, our chaos beam effect looks something like:
+We should introduce another effect_component, the Switch effect. It would take a list of possible outcomes, and (maybe) a list of ranges that cause each effect to trigger. For example, our chaos beam effect looks something like this:
 ```
 Sequence{
     Range(1, 3)
@@ -143,18 +149,18 @@ Sequence{
 } 
 ```
 
-Why ranges instead of just a list?  Ranges allow for giving different effects different weights; also, it opens up another type of skill.  What if we have some skill "Intimidate," which lowers an opponent's Confidence based on their ~~height~~ Charisma stat.  We can feasibly do this now:
+Why ranges instead of just an int?  Ranges allow for giving different effects different weights; also, it opens up another type of skill.  What if we have some skill "Intimidate," which lowers an opponent's Confidence based on their Charisma stat.  We can feasibly do this now:
 ```
 Sequence{
-    Reader_Stat("Charisma", SINGLE_TARGET_TYPE)
+    Reader_Stat("Charisma", SINGLE_TARGET)
     Options{
-        0-5: Constant(20) // You can figure out what this helper effect does
+        0-5: Constant(20) // The Constant effect simply writes its argument into the the effect_ctx.
         6-10: Constant(10)
         11-15: Constant(5)
-        16+: Always_Fail() // This too
+        16+: Always_Fail() // This always returns a fail signal in the effect_ctx.
     }
     Variable_Strength_Stat_Mod("Confidence", duration:5)
 }
 ```
 
-That all being said, we might include convenience constructors for the cases where all the weights are equal (and for when a random range + options in sequence pattern), because they are likely to be used much more than the full Options effect.
+That all being said, we might include convenience constructors for the cases where all the weights are equal (and for a Random Range and Options in sequence pattern), because they are likely to be used much more than the full Options effect.
