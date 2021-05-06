@@ -29,7 +29,7 @@ Sequential skills are very similar to combined skills, but are meant to be execu
 There implementation that can be used for sequential skills also involves simple boolean logic (similar to combined skills), but instead of using OR conditions in the skill_execute() function, we can use AND (if skill_1 is true AND skill_2 is true) so that the function only returns true if both skills were successfully executed.
 
 ## Conditional skills
-_Heads up: While the rest of the wiki article above reflects well-discussed ideas, the ideas below are more work in progress (and certainly subject to change)._
+_Heads up: We currently plan to implement the above effect types first; what follows may or may not be added later this quarter, depending on how things play out._
 
 For the most part, the skill effects above are missing one thing: context. RPGs often include skills that are aware of the world they exist in. Consider the following example skills we may want to implement:
 - "Holy Blast: Deal 20 damage if the target is undead, or deal 10 damage otherwise."  This skill somehow needs to determine if the enemy has a specific attribute ("undead") before splitting into one of two options.
