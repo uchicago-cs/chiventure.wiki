@@ -14,25 +14,25 @@ In draw_images.h there will be functions to create the graphics for the split sc
 
 `/* draw_room`
  `* Draws a room based on its room number for the split screen in chiventure`
- `*`
- `* Parameters:`
- `*    - room_number: integer that defines the room`
- `*`
- `* No value is returned`
- `*/`
+`*`
+`* Parameters:`
+`*    - room_number: integer that defines the room`
+`*`
+`* No value is returned`
+`*/`
 `void draw_room(int room_number);`
 
 `/* draw_object`
- `* Draws an object based on its item ID`
- `*`
- `* Parameters:`
- `*    - item_id: a string that defines each item`
- `*`
- `* No value is returned`
- `*/`
+`* Draws an object based on its item ID`
+`*`
+`* Parameters:`
+`*    - item_id: a string that defines each item`
+`*`
+`* No value is returned`
+`*/`
 `void draw_object(char *item_id);`
 
-`#endif`
+#endif
 
 # Next Step
 In future sprints we would like to also implement a draw_object function such that if the player picks up an item/object, we would display that object in the graphic. 
