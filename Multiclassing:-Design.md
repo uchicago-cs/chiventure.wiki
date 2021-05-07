@@ -26,4 +26,5 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 * In case class_new fails, free memory allocated for subclass.
 * Add redundancy checks (if multiple classes can have the same skill or attribute).
 ## Potential TODO (things that aren't necessarily problematic, but could be).
-* Make deepcopy of nodes in new tree.
+* Make deepcopy of nodes in new tree and new skill inventories.
+* Check for failure in functions that can fail (and return results).
