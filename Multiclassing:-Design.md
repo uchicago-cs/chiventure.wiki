@@ -19,7 +19,7 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
    * Combine the skill trees of the two classes.
      * This can likely be done by implementing an 'empty' base node to connect the trees.
 * Update outside implementation
-   * Currently, all implementation of the class function will work with multiclassing. Future additions (like an update to skill prereqs currently being considered by the skill tree group) may change this. These mainly preclude to checking a classes name directly.
+   * In class_item_restriction.c
 ## Less important TODO
 * Currently, component classes are held in a list, and an ht would work better.
 * Catch potential overflow in short and long description concatenation (of multiclasses with 6+ components);
