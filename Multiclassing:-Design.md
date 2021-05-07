@@ -15,9 +15,8 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
      * Something for this is implemented, but I don't know if it works. It is also not a deepcopy.
    * Combine the effects for the classes.
      * This will likely require creating a get_all function for effects_hash_t.
+     * Note: the playerclass group is considering deleting this field.
    * Combine combat and noncombat skills from both classes
-   * Combine the skill trees of the two classes.
-     * This can likely be done by implementing an 'empty' base node to connect the trees.
 * Update outside implementation
    * In class_item_restriction.c
 ## Less important TODO
@@ -25,3 +24,5 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 * Catch potential overflow in short and long description concatenation (of multiclasses with 6+ components);
 * Format shortdescs to have the word and in them, for proper grammar.
 * In case class_new fails, free memory allocated for subclass.
+## Potential TODO (things that aren't necessarily problematic, but could be).
+* Make deepcopy of nodes in new tree.
