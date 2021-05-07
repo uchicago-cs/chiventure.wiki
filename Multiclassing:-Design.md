@@ -17,10 +17,10 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
      * This will likely require creating a get_all function for effects_hash_t.
    * Combine combat and noncombat skill from both classes
      * Similarly, this will likely require a get_all function from hash tables.
+   * Combine the skill trees of the two classes.
+     * This can likely be done by implementing an 'empty' base node to connect the trees.
 * Update outside implementation
    * Currently, all implementation of the class function will work with multiclassing. Future additions (like an update to skill prereqs currently being considered by the skill tree group) may change this. These mainly preclude to checking a classes name directly.
-* Update skill tree.
-   * It is currently unclear how class skill trees are meant to be implemented. This will need to be determined.
 ## Less important TODO
 * Currently, component classes are held in a list, and an ht would work better.
 * Catch potential overflow in short and long description concatenation (of multiclasses with 6+ components);
