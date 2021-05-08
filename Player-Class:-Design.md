@@ -11,7 +11,7 @@
   * char* Name
   * char* Short description
   * char* Long description
-  * attribute_t** Array of attributes
+  * obj_t* Attributes
   * stats_t* Base Stats 
   * effects_hash_t* Effects
   * combat_action_t** Combat Actions
@@ -33,6 +33,7 @@
     * int class_setdesc(class_t* c, char* desc);
   * Set the attributes of the class to a new array of attributes
     * int class_setattributes(class_t*, attribute_t** attributes);
+      * This function would need to be updated to use obj_t
   * Set the player stats of the class
     * int class_setstat(class_t* c, stat_t* stat);
   * Set the combat actions of the class
@@ -46,6 +47,7 @@
     * char* class_getdesc(class_t* c);
   * Get the list of attributes of the class
     * attribute_t** class_getattributes(class_t* c);
+      * This function would need to be updated to use obj_t
   * Get the statistics of the class
     * stat_t* class_getstat(class_t* c);
   * Get the list of combat actions for the class
