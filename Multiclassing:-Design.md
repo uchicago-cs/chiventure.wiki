@@ -12,10 +12,9 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 ## Critical TODO
 * Finish direct implementation of the multiclass function within the class module.
    * Combine the attributes of both class.
-     * Something for this is implemented, but I don't know if it works. It is also not a deepcopy.
+     * Something for this is implemented, but I don't know if it works. It is also not a deepcopy, which may or may not be relevant.
    * Combine the effects for the classes.
      * This will likely require creating a get_all function for effects_hash_t.
-     * Note: the playerclass group is considering deleting this field.
 * Update outside implementation
    * In class_item_restriction.c
 ## Less important TODO
