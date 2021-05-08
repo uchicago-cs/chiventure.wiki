@@ -11,8 +11,6 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 * only two classes can be combined with one function call, but, with repeated function calls, any number of classes can be combined.
 ## Critical TODO
 * Finish direct implementation of the multiclass function within the class module.
-   * Combine the attributes of both class.
-     * Something for this is implemented, but I don't know if it works. It is also not a deepcopy, which may or may not be relevant.
    * Combine the effects for the classes.
      * This will likely require creating a get_all function for effects_hash_t.
 * Update outside implementation
@@ -26,3 +24,6 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 ## Potential TODO (things that aren't necessarily problematic, but could be).
 * Make deepcopy of nodes in new tree and new skill inventories.
 * Check for failure in functions that can fail (and return results).
+* Combine the attributes of both class.
+  * Something for this is implemented, but I don't know if it works. It is also not a deepcopy, which may or may not be relevant.
+  * Because the attribute object is never actually used in chiventure code, the usability of the combination may depend on future implementation, and therefore be a task for the future.
