@@ -93,7 +93,7 @@ typedef struct class {
 Currently, we intend for the `combat`, `noncombat`, and `stats` fields to set the respective `player_combat_skills`, `player_noncombat_skills`, and `player_stats` fields when a class is selected. These fields within the player struct can then be modified/added to over the course of a game.
 
 To allow for `class_t` objects to fully serve this purpose, the player module will need to include
-* An updated player_set_class() function that also initializes the `player_combat_skills`, `player_noncombat_skills`, and `player_stats` fields. Current concerns involve a lack of functionality to create deep copies for these fields.
+* An updated `player_set_class()` function that also initializes the `player_combat_skills`, `player_noncombat_skills`, and `player_stats` fields. Current concerns involve a lack of functionality to create deep copies for these fields.
 
 ## Skilltrees
 (WIP, will be updated after discussion with skilltrees team)
