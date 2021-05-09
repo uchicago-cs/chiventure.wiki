@@ -2,7 +2,7 @@
 
 ### Battle 
 * Appropriate-level NPCs
- * 
+> * 
 * Flag NPSs for battle 
 * Looting dead bodies of NPCs [?]
 * Choice to battle, or NPC just attacks (option for hostile NPCs or NPCs available to battle)
