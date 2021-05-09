@@ -9,7 +9,7 @@ This document will outline how existing interfaces of Chiventure will be used to
  * [Dialogue Tree Implementation](#dialogue-tree-implementation)
  * [Proposed Changes to Dialogue Module](#proposed-changes-to-dialogue-Module)
  * [Integration of NPC Module](#integration-of-NPC-module)
- * [RPG-Battle Ideas](#rpg-battle-ideas)
+ * [NPC-Battle Integration](#npc-battle-integration)
  * [Task allocation between team-npc and team-rpg-npc](#task-allocation)
 
 
@@ -36,12 +36,21 @@ NPC struct should include:
 - string id
 - short description
 - long description
-- int health
+- player class
 - dialogue tree hash table
 - item hash table inventory
-- player class **(should clean this up because right now there are two)
-- npc-battle struct: moves, stats, maybe health, ai, hostility level (friendly, conditional friendly, hostile), and surrender level (ie the level of health at which the NPC will surrender the battle)
-- npc_mov struct: room npc is currently in, movement type (definite or indefinite)
+- will_fight (bool)
+- npc-battle struct: 
+  - health
+  - stats
+  - moves 
+  - ai
+  - hostility level (friendly, conditional friendly, hostile)
+  - surrender level (ie the level of health at which the NPC will surrender the battle)
+  - maybe: a range of levels that a player has to be to fight the NPC
+- npc_mov struct: 
+  - room npc is currently in
+  - movement type (definite or indefinite)
 
 Code mockup:
 ```C
@@ -50,10 +59,10 @@ typedef struct npc {
     char *npc_id;
     char *short_desc;
     char *long_desc;
-    int health;
     convo_t *dialogue;
     item_hash_t *inventory;
     class_t *class; 
+    npc_battle_t *npc_battle;
     npc_mov_t *movement;
 } npc_t;
 ```
@@ -162,8 +171,8 @@ Possible solution: Modify the CLI to offer two different "modes" - (1) normal mo
 - New ideas:
   - Implementing a set of passive skills or a “player_class_skill_tree” where alignment with a specific player class results in a set of passive skills then added to a player/npc general skill set.
 
-## RPG-Battle Ideas
-#### ideas provided by the rpg-battle team including Sophie Veys and Celia Anderson
+## NPC-Battle Integration
+#### Ideas provided by the rpg-battle team including Sophie Veys and Celia Anderson
 - Hostile NPCs that can engage in battle
 - Weapons and spells that NPCs can have and use
 - NPC battle related stats
@@ -177,6 +186,44 @@ Possible solution: Modify the CLI to offer two different "modes" - (1) normal mo
 - We can add battle related stats to the NPC struct directly. To avoid clutter, we can have an npc-battle struct including health, moves, stats, etc.
 - Then in the battle module, they can get rid of the npc_enemy struct because all of that information would already be stored in the npc struct. The set_enemies function could just take a list of NPCs and return a combatant struct. 
 - Finally, to address item drop post death, we were thinking that players should be presented with a list of items owned by the NPC they killed and should get to choose whether or not to add those to their items. We aren't totally sure how to implement this yet but will keep this in mind as a future step. 
+#### New structs and functions to integrate NPC and Battle
+- a new enum type, hostility, which specifies if an npc never fights (friendly), fights only when attacked (conditional_friendly), or attacks first (hostile)
+  - Note: we should maybe change this because no friendly npcs should have a battle struct; maybe change it to just hostile (attacks first) and not hostile (fights when provoked)?
+Code mockup:
+```C
+typedef enum hostility {
+    FRIENDLY = 0,
+    CONDITIONAL_FRIENDLY = 1,
+    HOSTILE = 2
+} hostility_t;
+```
+- an npc_battle struct with relevant information for battles:
+  - note: this should only be made for npcs that will fight (ie for whom will_fight = true). Npcs that never fight should have npc_battle be NULL instead of being a pointer to an npc_battle struct.
+  - should we add a range of levels that the npc will fight?
+```C
+typedef struct npc_battle {
+    int health;
+    stat_t *stats;
+    move_t *moves;
+    difficulty_t ai;
+    hostility_t hostility_level;
+    bool will_fight;
+    int surrender_level;
+} npc_battle_t;
+```
+- Basic functions for npc_battle struct: 
+  - npc_battle_init: initializes fields of a new npc_battle struct
+  - npc_battle_new: creates a pointer to a new npc_battle struct
+  - npc_battle_free: frees a pointer to an npc_battle struct
+- More advanced functions for npc_battle struct:
+  - npc_add_battle: adds a pointer to a battle_struct to an npc struct
+  - will_npc_fight: returns true if npc will fight, false otherwise
+  - get functions for different fields in npc_battle (get_npc_surrender_level, etc.)
+    - will talk with the battle team about which get functions would be the most helpful
+  - set functions for different fields in npc_battle (change_npc_hostility, etc.)
+    - again will talk with the battle team about which functions would be the most helpful, but should definitely include hostility_level, ai, and surrender_level
+#### Next steps
+See the RPC NPC Dependencies: Player class, Open world, Battle [wiki page](https://github.com/uchicago-cs/chiventure/wiki/RPG-NPC-Dependencies:-Player-class,-Open-world,-Battle) for details about our future plans for integrating NPC and Battle. 
 
 ## Task allocation between NPC teams (updated for Spring 2021)
 ### (Will be updated upon first meeting of NPC teams)
