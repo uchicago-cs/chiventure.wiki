@@ -23,7 +23,7 @@ _Medium Priority:_
 * Tying Player movement with **Action Management**
 * Modify weapons or items and have their graphics correlate with the given change **Custom Actions**
 * Item movement/animation **DSL/WDL**
-* Multiclassing, graphic showing base stats, graphic of what each class contains **RPG Player Class*
+* Multiclassing, graphic showing base stats, graphic of what each class contains **RPG Player Class**
 * Have graphics correlate to what the open world is (Adventure: Outside environment Indoor: In a building Battle: On/In Battle field/arena) **RPG Open World**
 
 
