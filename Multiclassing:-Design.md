@@ -16,6 +16,7 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 * Update documentation in README files.
 ## Less important TODO
 * Currently, component classes are held in a list, and an ht would work better.
+   * This may not actually be true, based on the current implementation in class_item_restriction.
 * Catch potential overflow in short and long description concatenation (of multiclasses with 6+ components);
 * Format shortdescs to have the word and in them, for proper grammar.
 * In case class_new fails, free memory allocated for subclass.
