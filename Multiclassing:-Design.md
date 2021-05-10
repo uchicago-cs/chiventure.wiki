@@ -14,11 +14,12 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
    * Combine the effects for the classes.
      * This will likely require creating a get_all function for effects_hash_t.
 * Update documentation in README files.
+* Create tests
 ## Less important TODO
 * Currently, component classes are held in a list, and an ht would work better.
    * This may not actually be true, based on the current implementation in class_item_restriction.
 * Catch potential overflow in short and long description concatenation (of multiclasses with 6+ components);
-* Format shortdescs to have the word and in them, for proper grammar.
+* Format shortdescs to have the word "and" in them, for proper grammar.
 * In case class_new fails, free memory allocated for subclass.
 * Add redundancy checks (if multiple classes can have the same skill or attribute).
 ## Potential TODO (things that aren't necessarily problematic, but could be).
