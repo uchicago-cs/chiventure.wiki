@@ -16,7 +16,7 @@ _Top Priority:_
 * Player Attack Graphic (Maybe something such as Pokemon Fight, Bag, Pokemon, Run graphic) **RPG Battle/Action Management**
 
 _Medium Priority:_
-* Player class (monk, knight, healer, ninja, etc.) with different skills/stats correlating to different looks based on class_t struct**RPG Player Class**
+* Player class (monk, knight, healer, ninja, etc.) with different skills/stats correlating to different looks based on class_t struct **RPG Player Class**
 * Player race (human, orc, elf, etc.) graphic **RPG Player Class**
 * Player stats, such as health, experience, speed, attack, mana, stamina, charisma, etc. graphic expressing these **RPG Player Class**
 * Player Skill trees (Look here for visual examples that RPG has https://github.com/uchicago-cs/chiventure/wiki/Components-of-Exemplary-Skill-Trees) **RPG Skill Tree**
