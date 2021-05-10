@@ -1,5 +1,5 @@
 # RPG Battle System Wishlist
-## Team Spring 2021: Matthew Chang, Sonny Lee, Elsa Athiley, Adin Ilfeld, and Laura Zielinksy
+## Team Spring 2021: Matthew Chang, Sonny Lee, Elsa Athiley, Adin Ilfeld, and Laura Zielinski
 
 As of our inheriting the RPG Battle System, this is the list of features that we would like to have implemented or considered at some point in the future, either for our iteration of this system or for future inheritors.
 
