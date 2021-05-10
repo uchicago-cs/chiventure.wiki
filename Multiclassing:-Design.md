@@ -13,8 +13,7 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 * Finish direct implementation of the multiclass function within the class module.
    * Combine the effects for the classes.
      * This will likely require creating a get_all function for effects_hash_t.
-* Update outside implementation
-   * In class_item_restriction.c
+* Update documentation in README files.
 ## Less important TODO
 * Currently, component classes are held in a list, and an ht would work better.
 * Catch potential overflow in short and long description concatenation (of multiclasses with 6+ components);
@@ -27,3 +26,5 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
 * Combine the attributes of both class.
   * Something for this is implemented, but I don't know if it works. It is also not a deepcopy, which may or may not be relevant.
   * Because the attribute object is never actually used in chiventure code, the usability of the combination may depend on future implementation, and therefore be a task for the future.
+## Continual TODO (things neccesary for maintenance)
+* Ensure that outside implementation of class features properly accessing class data in a way compatible with multiclassing.
