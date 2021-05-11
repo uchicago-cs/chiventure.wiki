@@ -1,0 +1,109 @@
+  * [Home](./Home)
+  * Action Management
+    * [End Conditions Design](./Action-Management%3A-End-Conditions-Design)
+    * [Inventory Item Prerequisites](./Action-Management%3A-Inventory-Item-Prerequisites)
+    * [Item Stacking Design](./Action-Management%3A-Item-Stacking-Design)
+    * [Player Integration Plan](./Action-Management%3A-Player-Integration-Plan)
+    * [Teleportation Effect Design](./Action-Management%3A-Teleportation-Effect-Design)
+  * [Avoiding soft locks in skill tree integration](./Avoiding-soft-locks-in-skill-tree-integration)
+  * [Battle Systems   Existing Code Review](./Battle-Systems---Existing-Code-Review)
+  * [Components of Exemplary Skill Trees](./Components-of-Exemplary-Skill-Trees)
+  * [Conditional Connections Between Rooms Design Plan](./Conditional-Connections-Between-Rooms-Design-Plan)
+  * [Current Integration of the WDL System in Chiventure](./Current-Integration-of-the-WDL-System-in-Chiventure)
+  * [Custom Actions Design Document](./Custom-Actions-Design-Document)
+  * [Custom Actions Existing Code Review](./Custom-Actions-Existing-Code-Review)
+  * Custom Scripts
+    * [Communication Notes and Dependencies](./Custom-Scripts%3A-Communication-Notes-and-Dependencies)
+  * DSL
+    * [DSL Grammar](./DSL%3A-DSL-Grammar)
+    * [User Stories](./DSL%3A-User-Stories)
+  * [Design Document for NPC Generation in Openworld](./Design-Document-for-NPC-Generation-in-Openworld)
+  * [Design document for integrating split screen graphics with chiventure](./Design-document-for-integrating-split-screen-graphics-with-chiventure)
+  * [Environment interactions based on skill characteristics](./Environment-interactions-based-on-skill-characteristics)
+  * [Feature Wishlist](./Feature-Wishlist)
+  * [Future Prospects of Incorporation of Quests into Existing RPG features](./Future-Prospects-of-Incorporation-of-Quests-into-Existing-RPG-features)
+  * Graphics
+    * [Design Plan](./Graphics%3A-Design-Plan)
+    * [Feature Wishlist (Spring 2021)](./Graphics%3A-Feature-Wishlist-(Spring-2021))
+    * [Installing and Building raylib on a VM](./Graphics%3A-Installing-and-Building-raylib-on-a-VM)
+    * [LibSDL Research](./Graphics%3A-LibSDL-Research)
+    * [Module Interactions](./Graphics%3A-Module-Interactions)
+    * [Working with Raylib and SSH](./Graphics%3A-Working-with-Raylib-and-SSH)
+    * [raylib](./Graphics%3A-raylib)
+  * [Integrating complex skill (combined, random, sequential, etc.) implementation into skill trees](./Integrating-complex-skill-(combined,-random,-sequential,-etc.)-implementation-into-skill-trees)
+  * [Integration of a Leveling System within Skilltrees Modules](./Integration-of-a-Leveling-System-within-Skilltrees-Modules)
+  * [Linking the Libzip and Json C to chiventure on CSIL machines](./Linking-the-Libzip-and-Json-C-to-chiventure-on-CSIL-machines)
+  * [Linking the Lua library to chiventure on CSIL machines](./Linking-the-Lua-library-to-chiventure-on-CSIL-machines)
+  * [Lua Scripting and WDL](./Lua-Scripting-and-WDL)
+  * Multiclassing
+    * [Design](./Multiclassing%3A-Design)
+  * [NPC Design and Planning](./NPC-Design-and-Planning)
+  * [NPC Player Interaction Design and Planning](./NPC-Player-Interaction-Design-and-Planning)
+  * [Open World Generation Module Design layout](./Open-World-Generation-Module-Design-layout)
+  * Open World
+    * [Deciding an integration approach](./Open-World%3A-Deciding-an-integration-approach)
+    * [Feature Wishlist](./Open-World%3A-Feature-Wishlist)
+    * [Potential connections to the rest of chiventure](./Open-World%3A-Potential-connections-to-the-rest-of-chiventure)
+    * [Source Document](./Open-World%3A-Source-Document)
+    * [World Generation Algorithm Plan](./Open-World%3A-World-Generation-Algorithm-Plan)
+  * Open world
+    * [Autogeneration and Game State](./Open-world%3A-Autogeneration-and-Game-State)
+    * [Designing approach for statically integrating openworld into chiventure](./Open-world%3A-Designing-approach-for-statically-integrating-openworld-into-chiventure)
+    * [Single Room Generation Module Design](./Open-world%3A-Single-Room-Generation-Module-Design)
+    * [User Stories](./Open-world%3A-User-Stories)
+  * Player Class
+    * [Class List](./Player-Class%3A-Class-List)
+    * [Dependencies](./Player-Class%3A-Dependencies)
+    * [Design](./Player-Class%3A-Design)
+    * [Example Stats and Abilities](./Player-Class%3A-Example-Stats-and-Abilities)
+    * [Requirements, User Stories, Dependencies](./Player-Class%3A-Requirements,-User-Stories,-Dependencies)
+  * [Player Interface Implementation Plan](./Player-Interface-Implementation-Plan)
+  * Player
+    * "Player" Implementation
+      * [Current Support & Integration with WDL](./Player%3A-"Player"-Implementation%3A-Current-Support-&-Integration-with-WDL)
+  * [Possible uses of custom scripts to make changes in the game state.](./Possible-uses-of-custom-scripts-to-make-changes-in-the-game-state.)
+  * [Possible uses of custom scripts to make changes in the game state](./Possible-uses-of-custom-scripts-to-make-changes-in-the-game-state)
+  * [Potential Skill Tree Integration with existing WDL](./Potential-Skill-Tree-Integration-with-existing-WDL)
+  * [Preliminary Design Ideas for Incorporation of Custom Scripts with Current Source Code](./Preliminary-Design-Ideas-for-Incorporation-of-Custom-Scripts-with-Current-Source-Code)
+  * [Quest API Design Document](./Quest-API-Design-Document)
+  * [RPG Battle System Wishlist](./RPG-Battle-System-Wishlist)
+  * [RPG Battle Systems | Text Based Combat in Other Games](./RPG-Battle-Systems-|-Text-Based-Combat-in-Other-Games)
+  * [RPG Battle Systems | User Stories](./RPG-Battle-Systems-|-User-Stories)
+  * RPG Battle Systems
+    * [Design Document](./RPG-Battle-Systems%3A-Design-Document)
+  * [RPG Collaboration](./RPG-Collaboration)
+  * RPG NPC Dependencies
+    * [Player class, Open world, Battle](./RPG-NPC-Dependencies%3A-Player-class,-Open-world,-Battle)
+  * RPG NPC Planning Document
+    * [Establishing Dependencies.](./RPG-NPC-Planning-Document%3A-Establishing-Dependencies.)
+  * RPG NPC
+    * [Implementation of Custom Scripts into RPG NPC Features](./RPG-NPC%3A-Implementation-of-Custom-Scripts-into-RPG-NPC-Features)
+    * Independent Feature
+      * [NPC Movement Design Document](./RPG-NPC%3A-Independent-Feature%3A-NPC-Movement-Design-Document)
+      * [Quests Design Document](./RPG-NPC%3A-Independent-Feature%3A-Quests-Design-Document)
+  * [RPG Stats Requirements Doc Draft 1](./RPG-Stats-Requirements-Doc-Draft-1)
+  * RPG Stats
+    * [Fitting Initial Stat Ideas into Current Code Implementation   Code Design](./RPG-Stats%3A-Fitting-Initial-Stat-Ideas-into-Current-Code-Implementation---Code-Design)
+  * RPG stats implementation
+    * [Current stats struct design](./RPG-stats-implementation%3A-Current-stats-struct-design)
+  * [Research on Passing Structs via Lua AND C](./Research-on-Passing-Structs-via-Lua-AND-C)
+  * [Research on game balancing in regards to skill trees](./Research-on-game-balancing-in-regards-to-skill-trees)
+  * [Research on skill tree support in modern day game engines](./Research-on-skill-tree-support-in-modern-day-game-engines)
+  * [Research on the C API in Lua](./Research-on-the-C-API-in-Lua)
+  * Skill Trees
+    * [Design Document and Interface Guide](./Skill-Trees%3A-Design-Document-and-Interface-Guide)
+  * [Skill tree design ideas in connection to other features](./Skill-tree-design-ideas-in-connection-to-other-features)
+  * [SkillTree Wiki Summary](./SkillTree-Wiki-Summary)
+  * [Skilltree "effect" implementation and roadmap](./Skilltree-"effect"-implementation-and-roadmap)
+  * [Sound Module Design Document](./Sound-Module-Design-Document)
+  * Sound
+    * [Research Implementation and User Stories](./Sound%3A-Research-Implementation-and-User-Stories)
+  * [Summary of md doc file for skilltrees](./Summary-of-md-doc-file-for-skilltrees)
+  * [Version 2.0 of Quests Struct to Include Trees](./Version-2.0-of-Quests-Struct-to-Include-Trees)
+  * WDL
+    * [Comparing options for parsers for JSON files](./WDL%3A-Comparing-options-for-parsers-for-JSON-files)
+    * [Looking into options to store JSON objects](./WDL%3A-Looking-into-options-to-store-JSON-objects)
+  * [What WDL   will look like](./What-WDL---will-look-like)
+
+
+[//]: # (generated by https://www.npmjs.com/package/github-wiki-sidebar)
