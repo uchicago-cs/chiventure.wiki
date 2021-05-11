@@ -207,7 +207,6 @@ typedef struct npc_battle {
     move_t *moves;
     difficulty_t ai;
     hostility_t hostility_level;
-    bool will_fight;
     int surrender_level;
 } npc_battle_t;
 ```
