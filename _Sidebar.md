@@ -5,13 +5,11 @@
     * [Item Stacking Design](./Action-Management%3A-Item-Stacking-Design)
     * [Player Integration Plan](./Action-Management%3A-Player-Integration-Plan)
     * [Teleportation Effect Design](./Action-Management%3A-Teleportation-Effect-Design)
-  * [Avoiding soft locks in skill tree integration](./Avoiding-soft-locks-in-skill-tree-integration)
-  * [Battle Systems   Existing Code Review](./Battle-Systems---Existing-Code-Review)
-  * [Components of Exemplary Skill Trees](./Components-of-Exemplary-Skill-Trees)
-  * [Conditional Connections Between Rooms Design Plan](./Conditional-Connections-Between-Rooms-Design-Plan)
-  * [Current Integration of the WDL System in Chiventure](./Current-Integration-of-the-WDL-System-in-Chiventure)
-  * [Custom Actions Design Document](./Custom-Actions-Design-Document)
-  * [Custom Actions Existing Code Review](./Custom-Actions-Existing-Code-Review)
+  * Battles
+    * [Existing Code Review](./Battles%3A-Existing-Code-Review)
+  * Custom Actions
+    * [Design Document](./Custom-Actions%3A-Design-Document)
+    * [Existing Code Review](./Custom-Actions%3A-Existing-Code-Review)
   * Custom Scripts
     * [Communication Notes and Dependencies](./Custom-Scripts%3A-Communication-Notes-and-Dependencies)
   * DSL
@@ -90,7 +88,11 @@
   * [Research on game balancing in regards to skill trees](./Research-on-game-balancing-in-regards-to-skill-trees)
   * [Research on skill tree support in modern day game engines](./Research-on-skill-tree-support-in-modern-day-game-engines)
   * [Research on the C API in Lua](./Research-on-the-C-API-in-Lua)
+  * Rooms
+    * [Conditional Connections Between Rooms Design Plan](./Rooms%3A-Conditional-Connections-Between-Rooms-Design-Plan)
   * Skill Trees
+    * [Avoiding soft locks in skill tree integration](./Skill-Trees%3A-Avoiding-soft-locks-in-skill-tree-integration)
+    * [Components of Exemplary Skill Trees](./Skill-Trees%3A-Components-of-Exemplary-Skill-Trees)
     * [Design Document and Interface Guide](./Skill-Trees%3A-Design-Document-and-Interface-Guide)
   * [Skill tree design ideas in connection to other features](./Skill-tree-design-ideas-in-connection-to-other-features)
   * [SkillTree Wiki Summary](./SkillTree-Wiki-Summary)
@@ -102,6 +104,7 @@
   * [Version 2.0 of Quests Struct to Include Trees](./Version-2.0-of-Quests-Struct-to-Include-Trees)
   * WDL
     * [Comparing options for parsers for JSON files](./WDL%3A-Comparing-options-for-parsers-for-JSON-files)
+    * [Current Integration in Chiventure](./WDL%3A-Current-Integration-in-Chiventure)
     * [Looking into options to store JSON objects](./WDL%3A-Looking-into-options-to-store-JSON-objects)
   * [What WDL   will look like](./What-WDL---will-look-like)
 
