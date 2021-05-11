@@ -154,3 +154,16 @@ The goal of this dual-object approach is to front-load most of the heavy work at
 
 For more information click [here](https://github.com/uchicago-cs/chiventure/wiki/Skill-Trees:-Design-Document-and-Interface-Guide)
 </details>
+
+<details>
+<summary>Implementation of effect.c and effect.h</summary>
+
+Effect.c and effect.h describe the way in which skills actually have an impact on the game.  
+
+v1 - Created a design that has atomic skill types and started implementation of basic methods- most methods are not implemented.
+
+Further information is in this link [here](https://github.com/uchicago-cs/chiventure/wiki/Skilltree-%22effect%22-implementation-and-roadmap)
+
+</details>
+
+
