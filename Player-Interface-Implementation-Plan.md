@@ -96,7 +96,6 @@ To allow for `class_t` objects to fully serve this purpose, the player module wi
 * An updated `player_set_class()` function that also initializes the `player_combat_skills`, `player_noncombat_skills`, and `player_stats` fields. Current concerns involve a lack of functionality to create deep copies for these fields.
 
 ## Skilltrees
-(WIP, will be updated after discussion with skilltrees team)
 We currently predict that basic getter/setter functions to access player skills will be required. These functions may be:
 * `player_add_combat_skill()` and `player_add_noncombat_skill()` to add a given skill to the player's `player_combat_skills` or `player_noncombat_skills` skill inventories
 * `player_remove_combat_skill()` and `player_remove_noncombat_skill()` to remove given skill from either respective field
