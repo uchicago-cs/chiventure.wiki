@@ -72,19 +72,22 @@
   * [Skill Trees: Research on game balancing in regards to skill trees](./Skill-Trees:-Research-on-game-balancing-in-regards-to-skill-trees)
   * [Skill Trees: Research on skill tree support in modern day game engines](./Skill-Trees:-Research-on-skill-tree-support-in-modern-day-game-engines)
   * [Skill Trees: SkillTree Wiki Summary](./Skill-Trees:-SkillTree-Wiki-Summary)
-  * [Skill Trees: Skilltree "effect" implementation and roadmap](./Skill-Trees:-Skilltree-"effect"-implementation-and-roadmap)
-  * [Skill Trees: Summary of md doc file for skilltrees](./Skill-Trees:-Summary-of-md-doc-file-for-skilltrees)
-  * [Skill Trees: design ideas in connection to other features](./Skill-Trees:-design-ideas-in-connection-to-other-features)
-  * [Sound: Research Implementation and User Stories](./Sound:-Research-Implementation-and-User-Stories)
-  * [Sound: Sound Module Design Document](./Sound:-Sound-Module-Design-Document)
-  * [Stats: Fitting Initial Stat Ideas into Current Code Implementation   Code Design](./Stats:-Fitting-Initial-Stat-Ideas-into-Current-Code-Implementation---Code-Design)
-  * [Stats: RPG stats implementation   Current stats struct design](./Stats:-RPG-stats-implementation---Current-stats-struct-design)
-  * [Stats: Requirements Doc Draft 1](./Stats:-Requirements-Doc-Draft-1)
-  * [WDL: Lua Scripting and WDL](./WDL:-Lua-Scripting-and-WDL)
+  * Skill Trees
+    * [Skilltree "effect" implementation and roadmap](./Skill-Trees%3A%3A-Skilltree-"effect"-implementation-and-roadmap)
+    * [Summary of md doc file for skilltrees](./Skill-Trees%3A%3A-Summary-of-md-doc-file-for-skilltrees)
+    * [design ideas in connection to other features](./Skill-Trees%3A%3A-design-ideas-in-connection-to-other-features)
+  * Sound
+    * [Research Implementation and User Stories](./Sound%3A%3A-Research-Implementation-and-User-Stories)
+    * [Sound Module Design Document](./Sound%3A%3A-Sound-Module-Design-Document)
+  * Stats
+    * [Fitting Initial Stat Ideas into Current Code Implementation   Code Design](./Stats%3A%3A-Fitting-Initial-Stat-Ideas-into-Current-Code-Implementation---Code-Design)
+    * [RPG stats implementation: Current stats struct design](./Stats%3A%3A-RPG-stats-implementation:-Current-stats-struct-design)
+    * [Requirements Doc Draft 1](./Stats%3A%3A-Requirements-Doc-Draft-1)
   * WDL
     * [Comparing options for parsers for JSON files](./WDL%3A%3A-Comparing-options-for-parsers-for-JSON-files)
     * [Current Integration in Chiventure](./WDL%3A%3A-Current-Integration-in-Chiventure)
     * [Looking into options to store JSON objects](./WDL%3A%3A-Looking-into-options-to-store-JSON-objects)
+    * [Lua Scripting and WDL](./WDL%3A%3A-Lua-Scripting-and-WDL)
     * [What WDL will look like](./WDL%3A%3A-What-WDL-will-look-like)
 
 
