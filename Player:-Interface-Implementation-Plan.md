@@ -115,6 +115,9 @@ The player's stats may need to be updated for a variety of reasons during a game
 * `player_add_stat` to add a new stat to the player (calling in `add_stat` in `stats.c`)
 * Similar functions for adding effects to stats (will be implemented once stat functionality exists)
 
+## Battles
+After discussion with the battles team, they mentioned that the player struct should include a `player_moves` field to store any moves that they player may make during a battle. Existing functionality for battles represents players in combat through `combatant_t` structs. The only extra functions that the player interface would need to provide to facilitate the creation of an associated `combatant_t` struct would be:
+* `player_get_moves` and `player_set_moves` to retrieve and set the moves that a player uses as a combatant during battle
 
 
 
