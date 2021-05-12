@@ -32,6 +32,8 @@
   * NPC
     * [Design Document for NPC Generation in Openworld](./NPC%3A-Design-Document-for-NPC-Generation-in-Openworld)
     * [Design and Planning](./NPC%3A-Design-and-Planning)
+    * [Implementation of Custom Scripts into RPG NPC Features](./NPC%3A-Implementation-of-Custom-Scripts-into-RPG-NPC-Features)
+    * [Independent Feature   NPC Movement Design Document](./NPC%3A-Independent-Feature---NPC-Movement-Design-Document)
     * [Player Interaction Design and Planning](./NPC%3A-Player-Interaction-Design-and-Planning)
   * Open World
     * [Autogeneration and Game State](./Open-World%3A-Autogeneration-and-Game-State)
@@ -59,7 +61,9 @@
   * [Preliminary Design Ideas for Incorporation of Custom Scripts with Current Source Code](./Preliminary-Design-Ideas-for-Incorporation-of-Custom-Scripts-with-Current-Source-Code)
   * [Quest API Design Document](./Quest-API-Design-Document)
   * Quests
+    * [Design Document](./Quests%3A-Design-Document)
     * [Future Prospects of Incorporation of Quests into Existing RPG features](./Quests%3A-Future-Prospects-of-Incorporation-of-Quests-into-Existing-RPG-features)
+    * [Version 2.0 of Quests Struct to Include Trees](./Quests%3A-Version-2.0-of-Quests-Struct-to-Include-Trees)
   * [RPG Battle System Wishlist](./RPG-Battle-System-Wishlist)
   * [RPG Battle Systems | Text Based Combat in Other Games](./RPG-Battle-Systems-|-Text-Based-Combat-in-Other-Games)
   * [RPG Battle Systems | User Stories](./RPG-Battle-Systems-|-User-Stories)
@@ -70,19 +74,7 @@
     * [Player class, Open world, Battle](./RPG-NPC-Dependencies%3A-Player-class,-Open-world,-Battle)
   * RPG NPC Planning Document
     * [Establishing Dependencies.](./RPG-NPC-Planning-Document%3A-Establishing-Dependencies.)
-  * RPG NPC
-    * [Implementation of Custom Scripts into RPG NPC Features](./RPG-NPC%3A-Implementation-of-Custom-Scripts-into-RPG-NPC-Features)
-    * Independent Feature
-      * [NPC Movement Design Document](./RPG-NPC%3A-Independent-Feature%3A-NPC-Movement-Design-Document)
-      * [Quests Design Document](./RPG-NPC%3A-Independent-Feature%3A-Quests-Design-Document)
-  * [RPG Stats Requirements Doc Draft 1](./RPG-Stats-Requirements-Doc-Draft-1)
-  * RPG Stats
-    * [Fitting Initial Stat Ideas into Current Code Implementation   Code Design](./RPG-Stats%3A-Fitting-Initial-Stat-Ideas-into-Current-Code-Implementation---Code-Design)
-  * RPG stats implementation
-    * [Current stats struct design](./RPG-stats-implementation%3A-Current-stats-struct-design)
   * [Research on Passing Structs via Lua AND C](./Research-on-Passing-Structs-via-Lua-AND-C)
-  * [Research on game balancing in regards to skill trees](./Research-on-game-balancing-in-regards-to-skill-trees)
-  * [Research on skill tree support in modern day game engines](./Research-on-skill-tree-support-in-modern-day-game-engines)
   * [Research on the C API in Lua](./Research-on-the-C-API-in-Lua)
   * Rooms
     * [Conditional Connections Between Rooms Design Plan](./Rooms%3A-Conditional-Connections-Between-Rooms-Design-Plan)
@@ -93,20 +85,25 @@
     * [Environment interactions based on skill characteristics](./Skill-Trees%3A-Environment-interactions-based-on-skill-characteristics)
     * [Integrating complex skill (combined, random, sequential, etc.) implementation into skill trees](./Skill-Trees%3A-Integrating-complex-skill-(combined,-random,-sequential,-etc.)-implementation-into-skill-trees)
     * [Integration of a Leveling System within Skilltrees Modules](./Skill-Trees%3A-Integration-of-a-Leveling-System-within-Skilltrees-Modules)
-  * [Skill tree design ideas in connection to other features](./Skill-tree-design-ideas-in-connection-to-other-features)
-  * [SkillTree Wiki Summary](./SkillTree-Wiki-Summary)
-  * [Skilltree "effect" implementation and roadmap](./Skilltree-"effect"-implementation-and-roadmap)
-  * [Sound Module Design Document](./Sound-Module-Design-Document)
+    * [Research on game balancing in regards to skill trees](./Skill-Trees%3A-Research-on-game-balancing-in-regards-to-skill-trees)
+    * [Research on skill tree support in modern day game engines](./Skill-Trees%3A-Research-on-skill-tree-support-in-modern-day-game-engines)
+    * [SkillTree Wiki Summary](./Skill-Trees%3A-SkillTree-Wiki-Summary)
+    * [Skilltree "effect" implementation and roadmap](./Skill-Trees%3A-Skilltree-"effect"-implementation-and-roadmap)
+    * [Summary of md doc file for skilltrees](./Skill-Trees%3A-Summary-of-md-doc-file-for-skilltrees)
+    * [design ideas in connection to other features](./Skill-Trees%3A-design-ideas-in-connection-to-other-features)
   * Sound
     * [Research Implementation and User Stories](./Sound%3A-Research-Implementation-and-User-Stories)
-  * [Summary of md doc file for skilltrees](./Summary-of-md-doc-file-for-skilltrees)
-  * [Version 2.0 of Quests Struct to Include Trees](./Version-2.0-of-Quests-Struct-to-Include-Trees)
+    * [Sound Module Design Document](./Sound%3A-Sound-Module-Design-Document)
+  * Stats
+    * [Fitting Initial Stat Ideas into Current Code Implementation   Code Design](./Stats%3A-Fitting-Initial-Stat-Ideas-into-Current-Code-Implementation---Code-Design)
+    * [RPG stats implementation   Current stats struct design](./Stats%3A-RPG-stats-implementation---Current-stats-struct-design)
+    * [Requirements Doc Draft 1](./Stats%3A-Requirements-Doc-Draft-1)
   * WDL
     * [Comparing options for parsers for JSON files](./WDL%3A-Comparing-options-for-parsers-for-JSON-files)
     * [Current Integration in Chiventure](./WDL%3A-Current-Integration-in-Chiventure)
     * [Looking into options to store JSON objects](./WDL%3A-Looking-into-options-to-store-JSON-objects)
     * [Lua Scripting and WDL](./WDL%3A-Lua-Scripting-and-WDL)
-  * [What WDL   will look like](./What-WDL---will-look-like)
+    * [What WDL will look like](./WDL%3A-What-WDL-will-look-like)
 
 
 [//]: # (generated by https://www.npmjs.com/package/github-wiki-sidebar)
