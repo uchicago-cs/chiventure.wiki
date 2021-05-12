@@ -27,35 +27,32 @@
     * [raylib](./Graphics%3A-raylib)
   * [Linking the Libzip and Json C to chiventure on CSIL machines](./Linking-the-Libzip-and-Json-C-to-chiventure-on-CSIL-machines)
   * [Linking the Lua library to chiventure on CSIL machines](./Linking-the-Lua-library-to-chiventure-on-CSIL-machines)
-  * [Lua Scripting and WDL](./Lua-Scripting-and-WDL)
   * Multiclassing
     * [Design](./Multiclassing%3A-Design)
-  * [NPC Design and Planning](./NPC-Design-and-Planning)
-  * [NPC Player Interaction Design and Planning](./NPC-Player-Interaction-Design-and-Planning)
   * NPC
     * [Design Document for NPC Generation in Openworld](./NPC%3A-Design-Document-for-NPC-Generation-in-Openworld)
-  * [Open World Generation Module Design layout](./Open-World-Generation-Module-Design-layout)
+    * [Design and Planning](./NPC%3A-Design-and-Planning)
+    * [Player Interaction Design and Planning](./NPC%3A-Player-Interaction-Design-and-Planning)
   * Open World
+    * [Autogeneration and Game State](./Open-World%3A-Autogeneration-and-Game-State)
     * [Deciding an integration approach](./Open-World%3A-Deciding-an-integration-approach)
+    * [Designing approach for statically integrating openworld into chiventure](./Open-World%3A-Designing-approach-for-statically-integrating-openworld-into-chiventure)
     * [Feature Wishlist](./Open-World%3A-Feature-Wishlist)
+    * [Open World Generation Module Design layout](./Open-World%3A-Open-World-Generation-Module-Design-layout)
     * [Potential connections to the rest of chiventure](./Open-World%3A-Potential-connections-to-the-rest-of-chiventure)
+    * [Single Room Generation Module Design](./Open-World%3A-Single-Room-Generation-Module-Design)
     * [Source Document](./Open-World%3A-Source-Document)
+    * [User Stories](./Open-World%3A-User-Stories)
     * [World Generation Algorithm Plan](./Open-World%3A-World-Generation-Algorithm-Plan)
-  * Open world
-    * [Autogeneration and Game State](./Open-world%3A-Autogeneration-and-Game-State)
-    * [Designing approach for statically integrating openworld into chiventure](./Open-world%3A-Designing-approach-for-statically-integrating-openworld-into-chiventure)
-    * [Single Room Generation Module Design](./Open-world%3A-Single-Room-Generation-Module-Design)
-    * [User Stories](./Open-world%3A-User-Stories)
   * Player Class
     * [Class List](./Player-Class%3A-Class-List)
     * [Dependencies](./Player-Class%3A-Dependencies)
     * [Design](./Player-Class%3A-Design)
     * [Example Stats and Abilities](./Player-Class%3A-Example-Stats-and-Abilities)
     * [Requirements, User Stories, Dependencies](./Player-Class%3A-Requirements,-User-Stories,-Dependencies)
-  * [Player Interface Implementation Plan](./Player-Interface-Implementation-Plan)
   * Player
-    * "Player" Implementation
-      * [Current Support & Integration with WDL](./Player%3A-"Player"-Implementation%3A-Current-Support-&-Integration-with-WDL)
+    * ["Player" Implementation   Current Support & Integration with WDL](./Player%3A-"Player"-Implementation---Current-Support-&-Integration-with-WDL)
+    * [Interface Implementation Plan](./Player%3A-Interface-Implementation-Plan)
   * [Possible uses of custom scripts to make changes in the game state.](./Possible-uses-of-custom-scripts-to-make-changes-in-the-game-state.)
   * [Possible uses of custom scripts to make changes in the game state](./Possible-uses-of-custom-scripts-to-make-changes-in-the-game-state)
   * [Potential Skill Tree Integration with existing WDL](./Potential-Skill-Tree-Integration-with-existing-WDL)
@@ -108,6 +105,7 @@
     * [Comparing options for parsers for JSON files](./WDL%3A-Comparing-options-for-parsers-for-JSON-files)
     * [Current Integration in Chiventure](./WDL%3A-Current-Integration-in-Chiventure)
     * [Looking into options to store JSON objects](./WDL%3A-Looking-into-options-to-store-JSON-objects)
+    * [Lua Scripting and WDL](./WDL%3A-Lua-Scripting-and-WDL)
   * [What WDL   will look like](./What-WDL---will-look-like)
 
 
