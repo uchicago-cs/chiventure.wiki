@@ -16,7 +16,7 @@
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
   * Custom Scripts
     * [Communication Notes and Dependencies](./Custom-Scripts-~-Communication-Notes-and-Dependencies)
-    * [Possible uses to make changes in the game state](./Custom-Scripts-~-Possible-uses-to-make-changes-in-the-game-state)
+    * [Possible uses to make changes in the game state.](./Custom-Scripts-~-Possible-uses-to-make-changes-in-the-game-state.)
     * [Preliminary Design Ideas for Incorporation with Current Source Code](./Custom-Scripts-~-Preliminary-Design-Ideas-for-Incorporation-with-Current-Source-Code)
   * DSL
     * [DSL Grammar](./DSL-~-DSL-Grammar)
@@ -32,8 +32,10 @@
     * [Working with Raylib and SSH](./Graphics-~-Working-with-Raylib-and-SSH)
     * [raylib](./Graphics-~-raylib)
   * [Linking the Libzip and Json C to chiventure on CSIL machines](./Linking-the-Libzip-and-Json-C-to-chiventure-on-CSIL-machines)
-  * [Linking the Lua library to chiventure on CSIL machines](./Linking-the-Lua-library-to-chiventure-on-CSIL-machines)
-  * [Multiclassing: Design](./Multiclassing:-Design)
+  * Lua
+    * [Linking the Lua library to chiventure on CSIL machines](./Lua-~-Linking-the-Lua-library-to-chiventure-on-CSIL-machines)
+    * [Research on Passing Structs via Lua AND C](./Lua-~-Research-on-Passing-Structs-via-Lua-AND-C)
+    * [Research on the C API in Lua](./Lua-~-Research-on-the-C-API-in-Lua)
   * NPC
     * [Dependencies: Player class, Open world, Battle](./NPC-~-Dependencies:-Player-class,-Open-world,-Battle)
     * [Design Document for NPC Generation in Openworld](./NPC-~-Design-Document-for-NPC-Generation-in-Openworld)
@@ -58,19 +60,17 @@
     * [Dependencies](./Player-Class-~-Dependencies)
     * [Design](./Player-Class-~-Design)
     * [Example Stats and Abilities](./Player-Class-~-Example-Stats-and-Abilities)
+    * [Multiclassing: Design](./Player-Class-~-Multiclassing:-Design)
     * [Requirements, User Stories, Dependencies](./Player-Class-~-Requirements,-User-Stories,-Dependencies)
   * Player
     * [Current Support & Integration with WDL](./Player-~-Current-Support-&-Integration-with-WDL)
     * [Interface Implementation Plan](./Player-~-Interface-Implementation-Plan)
-  * [Possible uses of custom scripts to make changes in the game state.](./Possible-uses-of-custom-scripts-to-make-changes-in-the-game-state.)
   * Quests
     * [API Design Document](./Quests-~-API-Design-Document)
     * [Design Document](./Quests-~-Design-Document)
     * [Future Prospects of Incorporation of Quests into Existing RPG features](./Quests-~-Future-Prospects-of-Incorporation-of-Quests-into-Existing-RPG-features)
     * [Version 2.0 of Quests Struct to Include Trees](./Quests-~-Version-2.0-of-Quests-Struct-to-Include-Trees)
   * [RPG Collaboration](./RPG-Collaboration)
-  * [Research on Passing Structs via Lua AND C](./Research-on-Passing-Structs-via-Lua-AND-C)
-  * [Research on the C API in Lua](./Research-on-the-C-API-in-Lua)
   * Rooms
     * [Conditional Connections Between Rooms Design Plan](./Rooms-~-Conditional-Connections-Between-Rooms-Design-Plan)
   * Skill Trees
