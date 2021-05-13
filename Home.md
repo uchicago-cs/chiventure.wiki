@@ -4,7 +4,7 @@ Welcome to the chiventure wiki!
 
 ## Sidebar
 
-The wiki sidebar was generated using [github-wiki-sidebar](https://github.com/adriantanasa/github-wiki-sidebar). ___The sidebar does not update automatically when new wiki pages are added, or titles are changed.___ After adding a new wiki page or editing a title, please update the sidebar using the following steps.
+The wiki sidebar was generated using [github-wiki-sidebar](https://github.com/adriantanasa/github-wiki-sidebar). ___The sidebar does not update automatically when new wiki pages are added, or titles are changed.___ After adding a new wiki page or editing a title, please update the sidebar using the following steps. (If this isn't your first time using github-wiki-sidebar, skip to step 4.)
 
 ### To update the sidebar:
 
