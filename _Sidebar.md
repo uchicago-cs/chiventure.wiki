@@ -16,6 +16,8 @@
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
   * Custom Scripts
     * [Communication Notes and Dependencies](./Custom-Scripts-~-Communication-Notes-and-Dependencies)
+    * [Possible uses to make changes in the game state](./Custom-Scripts-~-Possible-uses-to-make-changes-in-the-game-state)
+    * [Preliminary Design Ideas for Incorporation with Current Source Code](./Custom-Scripts-~-Preliminary-Design-Ideas-for-Incorporation-with-Current-Source-Code)
   * DSL
     * [DSL Grammar](./DSL-~-DSL-Grammar)
     * [User Stories](./DSL-~-User-Stories)
@@ -50,17 +52,16 @@
   * [Open World: Source Document](./Open-World:-Source-Document)
   * [Open World: User Stories](./Open-World:-User-Stories)
   * [Open World: World Generation Algorithm Plan](./Open-World:-World-Generation-Algorithm-Plan)
-  * [Player Class: Class List](./Player-Class:-Class-List)
-  * [Player Class: Dependencies](./Player-Class:-Dependencies)
-  * [Player Class: Design](./Player-Class:-Design)
-  * [Player Class: Example Stats and Abilities](./Player-Class:-Example-Stats-and-Abilities)
-  * [Player Class: Requirements, User Stories, Dependencies](./Player-Class:-Requirements,-User-Stories,-Dependencies)
-  * [Player: "Player" Implementation   Current Support & Integration with WDL](./Player:-"Player"-Implementation---Current-Support-&-Integration-with-WDL)
-  * [Player: Interface Implementation Plan](./Player:-Interface-Implementation-Plan)
+  * Player Class
+    * [Class List](./Player-Class-~-Class-List)
+    * [Dependencies](./Player-Class-~-Dependencies)
+    * [Design](./Player-Class-~-Design)
+    * [Example Stats and Abilities](./Player-Class-~-Example-Stats-and-Abilities)
+    * [Requirements, User Stories, Dependencies](./Player-Class-~-Requirements,-User-Stories,-Dependencies)
+  * Player
+    * [Current Support & Integration with WDL](./Player-~-Current-Support-&-Integration-with-WDL)
+    * [Interface Implementation Plan](./Player-~-Interface-Implementation-Plan)
   * [Possible uses of custom scripts to make changes in the game state.](./Possible-uses-of-custom-scripts-to-make-changes-in-the-game-state.)
-  * [Possible uses of custom scripts to make changes in the game state](./Possible-uses-of-custom-scripts-to-make-changes-in-the-game-state)
-  * [Potential Skill Tree Integration with existing WDL](./Potential-Skill-Tree-Integration-with-existing-WDL)
-  * [Preliminary Design Ideas for Incorporation of Custom Scripts with Current Source Code](./Preliminary-Design-Ideas-for-Incorporation-of-Custom-Scripts-with-Current-Source-Code)
   * Quests
     * [API Design Document](./Quests-~-API-Design-Document)
     * [Design Document](./Quests-~-Design-Document)
@@ -78,6 +79,7 @@
     * [Environment interactions based on skill characteristics](./Skill-Trees-~-Environment-interactions-based-on-skill-characteristics)
     * [Integrating complex skill (combined, random, sequential, etc.) implementation](./Skill-Trees-~-Integrating-complex-skill-(combined,-random,-sequential,-etc.)-implementation)
     * [Integration of a Leveling System](./Skill-Trees-~-Integration-of-a-Leveling-System)
+    * [Potential Integration with existing WDL](./Skill-Trees-~-Potential-Integration-with-existing-WDL)
     * [Research on game balancing in regards to skill trees](./Skill-Trees-~-Research-on-game-balancing-in-regards-to-skill-trees)
     * [Research on skill tree support in modern day game engines](./Skill-Trees-~-Research-on-skill-tree-support-in-modern-day-game-engines)
     * [SkillTree Wiki Summary](./Skill-Trees-~-SkillTree-Wiki-Summary)
