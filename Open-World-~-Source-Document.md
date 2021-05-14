@@ -54,9 +54,10 @@ Now that we know what a roomspec_t is, we can take a look at the speclist_t stru
 
 Now, you're problably wondering. What is the purpose of the gencontext_t? The gencontext_t holds the speclist_t. That way when we pass a gencontext to the autogenerate module, it can access the speclist_t as well. The gencontext also holds additional info for generation. 
 
+
 Level-oriented generation, which picks and generates rooms only of the appropriate (to the player) difficulty level, needs two additional specialized structs.
 
-First, we have room_level_t, which hardcodes the association between a specific room_name and an integer difficulty_level. The struct is string hashable (using room_name's) to allow rapid querying by the the autogeneration algorithm (multi_room_level_generate).
+First, we have room_level_t, which hardcodes the association between a room (by its unique room_name) and an integer difficulty_level. The struct is string hashable (using room_name's) to allow rapid querying by the the autogeneration algorithm (multi_room_level_generate).
 
 The difficulty_level integer is not to be confused with the player_level integer that is defined in the player_t struct. While player_level is a measure of player stats/strength, difficulty_level gauges the strength of player obstacles like challenging rooms, hostile NPCs etc. We use difficulty_level information for level-oriented generation. Since there is no reason to assume that the two level types are equivalent, we created a new struct called difficulty_level_scale_t in order to hardcode mappings from player_level to difficulty_level.
 
