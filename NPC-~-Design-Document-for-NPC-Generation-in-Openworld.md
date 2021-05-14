@@ -34,6 +34,4 @@ The NPC module is not yet integrated into chiventure and is still under developm
 
 Moreover, the `npcs_in_room` struct needs to be further integrated into the room struct to hold a list of NPCs in the room. There is also an issue with room-to-room movement in cases where two rooms do not have the same `room_tag`, so that needs to be addressed before NPC movement can be implemented in openworld.
 
-Additionally, after discussing with the NPC teams, we found [insert findings].
-
 Given all this, we decided to postpone these considerations to a future sprint when the NPC module has been updated for chiventure and openworld integrations.
