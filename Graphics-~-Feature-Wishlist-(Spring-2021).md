@@ -6,8 +6,12 @@ This wiki page will go over what graphics needs that have been added to chiventu
 ##  What We Want:
 
 _Top Priority:_
-* Game Items (table, stick, wand, apple) **Action Management**
-* Inventory Graphic showing Players/NPC items **Action Management/NPC**
+* Game Items 
+  _Example: table, stick, wand, apple_ 
+    **TEAM: Action Management**
+* Inventory Graphic showing Players/NPC items
+  _Example: Minecraft(X amount of boxes showing usable items, call inventory to see each item in their own box)_ 
+    **TEAM: Action Management/NPC**
 * Drawing rooms based on chiveture file **Graphics**
 * Items size and feature based on DSL (ex. short: A green salad. long: A side salad.) **DSL**
 * Updating map to go with Quests **RPG Quest**
