@@ -14,70 +14,70 @@ _Top Priority:_
 >    * **TEAM: Action Management/NPC**
 * Drawing rooms based on chiveture file 
 > * _Example: Taking connected rooms example and making a map of 3 rooms connected then having 3 different images for each room_ 
->    * **Graphics**
+>    * **TEAM: Graphics**
 * Items size and feature based on DSL 
 > * _Example: From DSL short: A green salad. long: A side salad._ 
->    * **DSL**
+>    * **TEAM: DSL**
 * Updating map to go with Quests 
 > * _Example: Taking a quest from RPG quest and have a star or some effect on the map symbolizing where the quest takes you_ 
->    * **RPG Quest**
+>    * **TEAM: RPG Quest**
 * NPC Dialog graphic  
 > * _Example: Text box with their name, air bubbles, ect._ 
->    * **NPC**
+>    * **TEAM: NPC**
 * NPC Players (How they look based on player.h) 
 > * _Example: Takes NPC id code and makes a big red ogre who wields a bat_ 
->    * **NPC**
+>    * **TEAM: NPC**
 * Player Attack Graphic  
 > * _Example: Maybe something such as Pokemon Fight, Bag, Pokemon, Run graphic_ 
->    * **RPG Battle/Action Management**
+>    * **TEAM: RPG Battle/Action Management**
 
 _Medium Priority:_
 * Player class (monk, knight, healer, ninja, etc.) with different skills/stats correlating to different looks based on class_t struct 
 > * _Example: Knight having a sword, healer having a staff, and ninja with shuriken_ 
->    * **RPG Player Class**
+>    * **TEAM: RPG Player Class**
 * Player race (human, orc, elf, etc.) graphic 
 > * _Example: Orcs, being a different color such as green and big, elves being smaller with pointy ears_ 
->    * **RPG Player Class**
+>    * **TEAM: RPG Player Class**
 * Player stats, such as health, experience, speed, attack, mana, stamina, charisma, etc. graphic expressing these 
 > * _Example: Health bar that can go from 0 to 100%, experience bar with given level, and player card showing the other stats and their numbers_ 
->    * **RPG Player Class**
+>    * **TEAM: RPG Player Class**
 * Player Skill trees 
 > * _Example: RPG has visual examples here https://github.com/uchicago-cs/chiventure/wiki/Components-of-Exemplary-Skill-Trees _ 
->    * **RPG Skill Tree**
+>    * **TEAM: RPG Skill Tree**
 * Tying Player movement with Action Management
 > * _Example: If action line say move forward, the graphic of player moves forward as well_ 
->    * **Action Management**
+>    * **TEAM: Action Management**
 * Modify weapons or items and have their graphics correlate with the given change 
 > * _Example: If weapons has an ice upgrade have snowflakes or icicles hanging off it_ 
->    * **Custom Actions**
+>    * **TEAM: Custom Actions**
 * Item movement/animation 
 > * _Example: CS:GO knife spinning animation, knife moving with the character running_ 
->    * **DSL/WDL**
+>    * **TEAM: DSL/WDL**
 * Multiclassing, graphic showing base stats, graphic of what each class contains 
 > * _Example: Dark Souls classes, shows what the character looks like and it's stats_ 
->    * **RPG Player Class**
+>    * **TEAM: RPG Player Class**
 * Have graphics correlate to what the open world is 
 > * _Example: Adventure: Outside environment Indoor: In a building Battle: On/In Battle field/arena_ 
->    * **RPG Open World**
+>    * **TEAM: RPG Open World**
 
 
 _Low Priority:_
 * Have a healing animation or animation of taking damage from Heal/Harm NPCs 
 > * _Example: Green particles appear around character when healed, Red when player takes damage_ 
->    * **NPC**
+>    * **TEAM: NPC**
 * Corpse of NPC graphic  
 > * _Example: Laying on ground, flies, decaying, ect. _ 
->    * **NPC**
+>    * **TEAM: NPC**
 * Reward/Quest completion animation 
 > * _Example: Have character spin and hold up completed quest, turn to into reward _ 
->    * **RPG Quests**
+>    * **TEAM: RPG Quests**
 * Animation of types of skills (fire, light, water, etc.) can interact with compatible objects 
 > * _Example: Burns away bramble with a fire-type weapon; freezes an object with an ice-type weapon _ 
->    * **RPG Skill Trees**
+>    * **TEAM: RPG Skill Trees**
 * Player Skill trees graphic updating with skills leveling up, leveling up animation 
 > * _Example: Have used skills bright, brighten up pathway to next skills where they are dark in color because they haven't been earned yet _ 
->    * **RPG Skill Tree**
+>    * **TEAM: RPG Skill Tree**
 * Player Attack/Combat Animation 
 > * _Example: Swing a sword, pulling back an arrow, arrow flying, fireball flying, ect._ 
->    * **RPG Battle**
+>    * **TEAM: RPG Battle**
 
