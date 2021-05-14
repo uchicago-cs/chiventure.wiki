@@ -7,7 +7,7 @@ This wiki page will go over what graphics needs that have been added to chiventu
 
 _Top Priority:_
 * Game Items 
-> * _Example: table, stick, wand, apple_ 
+> * _Example: Table, stick, wand, apple_ 
 >    * **TEAM: Action Management**
 * Inventory Graphic showing Players/NPC items
 > * _Example: Minecraft(X amount of boxes showing usable items, call inventory to see each item in their own box)_
@@ -16,7 +16,7 @@ _Top Priority:_
 > * _Example: Taking connected rooms example and making a map of 3 rooms connected then having 3 different images for each room_ 
 >    * **Graphics**
 * Items size and feature based on DSL 
-> * _Example: short: A green salad. long: A side salad._ 
+> * _Example: From DSL short: A green salad. long: A side salad._ 
 >    * **DSL**
 * Updating map to go with Quests 
 > * _Example: Taking a quest from RPG quest and have a star or some effect on the map symbolizing where the quest takes you_ 
@@ -66,13 +66,13 @@ _Low Priority:_
 > * _Example: Green particles appear around character when healed, Red when player takes damage_ 
 >    * **NPC**
 * Corpse of NPC graphic  
-> * _Example: laying on ground, flies, decaying, ect. _ 
+> * _Example: Laying on ground, flies, decaying, ect. _ 
 >    * **NPC**
 * Reward/Quest completion animation 
 > * _Example: Have character spin and hold up completed quest, turn to into reward _ 
 >    * **RPG Quests**
 * Animation of types of skills (fire, light, water, etc.) can interact with compatible objects 
-> * _Example: burns away bramble with a fire-type weapon; freezes an object with an ice-type weapon _ 
+> * _Example: Burns away bramble with a fire-type weapon; freezes an object with an ice-type weapon _ 
 >    * **RPG Skill Trees**
 * Player Skill trees graphic updating with skills leveling up, leveling up animation 
 > * _Example: Have used skills bright, brighten up pathway to next skills where they are dark in color because they haven't been earned yet _ 
