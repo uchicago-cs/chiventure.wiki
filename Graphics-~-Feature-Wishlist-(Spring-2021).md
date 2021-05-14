@@ -7,8 +7,8 @@ This wiki page will go over what graphics needs that have been added to chiventu
 
 _Top Priority:_
 * Game Items 
-  *_Example: table, stick, wand, apple_ 
-    ***TEAM: Action Management**
+> _Example: table, stick, wand, apple_ 
+>    **TEAM: Action Management**
 * Inventory Graphic showing Players/NPC items
   _Example: Minecraft(X amount of boxes showing usable items, call inventory to see each item in their own box)_ 
     **TEAM: Action Management/NPC**
