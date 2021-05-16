@@ -99,9 +99,15 @@ Now, let's say we call room_generate. We give it a gencontext_t and some roomspe
 
 <img src="https://imgur.com/VQsGJe8.png">
 
-Next, we have the function responsible for level-oriented generation, multi_room_level_generate, which simply builds on top of the basic functionality provided by multi_room_generate.
+## **Autogenerating - Level-Oriented Generation...**
+
+A helper called filter_speclist_with_difficulty filters a given speclist_t so that it only contains roomspec_t's of a given difficulty level.
+
+> speclist_t* filter_speclist_with_difficulty(speclist_t *speclist, room_level_t **room_levels, int difficulty_level);
+
+Next, we have the function responsible for level-oriented generation, multi_room_level_generate...
 
 > int multi_room_level_generate(game_t *game, gencontext_t *context, char *room_id, int num_rooms,
                                 room_level_t **room_levels, difficulty_level_scale_t *level_scale);
 
-Using two new parameters, room_level_t and difficulty_level_scale_t, and the speclist_t in the given gencontext_t, the function produces a filtered speclist_t which contains only rooms of the appropriate difficulty level. Then, it calls multi_room_generate with this revised gencontext_t.
+...which simply combines the functionality of filter_speclist_with_difficulty and multi_room_generate. It obtains a filtered speclist_t by calling the first, creates a new gencontext_t containing it, then calls multi_room_generate with this new gencontext_t to load rooms (of appropriate difficulty) into the game.
