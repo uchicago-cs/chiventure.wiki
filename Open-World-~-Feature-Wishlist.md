@@ -5,7 +5,7 @@
 This quarter the RPG-Openworld team was able to accomplish a lot and got a great start to the feature as a whole. This wiki page will go over what was done and what we have in mind for future openworld developers to work on if they would like. This wishlist consists of both things we think are a necessity to the openworld feature and things that may not be completely necessary.
 
 ### What Was Finished:
-#### Team 2020
+### *** Team 2020
 
 ***Generating a Room Into Chiventure:***
 
@@ -19,7 +19,7 @@ We needed a file to grab rooms from. We decided upon hardcoding these from a fil
 
 The foundation of openworld was made. There may be a need in the future to change what these are doing (especially gencontext_t) but as of right now these structs hold tight what is necessary.
 
-#### Team 2021
+### *** Team 2021
 
 ### What We Wished For:
 Level Oriented Generation:
