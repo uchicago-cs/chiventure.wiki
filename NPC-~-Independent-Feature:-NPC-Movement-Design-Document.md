@@ -316,7 +316,8 @@ int reverse_path(npc_mov_t *npc_mov);
 */
 int move_npc_definite(npc_mov_t *npc_mov);
 ```
-Spring 2020 team: We are not able to finish implementing the functions below by the end of the quarter, but the following functions are for future implementation.
+Spring 2020 team: We are not able to finish implementing the functions below by the end of the quarter, but the following functions are for future implementation. 
+Spring 2021 team: These functions with tests will be completed by the end of our Sprint 3 on the npc/mov-funcs branch and are expected to be merged in early Sprint 4. 
 
 ```C
 /*
@@ -328,16 +329,26 @@ Spring 2020 team: We are not able to finish implementing the functions below by 
  * Returns:
  * SUCCESS, OR FAILURE
 */
-int move_npc_indef(npc_mov_t *npc_mov);
+int move_npc_indefinite(npc_mov_t *npc_mov);
 
-/* auto_gen_movement()
- * automatically allows npcs to randomly move through adjacent rooms,
- * while spending an arbitrary time in each room
+/*
+ * Generates a random movement struct for an NPC based on the current rooms in
+ * the map and a given npc_mov_t struct. 
+ *
+ * Parameters: 
+ *  - npc_mov: npc_mov_t struct with a known npc_mov_type
+ *  - game: current game, this is necessary for determining the current rooms in the map
+ *
+ * Returns:
+ *  - returns SUCCESS on success, returns FAILURE on failure
+ *  - Updates npc_mov to have a new, randomly generated movement path. 
+ *    Maintains the same type of movement (indefinite / definite)
+ *
  */
-npc_mov_t *auto_gen_movement(npc_t *npc, room_t *starting_room);
+int auto_gen_movement(npc_mov_t *npc_mov, game_t *game);
 ```
 
-This function is much more complex and therefore may require helper functions. 
+Spring 2021: These two functions have been implemented in the npc_move module. auto_gen_movement() uses a helper function called get_num_rooms() which determines the number of rooms in a current game. If these implementations do not exist on the dev branch, they have not been merged yet and exist in the npc/mov-funcs branch. 
  
 #### rooms-npc module
 The second module facilitating NPC movement is the rooms-npc module, which contains the struct 'npcs_in_room_t.' This module keeps track of which NPCs are in one specific room using a hash table and is otherwise a very straightforward module. 
