@@ -23,7 +23,7 @@ The foundation of openworld was made. There may be a need in the future to chang
 Level Oriented Generation:
 
 UPDATE: Team 2021 has begun work on this feature. 
-Relevant issues: #882, #982. The source document wiki page has been updated.
+Relevant issues: [#882](https://github.com/uchicago-cs/chiventure/issues/882), [#982](https://github.com/uchicago-cs/chiventure/issues/982). The source document wiki page has also been updated.
 
 As stated above, the current generation algorithm is, needless to say, somewhat simple. It generates based on only how many rooms you want and by randomly picking a room. In the future, if the generation algorithm could pull from the player's level and pick roomspec_t's based on that, it would flow much smoother and generate much nicer for more complex chiventure games. 
 
