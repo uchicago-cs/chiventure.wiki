@@ -12,10 +12,10 @@ typedef struct player {
    int xp;
    class_t *player_class;
    item_hash_t *inventory;
-   quest_t *quests;
+   quest_hash_t *quests;
 } player_t;
 ```
-Notice the addition of `quest_t *quests`. This will let quests finally be incorporated into chiventure. As the player explores the area, they will add the quests they pick up along the way there.
+Notice the addition of `quest_hash_t *quests`. This will let quests finally be incorporated into chiventure. As the player explores the area, they will add the quests they pick up along the way there.
 
 We have talked with the NPC team about quest handouts from NPCs through dialogue, and this seems like a promising idea. The team was working on dialogue during this sprint, so we expect more progress to be made here next week.
 
