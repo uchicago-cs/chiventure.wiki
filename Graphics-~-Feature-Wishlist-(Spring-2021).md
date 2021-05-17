@@ -42,7 +42,7 @@ _Medium Priority:_
 > * _Example: Health bar that can go from 0 to 100%, experience bar with given level, and player card showing the other stats and their numbers_ 
 >    * **TEAM: RPG Player Class**
 * Player Skill trees 
-> * _Example: RPG has visual examples here https://github.com/uchicago-cs/chiventure/wiki/Components-of-Exemplary-Skill-Trees _ 
+> * _Example: RPG has visual examples here https://github.com/uchicago-cs/chiventure/wiki/Components-of-Exemplary-Skill-Trees_ 
 >    * **TEAM: RPG Skill Tree**
 * Tying Player movement with Action Management
 > * _Example: If action line say move forward, the graphic of player moves forward as well_ 
