@@ -348,9 +348,21 @@ int move_npc_indefinite(npc_mov_t *npc_mov);
 int auto_gen_movement(npc_mov_t *npc_mov, game_t *game);
 ```
 
-Spring 2021: These two functions have been implemented in the npc_move module. auto_gen_movement() uses a helper function called get_num_rooms() which determines the number of rooms in a current game. If these implementations do not exist on the dev branch, they have not been merged yet and exist in the npc/mov-funcs branch. 
+Spring 2021: These two functions have been implemented in the npc_move module. auto_gen_movement() uses a helper function called get_num_rooms() which determines the number of rooms in a current game. Additionally, a function has been implemented to get the number of rooms in an NPC's path. If these implementations do not exist on the dev branch, they have not been merged yet and exist in the npc/mov-funcs branch. 
 
 ```
+/* 
+ * helper function for auto_gen_movement to find number of rooms in game
+ * 
+ * Parameters:
+ *  - game: current game
+ *
+ * Returns
+ *  - # of rooms in game
+ *
+ */
+int get_num_rooms(game_t *game);
+
 /*
  * Gets the number of rooms in an NPC's path
  *
