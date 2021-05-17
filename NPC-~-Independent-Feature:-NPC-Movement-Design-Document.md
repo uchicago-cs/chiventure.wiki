@@ -349,6 +349,19 @@ int auto_gen_movement(npc_mov_t *npc_mov, game_t *game);
 ```
 
 Spring 2021: These two functions have been implemented in the npc_move module. auto_gen_movement() uses a helper function called get_num_rooms() which determines the number of rooms in a current game. If these implementations do not exist on the dev branch, they have not been merged yet and exist in the npc/mov-funcs branch. 
+
+```
+/*
+ * Gets the number of rooms in an NPC's path
+ *
+ * Parameters:
+ *  - npc_mov: The NPC movement struct
+ *
+ *  Returns:
+ *  - number of rooms in an NPC's path, represented as an int
+ */
+int get_npc_num_rooms(npc_mov_t *npc_mov);
+```
  
 #### rooms-npc module
 The second module facilitating NPC movement is the rooms-npc module, which contains the struct 'npcs_in_room_t.' This module keeps track of which NPCs are in one specific room using a hash table and is otherwise a very straightforward module. 
