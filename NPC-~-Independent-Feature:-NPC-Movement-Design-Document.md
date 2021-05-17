@@ -374,7 +374,23 @@ int get_num_rooms(game_t *game);
  */
 int get_npc_num_rooms(npc_mov_t *npc_mov);
 ```
- 
+ Tests for these functions have also been implemented in the `npc/mov-funcs` branch.
+```
+/* Tests get_npc_num_rooms function for definite move */
+Test(npc_mov, get_npc_num_rooms_def)
+
+/* Tests get_npc_num_rooms function for indefinite move */
+Test(npc_mov, get_npc_num_rooms_indef)
+
+/* Tests move_npc_indef function */
+Test(npc_mov, move_npc_indefinite)
+
+/* Tests auto_gen_movement for definite movement function */
+Test(npc_mov, auto_gen_movement_definite)
+
+/* Tests auto_gen_movement for indefinite movement function */
+Test(npc_mov, auto_gen_movement_indefinite)
+```
 #### rooms-npc module
 The second module facilitating NPC movement is the rooms-npc module, which contains the struct 'npcs_in_room_t.' This module keeps track of which NPCs are in one specific room using a hash table and is otherwise a very straightforward module. 
 
