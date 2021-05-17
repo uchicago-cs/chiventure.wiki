@@ -115,7 +115,7 @@ typedef struct game {
 
     quest_hash_t *all_quests;
 };
-'''
+```
 
 2. Create a load_quest.c file within src/wdl/src/ with the following function:
  add_quests_to_game(obj_t* doc, game_t *g);
@@ -147,6 +147,6 @@ game_t *load_yaml_game(obj_t *big_document)
         return NULL;
     }
 }
-'''
+```
 3. Add add_quest_to_game(obt_t* doc, quest_t* q); to game_state/game.c
     This function is called by add_quests_to_game, this function uses HASH_FIND to check if the quest has already been added to all_quests in the game struct and if not adds it using HASH_ADD_KEYPTR.
