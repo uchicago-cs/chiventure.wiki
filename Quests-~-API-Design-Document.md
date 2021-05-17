@@ -98,6 +98,7 @@ Implementing a hash table of every quest in the game
 We already have a UT_hash_handle within the Quest struct but it currently does not have the functionality or implementation to actually be stored in a quest hash table.We plan use the current implementation of player, item, and room hashes as a guide to create our initial implementation. Here are our planned steps to design the quest hash table functionality:
 
 1. Add a quest_hash_t *all_quests to the game struct
+```C
 typedef struct game {
     /* an iteratable hashtable of players */
     /* using the macros provided in uthash.h */
@@ -114,7 +115,7 @@ typedef struct game {
 
     quest_hash_t *all_quests;
 };
-
+'''
 
 2. Create a load_quest.c file within src/wdl/src/ with the following function:
  add_quests_to_game(obj_t* doc, game_t *g);
@@ -122,7 +123,8 @@ typedef struct game {
     Then it would iterate through the quests using HASH_ITER and each iteration would call add_quest_to_game(g, quest);
 
 We want this function to be called when a game is being loaded in so we plan to have it called by the load_yaml_game function:
-    
+   
+```C
 /* See load_game.h for documentation */
 game_t *load_yaml_game(obj_t *big_document)
 {
@@ -145,6 +147,6 @@ game_t *load_yaml_game(obj_t *big_document)
         return NULL;
     }
 }
- 
+'''
 3. Add add_quest_to_game(obt_t* doc, quest_t* q); to game_state/game.c
     This function is called by add_quests_to_game, this function uses HASH_FIND to check if the quest has already been added to all_quests in the game struct and if not adds it using HASH_ADD_KEYPTR.
