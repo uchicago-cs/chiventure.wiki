@@ -92,3 +92,59 @@ We are also interested in exploring stats requirements for a mission. How the pl
 
 1. The player is granted the task upon request wherever they acquire it, and can only actually have the quest be active in their quest tree once they meet the prerequisites, which might be convenient so that they don't have to go circle around to the NPC that is handing out the quest, and can work on the stats requirement as they go.
 2. The player cannot access the quest at all from wherever they might be able to get the quest until they reach the stats requirement on the quest.
+
+Implementing a hash table of every quest in the game
+
+We already have a UT_hash_handle within the Quest struct but it currently does not have the functionality or implementation to actually be stored in a quest hash table.We plan use the current implementation of player, item, and room hashes as a guide to create our initial implementation. Here are our planned steps to design the quest hash table functionality:
+
+1. Add a quest_hash_t *all_quests to the game struct
+typedef struct game {
+    /* an iteratable hashtable of players */
+    /* using the macros provided in uthash.h */
+    /* the expected size is 1 for single player games but this can change */
+    player_hash_t *all_players;
+
+    /* an iteratable hashtable of rooms */
+    /* using the macros provided in uthash.h */
+    room_hash_t *all_rooms;
+
+    /* an iteratable hashtable of items */
+    /* using the macros provided in uthash.h */
+    item_hash_t *all_items;
+
+    quest_hash_t *all_quests;
+};
+
+
+2. Create a load_quest.c file within src/wdl/src/ with the following function:
+ add_quests_to_game(obj_t* doc, game_t *g);
+    This function would call extract_objects(doc, "QUESTS") to extract the parsed quest objects
+    Then it would iterate through the quests using HASH_ITER and each iteration would call add_quest_to_game(g, quest);
+
+We want this function to be called when a game is being loaded in so we plan to have it called by the load_yaml_game function:
+    
+/* See load_game.h for documentation */
+game_t *load_yaml_game(obj_t *big_document)
+{
+    int rc;
+    game_t *game = create_game(big_document);
+
+    // call functions that parse items, actions, rooms, and game attributes
+    // into a game pointer
+    rc = add_rooms_to_game(big_document, game);
+    if(rc != SUCCESS)
+    {
+        fprintf(stderr, "Error adding rooms to game.\n");
+        return NULL;
+    }
+
+    rc = add_quests_to_game(big_document, game);
+    if (rc != SUCCESS)
+    {
+        fprintf(stderr, "Error adding quests to game.\n");
+        return NULL;
+    }
+}
+ 
+3. Add add_quest_to_game(obt_t* doc, quest_t* q); to game_state/game.c
+    This function is called by add_quests_to_game, this function uses HASH_FIND to check if the quest has already been added to all_quests in the game struct and if not adds it using HASH_ADD_KEYPTR.
