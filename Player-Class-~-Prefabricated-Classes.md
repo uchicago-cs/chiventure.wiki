@@ -47,25 +47,14 @@ Speed
 * Magic Attack
 * Mana
 
-|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
-|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
-|   20     |    15     |     20      |      25      |       10      |     10      |      5         |    5     |
-
-
 
 ## Warrior
 The Warrior is an elite and battle-hardened fighter who excels in physical combat. Superior training and experience in physical combat is reflected in their high Physical Def and Physical Attack stats, and their familiarity with battle means they have high base health. This strength extends to their Speed, too, although they are often encumbered with armour. The warrior is truly invested in their physical strength and martial prowess, which leaves them unfamiliar to magic and other forms of weaponry.
 
 ### Stats:
-* 20 health
-* 0 XP
-* 15 speed
-* 20 Physical Def.
-* 25 Physical Attack
-* 10 Ranged Attack
-* 10 Magic Def.
-* 5 Magic Attack
-* 5 Mana
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   20     |    15     |     20      |      25      |       10      |     10      |      5         |    5     |
 
 ### Non-combat abilities:
 
@@ -87,15 +76,9 @@ The Warrior is an elite and battle-hardened fighter who excels in physical comba
 While a master of martial arts, the Monk is equally dedicated to their own inner peace. They are an expert of unarmed combat, and, through their training--in accordance with their strict spirituality--have learned how to defend themselves from attackers. Mental fortitude and physical strength gives them the highest base Health, significant Physical Attack and Defense, and high Magic Defense. Nonetheless, as primarily a martial artist, and a defender before an attacker, the Monk has low Ranged and Magic Attack, and Mana. 
 
 ### Stats:
-* 25 health
-* 0 XP
-* 20 speed
-* 15 Phys. Def.
-* 15 Phys. Attack
-* 5 Ranged Attack
-* 5 Magic Attack
-* 20 Magic Def.
-* 5 Mana
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   25     |    20     |     15      |      15      |       5       |     20      |      5         |    5     |
 
 ### Non-Combat Abilities
 **Linguistic Training:** From your training as a monk, you have studied other languages and are able to understand people speaking a different language.
@@ -115,18 +98,12 @@ Inner Peace - Use your training to steady yourself and recover your body.
 * Cost: 2 Magic Energy
 
 ## Wizard
-The Wizard is a master of the arcane; a formidable wielder of magic, and an academic whose studies delve into its secrets. As such, it is no surprise that the Wizard has the highest Magic Attack and Mana, and significant Magic Defense, as a result of these studies. However, their obsession with magic has not come without some flaws: they are frail, unaccustomed to even the slightest of physical encounters, and would much prefer to study ancient tomes than exercise. 
+The Wizard is a master of the arcane; a formidable wielder of magic, and an academic whose studies delve into its secrets. As such, it is no surprise that the Wizard has the highest Magic Attack and Mana, and significant Magic Defence, as a result of these studies. However, their obsession with magic has not come without some flaws: they are frail, unaccustomed to even the slightest of physical encounters, and would much prefer to study ancient tomes than exercise. 
 
 ### Stats:
-* 10 Health
-* 0 XP
-* 10 speed
-* 5 Phys. Def.
-* 5 Phys. Attack
-* 10 Ranged Attack
-* 20 Magic Def.
-* 25 Magic Attack
-* 25 Mana
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |    10     |     5       |      5       |       10      |     20      |      25        |    25    |
 
 ### Non-Combat Abilities:
 
@@ -148,19 +125,13 @@ The Wizard is a master of the arcane; a formidable wielder of magic, and an acad
 * Base Effecct: Opponent Speed -2 
 * Cost: 5 Magic Energy
 
-# Ranger
+## Ranger
 The ranger is the embodiment of an apex predator: while they may tend to lurk away from civilisation in the wild, they are a skilled killer and have no qualms about doing so. The ranger is unsurprisingly a master with their bow and arrow, and fittingly has the highest Ranged Attack, but is no stranger to other forms of combat. They can hold their own with a knife, and have at least some experience with magic. That being said, with the Speed to reposition when needed, and the skill to make use of some distance between them and their target, there is rarely a time where they would need to use any weapon other than their trusty bow. 
 
 ### Stats:
-* 10 health
-* 0 XP
-* 20 speed
-* 10 Physical Def.
-* 15 Physical Attack
-* 25 Ranged Attack
-* 10 Magic Def.
-* 10 Magic Attack
-* 10 Mana
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |    20     |     10      |      15      |       25      |     10      |      10        |    10    |
 
 ### Non-combat abilities:
 **Scouting Affinity:** By using his or her refined recon abilities, the ranger can occasionally find hidden paths to a destination.
@@ -178,32 +149,20 @@ The ranger is the embodiment of an apex predator: while they may tend to lurk aw
 
 **Piercing Shot:** Advanced attack for the ranger class.
 * Base Damage: 4 Ranged
-* Base Effect: Ignores 50% of enemy armor.
+* Base Effect: Ignores 50% of enemy armour.
 
-# Bard
+## Bard
 The Bard combines their skill as a magician and musician to support their allies or vanquish their foes. The Bard's "weapon" of choice, their lute, is inconspicuous but proves to be a powerful tool in their hands. As a talented magician, the Bard has high magic stats, and as a natural performer they have developed noticeable Health and Speed. It should come as no surprise, however, that the Bard detests physical violence, and would much prefer to play a song than ever pick up a sword.
 
 ### Stats:
-* 15 health
-* 0 XP
-* 15 speed
-* 10 Physical Def.
-* 5 Physical Attack
-* 5 Ranged Attack
-* 20 Magic Def.
-* 20 Magic Attack
-* 20 Mana
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   15     |    15     |     10      |      5       |       5       |     20      |      20        |    20    |
 
-# Rogue
+## Rogue
 The Rogue embodies stealth and the shadows. They are feared by many, and for good reason. The rogue uses their exceptional Speed and agility to surprise their enemies and attack when least expected. They may not be the strongest blade-wielder, but are thought to be by many the most deadly. All it takes is one critical strike, and the rogue is certainly master of ambushing their target. Their Mana, Ranged and Physical Attack demonstrates that they are familiar with a wide range of weapons. In the eyes of the rogue, any weapon is an option, so long as it gets the job done. 
 
 ### Stats:
-* 10 health
-* 0 XP
-* 25 speed
-* 15 Physical Def.
-* 15 Physical Attack
-* 15 Ranged Attack
-* 10 Magic Def.
-* 5 Magic Attack
-* 15 Mana
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |    25     |     25      |      15      |       15      |     10      |        5       |    15    |
