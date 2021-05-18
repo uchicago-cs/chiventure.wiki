@@ -86,7 +86,7 @@ While a master of martial arts, the Monk is equally dedicated to their own inner
 > Uppercut - A punch to the head, with extra magical force. 
 > * Base Damage: 3 Physical, 3 Magic
 > * Cost: 1 Magic Energy
-
+> 
 > Inner Peace - Use your training to steady yourself and recover your body. 
 > * Base Effect: +5 Health 
 > * Cost: 2 Magic Energy
@@ -109,11 +109,11 @@ The Wizard is a master of the arcane; a formidable wielder of magic, and an acad
 > **Magic Bolt:** A small bolt of magic. 
 > * Base Damage: 5 Magic
 > * Cost: 1 Magic Energy
-
+> 
 > **Sorcerer’s Defense:** Create a thin magical barrier.
 > * Base Effect: +2 Physical Defense for 5 turns. 
 > * Cost: 3 Magic Energy
-
+> 
 > **Slowing Goob:** Covers your opponent in a mysterious goop. 
 > * Base Damage: 3 Magic 
 > * Base Effecct: Opponent Speed -2 
@@ -129,7 +129,7 @@ The ranger is the embodiment of an apex predator: while they may tend to lurk aw
 
 #### Non-combat abilities:
 > **Scouting Affinity:** By using his or her refined recon abilities, the ranger can occasionally find hidden paths to a destination.
-
+> 
 > **Expert Forager:** The ranger is able to masterfully ration consumable items, making their effects 10% more pronounced.
 
 #### Combat abilities:
@@ -161,6 +161,7 @@ The Rogue embodies stealth and the shadows. They are feared by many, and for goo
 |  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
 |----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
 |   10     |    25     |     25      |      15      |       15      |     10      |        5       |    15    |
+
 
 
 ## Old Classes
