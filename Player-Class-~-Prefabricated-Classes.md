@@ -1,10 +1,20 @@
-**NOTE: Prefab classes are currently being worked on (#867), so the stats and information presented here may be out of date as we figure out what we can and will end up implementing.**
+This wiki page documents [`class_prefabs`] (../chiventure/src/playerclass/src/class_prefabs.c), which in turn showcases many of the new functions we have been working on. Refer to this wiki page for design, research, a class list pertaining to the prefabricated classes. 
 
-# Overview and Description 
-We currently envision classes customizing 3 aspects of gameplay: stats, non-combat abilities, and combat-specific abilities.
+#### Table of contents
+
+[Design Notes](#section-1)
+[Currently Implemented Features](#section-2)
+[Class List] (##)
+- [Currently implemented]
+- [Old Classes]
+
+# Design Notes
+Because the playerclass module provides devs many different functionalities for implementing and modifying classes, which also vary significantly in their complexity, we believe that each feature in playerclass should be able to function independently. For complex games, devs could utilise all the features, creating multi-classes from fully-populated class structs which contain skill trees, weapon proficiencies, stats, and more. For other games, a class system as in-depth as simply providing each class a short and long description might suffice. Moreover, one more complex feature, such as skill trees might be included from a class while a more simple one, such as stats is omitted. Fittingly, `class_prefabs` provides functions to individually populate separate aspects of a class. In short, each prefabricated feature should be unique enough to distinguish class identities, even if it is the only feature implemented. For example, prefabricated classes _Elementalist_ and _Knight_ have been removed (currently), because in the limited stat fields, they were too similar too _Wizard_ and _Warrior_, respectively. 
+
+# Current Prefab Elements
 
 ### Stats
-Basic stats could vary by class and include aspects such as:
+The base stat total of all prefab classes is equal to 110, and stats are given to prefab classes in increments of 5. Basic stats include:
 * Health
 * XP
 * Speed
@@ -18,16 +28,28 @@ Basic stats could vary by class and include aspects such as:
 ### Non-Combat Abilities
 Non-combat abilities incorporate features such as exploration, item discovery, additional information, or# other gameplay progression related activities. We plan on coordinating with the rpg-skill-trees team to see how these types of abilities could be unlocked progressively throughout a game.
 
-### Combat Abilites
+### Combat Abilities
 Combat abilities fall within the scope of battle, and will contain stat boosters, special attacks, or other such unique battle elements. We will coordinate with rpg-battle-system to figure out how to incorporate such skills, as well as with rpg-skill-trees to again see how these types of abilities could be unlocked progressively.
+
+### Weapon Proficiency 
+Recently implemented in issue [#991] (https://github.com/uchicago-cs/chiventure/pull/991). Integration with prefab classes to come. 
 
 # Sample Classes
 
 Because prefabricated classes are being implemented, this section will list their stats and include a rationale for these stat distributions. Sample skills drafted by last year's team have not been touched, but sample skills for other classes have not been implemented yet. 
+Speed
+* Physical Defense
+* Physical Attack
+* Ranged Attack
+* Magic Defense
+* Magic Attack
+* Mana
 
-Two design notes: 
-1. the base stat total of all prefab classes is equal to 110. 
-2. Prefab classes should be distinguishable by base stats alone. Previous prefab classes such as "elementalist" were removed because of this reason. 
+|  Health |  Speed  |  Phys. Def  | Phys. Attack | Ranged Attack | Magic Def | Magic Attack |  Mana  | 
+|---------|---------|-------------|--------------|---------------|-----------|--------------|--------|
+|   20    |    15   |     20      |      25      |       10      |     10    |      5       |    5   |
+
+
 
 ## Warrior
 The Warrior is an elite and battle-hardened fighter who excels in physical combat. Superior training and experience in physical combat is reflected in their high Physical Def and Physical Attack stats, and their familiarity with battle means they have high base health. This strength extends to their Speed, too, although they are often encumbered with armour. The warrior is truly invested in their physical strength and martial prowess, which leaves them unfamiliar to magic and other forms of weaponry.
