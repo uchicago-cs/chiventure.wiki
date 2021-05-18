@@ -14,7 +14,8 @@ Because the playerclass module provides devs many different functionalities for 
 # Currently Implemented Features
 
 ### Stats
-> **Note:** The base stat total of all prefab classes is equal to 110, and stats are given to prefab classes in increments of 5. 
+> Note: The base stat total of all prefab classes is equal to 110, and stats are given to prefab classes in increments of 5. 
+
 Basic stats include:
 * Health
 * XP
