@@ -1,6 +1,6 @@
 This wiki page documents [`class_prefabs`](../blob/dev/src/playerclass/src/class_prefabs.c), which in turn showcases many of the new functions we have been working on. Refer to this wiki page for design, research, a class list pertaining to the prefabricated classes. 
 
-#### Table of contents
+### Table of contents
 
 - [Design Notes](#design-notes)
 - [Currently Implemented Features](#currently-implemented-features)
