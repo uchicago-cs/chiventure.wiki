@@ -1,4 +1,4 @@
-This wiki page documents [class_prefabs](../chiventure/src/playerclass/src/class_prefabs.c), which in turn showcases many of the new functions we have been working on. Refer to this wiki page for design, research, a class list pertaining to the prefabricated classes. 
+This wiki page documents [class_prefabs](../src/playerclass/src/class_prefabs.c), which in turn showcases many of the new functions we have been working on. Refer to this wiki page for design, research, a class list pertaining to the prefabricated classes. 
 
 #### Table of contents
 
