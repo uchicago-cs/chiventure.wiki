@@ -75,21 +75,21 @@ While a master of martial arts, the Monk is equally dedicated to their own inner
 |   25     |    20     |     15      |      15      |       5       |     20      |      5         |    5     |
 
 #### Non-Combat Abilities
-**Linguistic Training:** From your training as a monk, you have studied other languages and are able to understand people speaking a different language.
-
-**Religious Knowledge:** You are highly knowledgeable about your chosen religion from years of practicing. NPCs of the same religion will be friendlier to you.
+>**Linguistic Training:** From your training as a monk, you have studied other languages and are able to understand people speaking a different language.
+>
+>**Religious Knowledge:** You are highly knowledgeable about your chosen religion from years of practicing. NPCs of the same religion will be friendlier to you.
 
 #### Combat Abilities
-**Roundhouse Kick:** Give your opponent a good kick. 
-* 4 Physical Damage
+> **Roundhouse Kick:** Give your opponent a good kick. 
+> * 4 Physical Damage
+>
+> Uppercut - A punch to the head, with extra magical force. 
+> * Base Damage: 3 Physical, 3 Magic
+> * Cost: 1 Magic Energy
 
-Uppercut - A punch to the head, with extra magical force. 
-* Base Damage: 3 Physical, 3 Magic
-* Cost: 1 Magic Energy
-
-Inner Peace - Use your training to steady yourself and recover your body. 
-* Base Effect: +5 Health 
-* Cost: 2 Magic Energy
+> Inner Peace - Use your training to steady yourself and recover your body. 
+> * Base Effect: +5 Health 
+> * Cost: 2 Magic Energy
 
 ### Wizard
 The Wizard is a master of the arcane; a formidable wielder of magic, and an academic whose studies delve into its secrets. As such, it is no surprise that the Wizard has the highest Magic Attack and Mana, and significant Magic Defence, as a result of these studies. However, their obsession with magic has not come without some flaws: they are frail, unaccustomed to even the slightest of physical encounters, and would much prefer to study ancient tomes than exercise. 
@@ -101,23 +101,23 @@ The Wizard is a master of the arcane; a formidable wielder of magic, and an acad
 
 #### Non-Combat Abilities:
 
-**Detect Magic:** Can be used to determine if there is a magic item in the room the player is currently in.
-
-**Throw Light:** Momentarily cast a ball of light into the player’s current room.
+> **Detect Magic:** Can be used to determine if there is a magic item in the room the player is currently in.
+> 
+> **Throw Light:** Momentarily cast a ball of light into the player’s current room.
 
 #### Combat Abilities:
-**Magic Bolt:** A small bolt of magic. 
-* Base Damage: 5 Magic
-* Cost: 1 Magic Energy
+> **Magic Bolt:** A small bolt of magic. 
+> * Base Damage: 5 Magic
+> * Cost: 1 Magic Energy
 
-**Sorcerer’s Defense:** Create a thin magical barrier.
-* Base Effect: +2 Physical Defense for 5 turns. 
-* Cost: 3 Magic Energy
+> **Sorcerer’s Defense:** Create a thin magical barrier.
+> * Base Effect: +2 Physical Defense for 5 turns. 
+> * Cost: 3 Magic Energy
 
-**Slowing Goob:** Covers your opponent in a mysterious goop. 
-* Base Damage: 3 Magic 
-* Base Effecct: Opponent Speed -2 
-* Cost: 5 Magic Energy
+> **Slowing Goob:** Covers your opponent in a mysterious goop. 
+> * Base Damage: 3 Magic 
+> * Base Effecct: Opponent Speed -2 
+> * Cost: 5 Magic Energy
 
 ### Ranger
 The ranger is the embodiment of an apex predator: while they may tend to lurk away from civilisation in the wild, they are a skilled killer and have no qualms about doing so. The ranger is unsurprisingly a master with their bow and arrow, and fittingly has the highest Ranged Attack, but is no stranger to other forms of combat. They can hold their own with a knife, and have at least some experience with magic. That being said, with the Speed to reposition when needed, and the skill to make use of some distance between them and their target, there is rarely a time where they would need to use any weapon other than their trusty bow. 
@@ -128,22 +128,22 @@ The ranger is the embodiment of an apex predator: while they may tend to lurk aw
 |   10     |    20     |     10      |      15      |       25      |     10      |      10        |    10    |
 
 #### Non-combat abilities:
-**Scouting Affinity:** By using his or her refined recon abilities, the ranger can occasionally find hidden paths to a destination.
+> **Scouting Affinity:** By using his or her refined recon abilities, the ranger can occasionally find hidden paths to a destination.
 
-**Expert Forager:** The ranger is able to masterfully ration consumable items, making their effects 10% more pronounced.
+> **Expert Forager:** The ranger is able to masterfully ration consumable items, making their effects 10% more pronounced.
 
 #### Combat abilities:
-**Get to a Vantage Point!:** The ranger loses a turn searching for a good location, but on the following turn is extremely well positioned.
-* Forfeit current turn.
-* Immune to Magic Damage and Physical Damage on next turn.
-* +5 Ranged Attack on next turn.
-
-**Arrow strike:** Basic attack for the ranger class.
-* Base Damage: 5 Ranged
-
-**Piercing Shot:** Advanced attack for the ranger class.
-* Base Damage: 4 Ranged
-* Base Effect: Ignores 50% of enemy armour.
+> **Get to a Vantage Point!:** The ranger loses a turn searching for a good location, but on the following turn is extremely well positioned.
+> * Forfeit current turn.
+> * Immune to Magic Damage and Physical Damage on next turn.
+> * +5 Ranged Attack on next turn.
+> 
+> **Arrow strike:** Basic attack for the ranger class.
+> * Base Damage: 5 Ranged
+> 
+> **Piercing Shot:** Advanced attack for the ranger class.
+> * Base Damage: 4 Ranged
+> * Base Effect: Ignores 50% of enemy armour.
 
 ### Bard
 The Bard combines their skill as a magician and musician to support their allies or vanquish their foes. The Bard's "weapon" of choice, their lute, is inconspicuous but proves to be a powerful tool in their hands. As a talented magician, the Bard has high magic stats, and as a natural performer they have developed noticeable Health and Speed. It should come as no surprise, however, that the Bard detests physical violence, and would much prefer to play a song than ever pick up a sword.
@@ -153,6 +153,7 @@ The Bard combines their skill as a magician and musician to support their allies
 |----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
 |   15     |    15     |     10      |      5       |       5       |     20      |      20        |    20    |
 
+
 ### Rogue
 The Rogue embodies stealth and the shadows. They are feared by many, and for good reason. The rogue uses their exceptional Speed and agility to surprise their enemies and attack when least expected. They may not be the strongest blade-wielder, but are thought to be by many the most deadly. All it takes is one critical strike, and the rogue is certainly master of ambushing their target. Their Mana, Ranged and Physical Attack demonstrates that they are familiar with a wide range of weapons. In the eyes of the rogue, any weapon is an option, so long as it gets the job done. 
 
@@ -160,6 +161,7 @@ The Rogue embodies stealth and the shadows. They are feared by many, and for goo
 |  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
 |----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
 |   10     |    25     |     25      |      15      |       15      |     10      |        5       |    15    |
+
 
 ## Old Classes
 
