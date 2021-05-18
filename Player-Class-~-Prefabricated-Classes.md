@@ -52,19 +52,19 @@ The Warrior is an elite and battle-hardened fighter who excels in physical comba
 
 #### Non-combat abilities:
 
-> **Warrior’s Instinct:** Through his or her tried experience in battle, the warrior can detect the stats of an incoming enemy before entering > the battle.
+> **Warrior’s Instinct:** Through his or her tried experience in battle, the warrior can detect the stats of an incoming enemy before entering the battle.
 >
 > **Warrior’s Force:** The warrior can use his or her skill with weaponry to smash through some smaller obstacles.
 
 #### Combat abilities:
 
-**Berzerk:** The warrior becomes enraged and enters a frenzy state lasting three turns.
-* +10 Physical Attack for 3 turns.
-* -5 Physical Defense for 3 turns.
-* -5 Magic Defense for 3 turns.
-
-**Melee Strike:** Basic attack for the warrior class.
-* Base damage: 5 Physical
+> **Berzerk:** The warrior becomes enraged and enters a frenzy state lasting three turns.
+> * +10 Physical Attack for 3 turns.
+> * -5 Physical Defense for 3 turns.
+> * -5 Magic Defense for 3 turns.
+>
+> **Melee Strike:** Basic attack for the warrior class.
+> * Base damage: 5 Physical
 
 ### Monk
 While a master of martial arts, the Monk is equally dedicated to their own inner peace. They are an expert of unarmed combat, and, through their training--in accordance with their strict spirituality--have learned how to defend themselves from attackers. Mental fortitude and physical strength gives them the highest base Health, significant Physical Attack and Defense, and high Magic Defense. Nonetheless, as primarily a martial artist, and a defender before an attacker, the Monk has low Ranged and Magic Attack, and Mana. 
