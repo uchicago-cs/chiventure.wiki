@@ -52,9 +52,9 @@ The Warrior is an elite and battle-hardened fighter who excels in physical comba
 
 #### Non-combat abilities:
 
-**Warrior’s Instinct:** Through his or her tried experience in battle, the warrior can detect the stats of an incoming enemy before entering the battle.
-
-**Warrior’s Force:** The warrior can use his or her skill with weaponry to smash through some smaller obstacles.
+> **Warrior’s Instinct:** Through his or her tried experience in battle, the warrior can detect the stats of an incoming enemy before entering > the battle.
+>
+> **Warrior’s Force:** The warrior can use his or her skill with weaponry to smash through some smaller obstacles.
 
 #### Combat abilities:
 
