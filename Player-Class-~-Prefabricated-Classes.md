@@ -2,16 +2,16 @@ This wiki page documents [`class_prefabs`] (../chiventure/src/playerclass/src/cl
 
 #### Table of contents
 
-[Design Notes](#section-1)
-[Currently Implemented Features](#section-2)
-[Class List] (##)
-- [Currently implemented]
-- [Old Classes]
+[Design Notes](#design-notes)
+[Currently Implemented Features](#currently-implemented-features)
+[Class List] (#class-list)
+- [Current Classes] (#current-classes)
+- [Old Classes] (#old-classes)
 
 # Design Notes
 Because the playerclass module provides devs many different functionalities for implementing and modifying classes, which also vary significantly in their complexity, we believe that each feature in playerclass should be able to function independently. For complex games, devs could utilise all the features, creating multi-classes from fully-populated class structs which contain skill trees, weapon proficiencies, stats, and more. For other games, a class system as in-depth as simply providing each class a short and long description might suffice. Moreover, one more complex feature, such as skill trees might be included from a class while a more simple one, such as stats is omitted. Fittingly, `class_prefabs` provides functions to individually populate separate aspects of a class. In short, each prefabricated feature should be unique enough to distinguish class identities, even if it is the only feature implemented. For example, prefabricated classes _Elementalist_ and _Knight_ have been removed (currently), because in the limited stat fields, they were too similar too _Wizard_ and _Warrior_, respectively. 
 
-# Current Prefab Elements
+# Currently Implemented Features
 
 ### Stats
 The base stat total of all prefab classes is equal to 110, and stats are given to prefab classes in increments of 5. Basic stats include:
@@ -45,9 +45,9 @@ Speed
 * Magic Attack
 * Mana
 
-|  Health |  Speed  |  Phys. Def  | Phys. Attack | Ranged Attack | Magic Def | Magic Attack |  Mana  | 
-|---------|---------|-------------|--------------|---------------|-----------|--------------|--------|
-|   20    |    15   |     20      |      25      |       10      |     10    |      5       |    5   |
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   20     |    15     |     20      |      25      |       10      |     10      |      5         |    5     |
 
 
 
