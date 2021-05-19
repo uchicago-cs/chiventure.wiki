@@ -8,6 +8,8 @@ Connected to [issue 878](https://github.com/uchicago-cs/chiventure/issues/878)
 Currently Custom Actions is implemented with a system of structs called blocks, which are one of 4 types.
 AST_block_t is a wrapper for these 4 types that will be detailed after the individual types.
 
+Note for the implementation of the blocks: All of them currently have init, new, AST_new, and free funtions, which aren't note in implementation. AST_new creates an AST_block_t. Example: `AST_action_block_new` creates an AST_block_t with block_type ACTION.
+
 ### 1. Action Blocks
 
 Found in action_block.h
