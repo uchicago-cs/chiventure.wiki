@@ -48,7 +48,7 @@ typedef struct branch_block {
     int num_conditionals;
     conditional_block_t** conditionals;
     control_type_t control_type;
-    int num_controls;
+    int num_actions;
     AST_block_t** actions;
 } branch_block_t;
 ```
