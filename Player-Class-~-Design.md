@@ -14,8 +14,8 @@
   * obj_t* Attributes
   * stats_t* Base Stats 
   * effects_hash_t* Effects
-  * combat_action_t** Combat Actions
-  * game_action_t** Non-combat Actions
+  * skill_inventory_t** Combat Actions
+  * UT_hash_handle Field for use by UTHASH macros
 ## Modules
 ### class_structs
 * Holds the class structure, but has no functions.
