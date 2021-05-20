@@ -36,7 +36,8 @@ This is the following output from the CS Linux Server Terminal:
 
 `arecord: device_list:274: no soundcards found...`
 
-This is the following output from a Linux environment on a local virtual box:
+This is the following output from a Linux environment on a local virtual box:\
+Note: These outputs will vary depending on the sound cards and audio devices installed on your computer.
 
 `$ arecord -l`\
 `**** List of CAPTURE Hardware Devices ****`\
