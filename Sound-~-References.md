@@ -1,7 +1,16 @@
 # Introduction
 This page serves as a collection of information for future sound teams to reference.
 
-# Locating External Library Files
+# Locating SDL2 (and other external) Library Files
+The SDL2 library and header files can be located by running:\
+Dynamic Libraries:\
+`$cd /usr/lib/x86_64-linux-gnu`
+ 
+Header Files:\
+`$cd /usr/include/SDL2`
+
+After copying and moving the required files, you can navigate back to your desktop by running:\
+`$cd ../../../home/CNETID`
 
 # Troubleshooting
 
