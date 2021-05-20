@@ -1,0 +1,42 @@
+# Hello
+This page serves as a collection of information for future sound teams to reference.
+
+# Locating External Library Files
+
+# Troubleshooting
+
+## ALSA lib error
+
+Advanced Linux Sound Architecture (ALSA) is a library that provides audio functionality to Linux operating systems. We believe the following errors are a result of working remotely through the CS Linux Servers.
+
+When compiling an audio program, a function from the SDL library, Mix_OpenAudio() is receiving an error that informs the user that an audio device cannot be found. If an audio device is not found, this is the following output when trying to run an executable audio program: 
+
+`ALSA lib confmisc.c:767:(parse_card) cannot find card '0'`  
+`ALSA lib conf.c:4732:(_snd_config_evaluate) function snd_func_card_driver returned error: No such file or directory`  
+`ALSA lib confmisc.c:392:(snd_func_concat) error evaluating strings`  
+`ALSA lib conf.c:4732:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory`  
+`ALSA lib confmisc.c:1246:(snd_func_refer) error evaluating name`  
+`ALSA lib conf.c:4732:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory`  
+`ALSA lib conf.c:5220:(snd_config_expand) Evaluate error: No such file or directory`  
+`ALSA lib pcm.c:2642:(snd_pcm_open_noupdate) Unknown PCM default`  
+`Unable to open audio: ALSA: Couldn't open audio device: No such file or directory`  
+
+We identified that the CS Linux Remote Servers did not have audio devices installed in them, therefore the required SDL functions couldn't locate a source to play sound. We confirmed this by trying to play a YouTube video that has sound on NoMachine, a remote desktop that is SSHed to the CS Linux server. When we did not hear sound, we ran the command `arecord -l` on the Linux Terminal. This is a command that lists all sound cards and audio devices. 
+
+This is the following output from the CS Linux Server Terminal:
+
+`arecord: device_list:274: no soundcards found...`
+
+This is the following output from a Linux environment on a local virtual box:
+
+`$ arecord -l`\
+`**** List of CAPTURE Hardware Devices ****`\
+`card 0: I82801AAICH [Intel 82801AA-ICH], device 0: Intel ICH [Intel 82801AA-ICH]`\
+  `Subdevices: 1/1`\
+  `Subdevice #0: subdevice #0`\
+`card 0: I82801AAICH [Intel 82801AA-ICH], device 1: Intel ICH - MIC ADC [Intel 82801AA-ICH - MIC ADC]`\
+  `Subdevices: 1/1`\
+  `Subdevice #0: subdevice #0`
+
+A local virtual box installed with Linux has access to our local computer's sound cards and audio devices. However, working remotely on the CS Linux Server, the CS Linux server cannot access our computer's sound cards and audio device, leading to the ALSA errors when compiling. As of May 14th, the tech staff was currently looking into the audio issues we encountered through noMachine.  
+
