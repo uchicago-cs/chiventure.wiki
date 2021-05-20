@@ -88,6 +88,7 @@
     * [Summary of md doc file for skilltrees](./Skill-Trees-~-Summary-of-md-doc-file-for-skilltrees)
     * [design ideas in connection to other features](./Skill-Trees-~-design-ideas-in-connection-to-other-features)
   * Sound
+    * [References](./Sound-~-References)
     * [Research Implementation and User Stories](./Sound-~-Research-Implementation-and-User-Stories)
     * [Sound Module Design Document](./Sound-~-Sound-Module-Design-Document)
   * Stats
