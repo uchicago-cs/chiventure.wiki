@@ -21,7 +21,7 @@ When compiling an audio program, a function from the SDL library, Mix_OpenAudio(
 `ALSA lib pcm.c:2642:(snd_pcm_open_noupdate) Unknown PCM default`  
 `Unable to open audio: ALSA: Couldn't open audio device: No such file or directory`  
 
-We identified that the CS Linux Remote Servers did not have audio devices installed in them, therefore the required SDL functions couldn't locate a source to play sound. We confirmed this by trying to play a YouTube video that has sound on NoMachine, a remote desktop that is SSHed to the CS Linux server. When we did not hear sound, we ran the command `arecord -l` on the Linux Terminal. This is a command that lists all sound cards and audio devices. 
+We identified that the CS Linux Remote Servers did not have audio devices installed in them, therefore the required SDL functions couldn't locate a source to play sound. We confirmed this by trying to play a YouTube video that has sound on NoMachine, a remote desktop that is SSHed to the CS Linux server. When we did not hear sound, we ran the command: `arecord -l` on the Linux Terminal. This is a command that lists all sound cards and audio devices. 
 
 This is the following output from the CS Linux Server Terminal:
 
