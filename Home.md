@@ -13,7 +13,7 @@ To add a wiki page to the sidebar:
 1. Click on the pencil icon on the far right of the screen, at the top of the sidebar.
 2. Find the bullet point (`*`) corresponding to the category of your wiki page (e.g. _Battles_).
 3. Add a new sub-bullet point (`*`), indented two spaces.
-4. After the bullet point, put the name of your title in brackets, followed by the full title of your page in parentheses, filling in spaces with dashes and leading with `./`. For example:
+4. After the bullet point, put the name of your page in brackets (_without_ the category), followed by the full title of your page in parentheses (including the category). Fill in spaces with dashes, and lead with `./`. For example:
    ```
    * [Future Integration](./Battles-~-Future-Integration)
    ```  
