@@ -4,7 +4,7 @@ Welcome to the chiventure wiki!
 When naming a wiki page, please use the following format:
 ___Category ~ Page title___.
 
-For example, if a member of the Battles team creates a wiki page called _Future Integration_, the page title should be _Battles ~ Future Integration_.
+For example, if a member of the Battles team creates a wiki page dealing with _Future Integration_, the page title should be _Battles ~ Future Integration_.
 
 This helps with any future use of the [github-wiki-sidebar](https://github.com/adriantanasa/github-wiki-sidebar) generator (though please do not use this program without consulting Borja).
 
