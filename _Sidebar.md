@@ -1,6 +1,6 @@
   * [Home](./Home)
   * Action Management
-    * [End Conditions Design](./action-Management-~-End-Conditions-Design)
+    * [End Conditions Design](./Action-Management-~-End-Conditions-Design)
     * [Inventory Item Prerequisites](./Action-Management-~-Inventory-Item-Prerequisites)
     * [Item Stacking Design](./Action-Management-~-Item-Stacking-Design)
     * [Player Integration Plan](./Action-Management-~-Player-Integration-Plan)
