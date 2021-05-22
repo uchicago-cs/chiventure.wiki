@@ -10,7 +10,7 @@ Related issue (#1035) and PR.
 ### Introduce an `itemspec_t` struct 
 ...which contains the info for generating an item:
 
-`typedef struct itemspec {`
+`typedef struct itemspec {
 
     UT_hash_handle hh; 
 
@@ -22,7 +22,7 @@ Related issue (#1035) and PR.
 
     unsigned int max_num; // quantity upperbound
 
-`} itemspec_t;`
+} itemspec_t;`
 
 `typedef struct itemspec itemspec_hash_t; // to differentiate between pointers and hash tables`
 
@@ -30,15 +30,15 @@ Along with new, init, and free helpers and tests.
 
 
 ### Add a itemspec hash table field to the `roomspec_t` struct:
-`typedef struct roomspec {`
-    `char *room_name;`
-    `char *short_desc;`
-    `char *long_desc;`
-    `int num_built;`
-    `item_hash_t *items;` <--
-    `itemspec_hash_t *itemspecs; // Add an itemspec_hash field in roomspec_t:`
-    `UT_hash_handle hh;`
-`} roomspec_t;`
+`typedef struct roomspec {
+    char *room_name;
+    char *short_desc;
+    char *long_desc;
+    int num_built;
+    item_hash_t *items; <--
+    itemspec_hash_t *itemspecs; // Add an itemspec_hash field in roomspec_t:
+    UT_hash_handle hh;
+} roomspec_t;`
 
 ### Replace `random_items()` with a new helper `load_items()`
 ...for generating based off of itemspec info:
