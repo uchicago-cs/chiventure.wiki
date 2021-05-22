@@ -12,15 +12,15 @@ Related issue (#1035) and PR.
 
 `typedef struct itemspec {`
 
-    `UT_hash_handle hh; `
+    UT_hash_handle hh; 
 
-    `char *item_name; // key`
+    char *item_name; // key
 
-    `double spawn_chance; // 0 ≤ p ≤ 1`
+    double spawn_chance; // 0 ≤ p ≤ 1
 
-    `unsigned int min_num; // quantity lowerbound`
+    unsigned int min_num; // quantity lowerbound
 
-    `unsigned int max_num; // quantity upperbound`
+    unsigned int max_num; // quantity upperbound
 
 `} itemspec_t;`
 
