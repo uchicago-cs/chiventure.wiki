@@ -9,6 +9,7 @@ Related issue (#1035) and PR.
 
 ### Introduce an `itemspec_t` struct 
 ...which contains the info for generating an item:
+
 `typedef struct itemspec {`
 
     `UT_hash_handle hh; `
@@ -22,6 +23,7 @@ Related issue (#1035) and PR.
     `unsigned int max_num; // quantity upperbound`
 
 `} itemspec_t;`
+
 `typedef struct itemspec itemspec_hash_t; // to differentiate between pointers and hash tables`
 
 Along with new, init, and free helpers and tests.
