@@ -49,11 +49,11 @@ typedef struct roomspec {
 
 } roomspec_t;
 
-### Replace `random_items()` with a new helper `load_items()`
+### Replace `random_items()` with a new helper `generate_items()`
 ...for generating based off of itemspec info:
 
 Type:
-`item_hash_t *load_items(roomspec_t *roomspec);`
+`item_hash_t *generate_items(roomspec_t *roomspec);`
 
 
 Algorithm:
