@@ -11,7 +11,6 @@ Related issue (#1035) and PR.
 ...which contains the info for generating an item:
 
 typedef struct itemspec {
-
     UT_hash_handle hh; 
 
     char *item_name; // key
@@ -21,7 +20,6 @@ typedef struct itemspec {
     unsigned int min_num; // quantity lowerbound
 
     unsigned int max_num; // quantity upperbound
-
 } itemspec_t;
 
 `typedef struct itemspec itemspec_hash_t; // to differentiate between pointers and hash tables`
@@ -32,7 +30,6 @@ Along with new, init, and free helpers and tests.
 ### Add a itemspec hash table field to the `roomspec_t` struct:
 
 typedef struct roomspec {
-
     char *room_name;
 
     char *short_desc;
@@ -46,7 +43,6 @@ typedef struct roomspec {
     itemspec_hash_t *itemspecs; // <-- new addition
 
     UT_hash_handle hh;
-
 } roomspec_t;
 
 ### Replace `random_items()` with a new helper `load_items()`
