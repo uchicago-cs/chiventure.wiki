@@ -10,11 +10,17 @@ Related issue (#1035) and PR.
 ### Introduce an `itemspec_t` struct 
 ...which contains the info for generating an item:
 `typedef struct itemspec {`
+
     `UT_hash_handle hh; `
+
     `char *item_name; // key`
+
     `double spawn_chance; // 0 ≤ p ≤ 1`
+
     `unsigned int min_num; // quantity lowerbound`
+
     `unsigned int max_num; // quantity upperbound`
+
 `} itemspec_t;`
 `typedef struct itemspec itemspec_hash_t; // to differentiate between pointers and hash tables`
 
