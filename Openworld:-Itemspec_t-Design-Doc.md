@@ -31,13 +31,21 @@ Along with new, init, and free helpers and tests.
 
 ### Add a itemspec hash table field to the `roomspec_t` struct:
 `typedef struct roomspec {
+
     char *room_name;
+
     char *short_desc;
+
     char *long_desc;
+
     int num_built;
-    item_hash_t *items; <--
-    itemspec_hash_t *itemspecs; // Add an itemspec_hash field in roomspec_t:
+
+    item_hash_t *items; 
+
+    itemspec_hash_t *itemspecs; // <-- new addition
+
     UT_hash_handle hh;
+
 } roomspec_t;`
 
 ### Replace `random_items()` with a new helper `load_items()`
