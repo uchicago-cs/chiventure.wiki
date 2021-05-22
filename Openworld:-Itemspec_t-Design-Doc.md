@@ -60,7 +60,7 @@ Algorithm:
 Declare and initialize `int item_count = 0`–– the total number of items (all types) that have been added to the room so far.
 
 Iterate over roomspec item hash–– for each item, query itemspec hash to look for a corresponding itemspec:
-1. If itemspec not found, spawn item with default settings: chance 100%, quantity 1 --> just realized this is not exactly the original behavior; the original picked items in a random order, not iterating over the hash
+1. If itemspec not found, spawn item with default settings: chance 100%, quantity 1
 2. Else (found), use spawn_chance to decide whether to spawn the items(s)
    2a. if decide not, set spawn quantity to 0
    2b. if decide to spawn, set spawn quantity as a random value within the specified lowerbound–upperbound (inclusive) range. Compare 
