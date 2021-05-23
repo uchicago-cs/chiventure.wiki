@@ -3,6 +3,8 @@
 Subject to PR #1086, Classes can be stored and loaded from WDL files.
 At the time of writing, the only WDL file with classes in chiventure is `/home/jcasey/cs/cmcs22000/chiventure/tests/wdl/examples/wdl/classes.wdl`
 
+The code that converts a WDL file to a game with classes lives in the WDL module.
+
 ## Only some class_t fields are currently supported
 
 Supported class_t fields are:
