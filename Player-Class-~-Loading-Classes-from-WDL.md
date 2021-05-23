@@ -1,7 +1,7 @@
 # Loading Classes from WDL
 
 Subject to PR #1086, Classes can be stored and loaded from WDL files.
-At the time of writing, the only WDL file with classes in chiventure is `/home/jcasey/cs/cmcs22000/chiventure/tests/wdl/examples/wdl/classes.wdl`
+At the time of writing, the only WDL file with classes in chiventure is `tests/wdl/examples/wdl/classes.wdl`
 
 The code that converts a WDL file to a game with classes lives in the WDL module.
 
@@ -24,14 +24,11 @@ Note that all other fields, including misspellings (case sensitive), are conside
 
 ## Example WDL file
 
+This comes from `tests/wdl/examples/wdl/classes.wdl`.  Unrelated sections of the file are omitted with `{ ... }`:
+
 ```
 {
-    "GAME": {
-        "start": "room_A",
-        "intro": "This is the intro for a test game, which is exactly like that in connected-rooms.wdl execpt it also has classes.",
-        "end": {
-            "in_room": "room_C"
-        }
+    "GAME": { ... }
     },
     "CLASSES": {
         "Knight": {
