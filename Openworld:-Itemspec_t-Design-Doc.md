@@ -5,9 +5,9 @@ e.g. Iron ingots have a random chance of spawning in minecraft village chests. W
 Related issue (#1035) and PR.
 
 
-## Changes
+# Changes
 
-### Introduce an `itemspec_t` struct 
+## Introduce an `itemspec_t` struct 
 ...which contains the info for generating an item:
 
 typedef struct itemspec {
@@ -29,7 +29,7 @@ typedef struct itemspec {
 Along with new, init, and free helpers and tests.
 
 
-### Add a itemspec hash table field to the `roomspec_t` struct:
+## Add a itemspec hash table field to the `roomspec_t` struct:
 
 typedef struct roomspec {
 
@@ -49,15 +49,14 @@ typedef struct roomspec {
 
 } roomspec_t;
 
-### Replace `random_items()` with a new helper `generate_items()`
+## Replace `random_items()` with a new helper `generate_items()`
 ...for generating based off of itemspec info:
 
 Type:
 `item_hash_t *generate_items(roomspec_t *roomspec);`
 
 
-Algorithm:
-
+### Algorithm:
 Declare and initialize `int item_count = 0`–– the total number of items (all types) that have been added to the room so far.
 
 Iterate over roomspec item hash–– for each item, query itemspec hash to look for a corresponding itemspec:
