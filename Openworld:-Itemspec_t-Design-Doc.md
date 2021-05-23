@@ -57,6 +57,7 @@ Type:
 
 
 Algorithm:
+
 Declare and initialize `int item_count = 0`–– the total number of items (all types) that have been added to the room so far.
 
 Iterate over roomspec item hash–– for each item, query itemspec hash to look for a corresponding itemspec:
