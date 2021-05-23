@@ -62,13 +62,14 @@ Declare and initialize `int item_count = 0`–– the total number of items (all
 Iterate over roomspec item hash–– for each item, query itemspec hash to look for a corresponding itemspec:
 1. If itemspec not found, spawn item with default settings: chance 100%, quantity 1
 2. Else (found), use spawn_chance to decide whether to spawn the items(s)
+
    2a. if decide not, set spawn quantity to 0
    2b. if decide to spawn, set spawn quantity as a random value within the specified lowerbound–upperbound (inclusive) range. Compare 
        (MAX_RAND_ITEMS - item_count) and selected quantity. 
-      2bi. If the first is smaller (insufficient space to add all items), add that many duplicates of the item to the rv hash. Then break 
+      
+       2bi. If the first is smaller (insufficient space to add all items), add that many duplicates of the item to the rv hash. Then break 
            out of the loop and return rv hash.
-      2bii. Else (enough space), add `quantity` number of item duplicates to the rv hash. 
-            Then continue to the next item. 
+       2bii. Else (enough space), add `quantity` number of item duplicates to the rv hash. Then continue to the next item. 
 
 Notes:
 - Each quantity within the range has an equal chance of being picked. 
