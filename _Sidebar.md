@@ -62,6 +62,7 @@
     * [Example Stats and Abilities](./Player-Class-~-Example-Stats-and-Abilities)
     * [Multiclassing: Design](./Player-Class-~-Multiclassing:-Design)
     * [Requirements, User Stories, Dependencies](./Player-Class-~-Requirements,-User-Stories,-Dependencies)
+    * [Loading Classes from WDL](./Player-Class-~-Loading-Classes-from-WDL)
   * Player
     * [Current Support & Integration with WDL](./Player-~-Current-Support-&-Integration-with-WDL)
     * [Interface Implementation Plan](./Player-~-Interface-Implementation-Plan)
