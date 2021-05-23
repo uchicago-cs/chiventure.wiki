@@ -28,8 +28,7 @@ This comes from `tests/wdl/examples/wdl/classes.wdl`.  Unrelated sections of the
 
 ```
 {
-    "GAME": { ... }
-    },
+    "GAME": { ... },
     "CLASSES": {
         "Knight": {
             "short_desc": "Knight's short description",
