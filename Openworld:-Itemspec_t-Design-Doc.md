@@ -69,6 +69,7 @@ Iterate over roomspec item hash–– for each item, query itemspec hash to look
       
 ----->2bi. If the first is smaller (insufficient space to add all items), add that many duplicates of the item to the rv hash. Then break 
            out of the loop and return rv hash.
+
 ----->2bii. Else (enough space), add `quantity` number of item duplicates to the rv hash. Then continue to the next item. 
 
 Notes:
