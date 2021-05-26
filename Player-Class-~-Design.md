@@ -8,14 +8,14 @@
   * Does not seem to support custom or modified dialogue.
 ## Data Structures
 * class_t struct
-  * char* Name
-  * char* Short description
-  * char* Long description
-  * obj_t* Attributes
-  * stats_t* Base Stats 
-  * effects_hash_t* Effects
-  * skill_inventory_t** Combat Actions
-  * UT_hash_handle Field for use by UTHASH macros
+  * `char* Name`
+  * `char* Short description`
+  * `char* Long description`
+  * `obj_t* Attributes`
+  * `stats_t* Base Stats`
+  * `effects_hash_t* Effects`
+  * `skill_inventory_t** Combat Actions`
+  * `UT_hash_handle Field for use by UTHASH macros`
 ## Modules
 ### class_structs
 * Holds the class structure, but has no functions.
@@ -24,43 +24,52 @@
   * Note: although these functions seem helpful, only class_new and class_free seems to have been implemented.
 
 * Create a new playerclass
-  * class_t* class_new(char* name, char* shortdesc, char* longdesc, obj_t* attr, stats_hash_t* stat, effects_hash_t* effect);
+  * `class_t* class_new(char* name, char* shortdesc, char* longdesc, obj_t* attr, stats_hash_t* stat, effects_hash_t* effect);`
 
 * Set values inside the playerclass
   * Set the name of the class
-    * int class_setname(class_t* c, char* name);
+    * `int class_setname(class_t* c, char* name);`
   * Set the description of the class
-    * int class_setdesc(class_t* c, char* desc);
+    * `int class_setdesc(class_t* c, char* desc);`
   * Set the attributes of the class to a new array of attributes
-    * int class_setattributes(class_t*, attribute_t** attributes);
+    * `int class_setattributes(class_t*, attribute_t** attributes);`
       * This function would need to be updated to use obj_t
   * Set the player stats of the class
-    * int class_setstat(class_t* c, stat_t* stat);
+    * `int class_setstat(class_t* c, stat_t* stat);`
   * Set the combat actions of the class
-    * int class_setcombat(class_t* c, combat_action_t** combat);
+    * `int class_setcombat(class_t* c, combat_action_t** combat);`
   * Set the non-combat actions of the class
-    * int class_setcustom_actions(class_t* c, game_action_t** custom);
+    * `int class_setcustom_actions(class_t* c, game_action_t** custom);`
 * Get values inside the playerclass
   * Get the name of the class
-    * char* class_getname(class_t* c);
+    * `char* class_getname(class_t* c);`
   * Get the description of the class
-    * char* class_getdesc(class_t* c);
+    * `char* class_getdesc(class_t* c);`
   * Get the list of attributes of the class
-    * attribute_t** class_getattributes(class_t* c);
+    * `attribute_t** class_getattributes(class_t* c);`
       * This function would need to be updated to use obj_t
   * Get the statistics of the class
-    * stat_t* class_getstat(class_t* c);
+    * `stat_t* class_getstat(class_t* c);`
   * Get the list of combat actions for the class
-    * combat_action_t** class_getcombat(class_t* c);
+    * `combat_action_t** class_getcombat(class_t* c);`
   * Get the list of game actions for the class
-    * game_action_t** class_getcustom_action(class_t* c);
+    * `game_action_t** class_getcustom_action(class_t* c);`
 * Free a playerclass
-  * void class_free(class_t* c);
+  * `void class_free(class_t* c);`
 
-### class_item_restriction
-  * Set a class restriction on an item
-    * int set_item_restriction(item_t* item, class_t* class);
-  * Get the class restriction on an item
-    * bool get_class_restriction(item_t* item, class_t* class);
+### class items
 
-Updated 4/23/2021 to account for changes to structures or unimplemented parts of the design.
+* Add a multiplier to an item for a given class:
+  * `int add_item_multiplier(item_t* item, class_t* class, double multiplier);`
+* Lookup the multiplier for a class-item pair:
+  * `double get_class_item_multiplier(item_t* item, class_t* class);`
+* Remove the multiplier for a class-item pair:
+  * `int remove_item_multiplier(item_t* item, class_t* class);`
+* Add a restricted class to an item:
+  * `int add_item_restriction(item_t* item, class_t* class);`
+* Lookup if an class is restricted from a certain item:
+  * `bool is_restricted(item_t* item, class_t* class);`
+* Remove a class item restriction:
+  * `int remove_item_restriction(item_t* item, class_t* class);`
+
+Updated 5/25/2021 to account for changes to structures or unimplemented parts of the design.
