@@ -15,7 +15,7 @@
   * `stats_t* Base Stats`
   * `effects_hash_t* Effects`
   * `skill_inventory_t** Combat Actions`
-  * `UT_hash_handle Field for use by UTHASH macros`
+  * `UT_hash_handle` Field for use by UTHASH macros
 ## Modules
 ### class_structs
 * Holds the class structure, but has no functions.
