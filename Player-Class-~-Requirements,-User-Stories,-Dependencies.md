@@ -1,9 +1,3 @@
-### Key Features
-1. Provide basic classes for game developers to utilize
-1. Provide framework for game developers to create their own classes in place of or in addition to our provided classes
-1. Work with rpg-battle and rpg-playerstats teams to implement specific combat statistics / effects for different classes
-1. Work with other teams to implement additional game functionality based on class, such as custom dialogue, custom NPC names, custom item usage, etc.
-
 ### General Questions
 * Do we want users to be able to add their own classes or do we provide them prefixed classes? 
   * Game Developers add new classes – not users 
