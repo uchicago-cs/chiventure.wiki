@@ -41,5 +41,5 @@ As a player, I love having a branching (combat) skill tree unique to/based on my
 As a player, I want my choice of class to have direct meaningful changes on my character that represent the class I’ve chosen
 * Changes in player stats based on class themes
 * Different dialogue options and ways of interacting with the game world
-
+* Different competencies with items based on my chosen class
 
