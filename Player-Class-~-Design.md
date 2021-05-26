@@ -1,11 +1,14 @@
 # Design
 ## Key Features
-* Provide basic classes for game developers to utilize
-* Provide framework for game developers to create their own classes in place of or in addition to our provided classes
-* Work with rpg-battle team to implement specific combat statistics / effects for different classes
-* Work with other teams to implement additional game functionality based on class, such as custom dialogue, custom NPC names, custom item usage, etc.
-  * Currently supports npc class and class restrictions on items.
-  * Does not seem to support custom or modified dialogue.
+1. Provide basic prefabricated classes for game developers to utilize
+2. Provide framework for game developers to create their own classes in place of or in addition to our prefabricated classes
+3. Allow for multiclassing (a single player using more than one class)
+4. Allow certain player classes to use items more or less effectively
+5. Work with rpg-battle team to implement specific combat statistics / effects for different classes (in progress)
+6. Work with other teams to implement additional game functionality based on class, such as custom dialogue, custom NPC names, usage, etc. (in progress)
+***
+
+
 ## Data Structures
 * class_t struct
   * `char* Name`
