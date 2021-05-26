@@ -22,8 +22,9 @@
 * Game Developers
   * I want to add a new class
   * I want to use an existing class (i.e. mage, knight, etc.)
-  * I want specific items to only be accessible to a given class
+  * I want specific items to only be accessible to given classes, and other classes to be able to be more proficient at using these items
   * I want dialogue options only available to a specific class
+
 
 ### User Stories
 
