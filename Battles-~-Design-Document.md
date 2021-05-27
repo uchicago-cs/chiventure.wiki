@@ -12,7 +12,7 @@ Though we were able to complete a lot this quarter, there were some things we wi
 * `battle_structs.h`
 
 **Structs:**
-* `item_t`: A doubly-linked list containing all information for an item to be used in battle. 
+* `battle_item_t`: A doubly-linked list containing all information for an item to be used in battle. 
   * `int id`: The ID number used to differentiate between items.
   * `int quantity`: The number of this item in a player's inventory.
   * `int durability`: The durability of the item (not implemented yet).
@@ -43,6 +43,10 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `int max_hp`: The max HP of the combatant.
   * `int xp`: The current XP of the combatant.
   * `int level`: The current level of the combatant.
+
+* `stat_changes_t`: A struct containing all information related to a combatant's attributes. 
+  * `int turns_left`: the number of turns the status effect has remaining
+  * The rest of the fields are identical to `stat_t`
 
 * `enum difficulty_t`: Used as an input in `give_move()`, `enum difficulty` specifies the type of move to be returned.
   * `BATTLE_AI_NONE`: No AI setting.
@@ -96,15 +100,15 @@ Though we were able to complete a lot this quarter, there were some things we wi
 The Battle Flow module depends on the rest of the modules to control what happens in the battle in runtime. The functions in Battle Flow are at a higher level, so functions can make use of the more specific functions in the lower modules to carry out each step of the battle. The `battle_print` files, though not initially part of our design, were included in this module because they keep track of the battle flow by returning messages relevant to the current battle.
 
 **Structs:**
-* `player_t`: The player struct in the general chiventure game.
+* `battle_player_t`: The player struct in the general chiventure game.
   * `char* player_id`: A short description of the player.
   * `class_t* class`: The class of the player.
   * `stat_t* stats`: The stats of the player.
   * `move_t* moves`: The moves of the player.
   * `item_t* items`: The inventory of the player
 
-* `game_t`: Struct representing the game for game-state
-  * `player_t* player`: The player.
+* `battle_game_t`: Struct representing the game for game-state
+  * `battle_player_t* player`: The player.
   * `battle_t* battle`: The battle.
 
 * `npc_enemy_t`: Stub used for demonstration purposes; this is outdated and we have since mostly converted over to combatant_t but did not have time to change this over. 
