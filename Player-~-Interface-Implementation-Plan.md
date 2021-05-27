@@ -90,9 +90,9 @@ To allow for `class_t` objects to fully serve this purpose, the player module wi
 
 ## Skilltrees
 We currently predict that basic getter/setter functions to access player skills will be required. These functions may be:
-* `player_add_combat_skill()` and `player_add_noncombat_skill()` to add a given skill to the player's `player_combat_skills` or `player_noncombat_skills` skill inventories
-* `player_remove_combat_skill()` and `player_remove_noncombat_skill()` to remove given skill from either respective field
-* `player_has_combat_skill()` and `player_has_noncombat_skill()` to check if a player has a given skill
+* `player_add_skill()` to add a given skill to the player's skill inventory
+* `player_remove_skill()` to remove a given skill 
+* `player_has_skill()` to check if a player has a given skill
 
 ## Quests
 After discussion with the quest team, a `player_quests` field should be added to the player struct to keep track of currently assigned quests. We can use existing functionality within the quests module to create the following functions:
