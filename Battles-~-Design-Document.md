@@ -26,7 +26,7 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `struct item *prev`: The previous item in the inventory. If first item, it points to HEAD.
 
 * `move_t`: A doubly-linked list containing all information for a move that can be used in battle. 
-  * `item_t *item`: The item to be used in a move.
+  * `battle_item_t *item`: The item to be used in a move.
   * `int id`: The ID number used to differentiate between moves.
   * `char* info`: A short description of the move.
   * `bool attack`: Clarifies if the item can be used in battle.
@@ -76,7 +76,7 @@ Though we were able to complete a lot this quarter, there were some things we wi
   * `class_t *class`: The combatant's class. Refer to `playerclass/class_structs.h` for more information.
   * `stat_t *stats`: The stats of the combatant.
   * `move_t *moves`: The available moves to the combatant.
-  * `item_t *items`: The combatant's inventory.
+  * `battle_item_t *items`: The combatant's inventory.
   * `struct combatant *next`: The next combatant; NULL if last combatant. Adds support for battles between more than 1 enemy or player, but this has not been implemented yet. 
   * `struct combatant *prev`: The previous combatant; if first move, points to HEAD.
 
@@ -105,7 +105,7 @@ The Battle Flow module depends on the rest of the modules to control what happen
   * `class_t* class`: The class of the player.
   * `stat_t* stats`: The stats of the player.
   * `move_t* moves`: The moves of the player.
-  * `item_t* items`: The inventory of the player
+  * `battle_item_t* items`: The inventory of the player
 
 * `battle_game_t`: Struct representing the game for game-state
   * `battle_player_t* player`: The player.
@@ -116,7 +116,7 @@ The Battle Flow module depends on the rest of the modules to control what happen
   * `class_t* class`: The class of the enemy.
   * `stat_t* stats`: The stats of the enemy.
   * `move_t* moves`: The moves of the enemy.
-  * `item_t* items`: The inventory of the enemy
+  * `battle_item_t* items`: The inventory of the enemy
   * `difficulty_t* ai`: The type of move the AI module will return.
   * `struct npc_enemy_t *next`: The next enemy in the battle. NULL if last enemy.
   * `struct npc_enemy_t *prev`: The previous enemy in the battle. If first enemy, it points to HEAD.
