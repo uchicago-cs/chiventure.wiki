@@ -7,7 +7,12 @@ These are some general idea for NPC graphic and dialogue. With one being a heads
 ![Pokémon NPC and Dialogue](https://www.smogon.com/forums/attachments/20200814_221743-jpg.269023/)![NPC headshot and dialogue](https://miro.medium.com/max/2236/1*41XXOqBMQFxb3nmmfIcYoQ.gif)
 
 ### Information Needed
-* string id - to store graphics of npc's with
-* dialogue tree hash table - to populate the dialogue box from NPC's
+* char npc_id - A string to store graphics of npc's with
+* convo_t *dialogue - Dialogue tree hash table to populate the dialogue box from NPC's
 
 #### Next Steps
+* Work with NPC team to tie an image to the npc_id which is in inside the NPC struct.
+* Create a game where it calls the npc_id and has the NPC come on the game.
+* Look into the image file to see how to store and utilize given images.
+* Tackle how to handle dialogue options that are larger than the textbox (want all text/box to be uniform for all dialogue). _Example could be having a tab or scroll function to look through the rest of the dialogue_
+
