@@ -24,7 +24,7 @@
   * Graphics
     * [Design Plan](./Graphics-~-Design-Plan)
     * [Design document for integrating split screen graphics with chiventure](./Graphics-~-Design-document-for-integrating-split-screen-graphics-with-chiventure)
-    * [Design Document for NPC Graphics and Dialogue](./Graphics-~-Design Document for NPC Graphics and Dialogue)
+    * [Design Document for NPC Graphics and Dialogue](./Graphics-~-Design-Document-for-NPC-Graphics-and-Dialogue)
     * [Feature Wishlist (Spring 2021)](./Graphics-~-Feature-Wishlist-(Spring-2021))
     * [Installing and Building raylib on a VM](./Graphics-~-Installing-and-Building-raylib-on-a-VM)
     * [LibSDL Research](./Graphics-~-LibSDL-Research)
