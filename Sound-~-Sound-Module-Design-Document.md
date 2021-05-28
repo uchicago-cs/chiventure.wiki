@@ -13,15 +13,28 @@ Hash table for the sound_t* structs (takes time & space) vs for only a path_to_f
 - can hash tables come with the sound_t* structs without users having to load it each time when using our library? 
 
 ```C
-typedef struct Sound{
-char* Path_to_sound_file
-char* File_type
-int Duration
-char* Name
-} sound_t
+ typedef struct{
+     // type of sound
+     SoundType type;
+     // name of sound
+     char* name;
+     // wav file information
+     SDL_AudioSpec wavSpec;
+     uint32_t wavLength;
+     uint8_t *wavBuffer;
+     //below for hash table
+     int id; 
+     // makes struct hashable
+     UT_hash_handle hh; 
+ } sound_t;
 ```
 
-The current sound structure includes Path_to_sound_file, File_type, Duration, Name. Path_to_sound_file will locate the directory where the sound folder will be. File_type will specify the sound file extension that will be used. Duration describes the length of the sound file to be played. Name specifies the name of the sound that will be used.
+The current sound structure includes SoundType type, name, File_type, wavSpec, wavLength, wavBuffer, id, hh. SoundType will define whether the sound is for background or sound effect, as defined as
+```C
+typedef enum {BACKGROUND, SOUND_EFFECT} SoundType;
+```
+
+Name will be the name of the sound file. wavSpec is SDL structure that describes the wav information of the wav sound file. wavLength describes the length of the sound file. wavBuffer is where the audio buffer will be stored. id and hh are used for hash table.
 
 # Modules 
 ## Load & Save Module
