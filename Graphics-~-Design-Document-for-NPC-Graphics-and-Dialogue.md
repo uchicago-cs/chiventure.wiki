@@ -7,7 +7,7 @@ These are some general idea for NPC graphic and dialogue. With one being a heads
 ![Pokémon NPC and Dialogue](https://www.smogon.com/forums/attachments/20200814_221743-jpg.269023/)![NPC headshot and dialogue](https://miro.medium.com/max/2236/1*41XXOqBMQFxb3nmmfIcYoQ.gif)
 
 ### Information Needed
-string id - to store graphics of npc's with
-dialogue tree hash table - to populate the dialogue box from NPC's
+* string id - to store graphics of npc's with
+* dialogue tree hash table - to populate the dialogue box from NPC's
 
 #### Next Steps
