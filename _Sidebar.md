@@ -7,7 +7,6 @@
     * [Teleportation Effect Design](./Action-Management-~-Teleportation-Effect-Design)
   * Battles
     * [Design Document](./Battles-~-Design-Document)
-    * [Existing Code Review](./Battles-~-Existing-Code-Review)
     * [Text Based Combat in Other Games](./Battles-~-Text-Based-Combat-in-Other-Games)
     * [User Stories](./Battles-~-User-Stories)
     * [Wishlist](./Battles-~-Wishlist)
