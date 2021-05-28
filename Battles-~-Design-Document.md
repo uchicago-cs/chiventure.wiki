@@ -14,6 +14,8 @@ Though we were able to complete a lot this quarter, there were some things we wi
 **Structs:**
 * `battle_item_t`: A doubly-linked list containing all information for an item to be used in battle. 
   * `int id`: The ID number used to differentiate between items.
+  * `bool is_weapon`: Clarifies if the item is a weapon.
+  * `int effectiveness_decrement`: the value to decrement durability with each use. 
   * `int quantity`: The number of this item in a player's inventory.
   * `int durability`: The durability of the item (not implemented yet).
   * `char* name`: The name of the item.
@@ -111,29 +113,19 @@ The Battle Flow module depends on the rest of the modules to control what happen
   * `battle_player_t* player`: The player.
   * `battle_t* battle`: The battle.
 
-* `npc_enemy_t`: Stub used for demonstration purposes; this is outdated and we have since mostly converted over to combatant_t but did not have time to change this over. 
-  * `char* npc_id`: A short description of the enemy.
-  * `class_t* class`: The class of the enemy.
-  * `stat_t* stats`: The stats of the enemy.
-  * `move_t* moves`: The moves of the enemy.
-  * `battle_item_t* items`: The inventory of the enemy
-  * `difficulty_t* ai`: The type of move the AI module will return.
-  * `struct npc_enemy_t *next`: The next enemy in the battle. NULL if last enemy.
-  * `struct npc_enemy_t *prev`: The previous enemy in the battle. If first enemy, it points to HEAD.
-
-* `chiventure_ctx_battle`: Similar to chiventure_ctx_t, but with an additional field for status. 
-  * `game* game`: The current game.
+* `chiventure_ctx_battle_t`: Similar to chiventure_ctx_t, but with an additional field for status. 
+  * `battle_game t* game`: The current game.
   * `battle_status_t status`: The status of the current battle.
 
 **Functions:**
 * `start_battle()`: Begins the battle and initializes all required structs using `set_battle()`.
-* `set_player()`: Converts a chiventure player struct into a combatant struct.
-* `set_enemies()`: Converts an NPC enemy struct into a combatant struct.
+* `set_battle_player()`: Converts a chiventure player struct into a combatant struct.
+* `set_enemy()`: Sets up all enemy combatant structs for a new battle.
 * `set_battle()`: Initializes all required structs.
 * `battle_flow()`: Runs the battle itself; controls turns, players, manages HP, among other items.
+* `enemy_make_move()`: Helper function for battle_flow.
 * `new_ctx_player()`: Allocates memory for and initializes values for a new player struct.
-* `new_npc_enemy()`: Allocates memory for and initializes values for a new enemy struct.
-* `new_game()`: Allocates memory for and initializes values for a new game struct.
+* `new_battle_game()`: Allocates memory for and initializes values for a new game struct.
 * `print_start_battle()`: Returns a message to be printed at the start of the battle.
 * `print_battle_move()`: Returns a message describing a combatant's move.
 * `print_hp()`: Returns a message describing a combatant's HP.
@@ -156,9 +148,18 @@ The Battle State Module initializes, allocates, and frees memory for all of the 
 * `combatant_init()`: Initializes values in the `combatant_t` struct.
 * `combatant_free()`: Frees the allocated memory for 1 combatant in a `combatant_t` struct.
 * `combatant_free_all()`: Frees all combatants in the doubly-linked `combatant_t` struct.
+* `stat_changes_new()`: Initialize an empty stat_changes struct.
+* `stat_changes_init()`: Creates a new stat_changes struct.
+* `stat_changes_free_node()`: Frees a stat_changes struct from memory.
+* `stat_changes_add_node()`: Creates an empty stat_changes node at the end of a given stat_changes_t struct.
+* `stat_changes_free_all()`: Frees a list of stat_changes structs from memory.
+* `stat_changes_remove_node()`: Removes a given stat_changes node from the list it's in.
+* `stat_changes_turn_increment()`: Decrements all turn counts in the stat_changes struct by 1.
+* `stat_changes_undo()`: Undoes the temporary stat changes.
+* `stat_changes_append_node()`: Appends a node to the end of a stat_changes struct.
 * `battle_new()`: Allocates memory for and calls `battle_init()` to initialize the `battle_t` struct.
 * `battle_init()`: Initializes values in the `battle_t` struct.
-* `battle_free()`: Frees allocated memory for a `battle_t` struct
+* `battle_free()`: Frees allocated memory for a `battle_t` struct.
 * `move_new()`: Allocates memory for and calls `move_init()` to initialize the `move_t ` struct.
 * `move_init()`: Initializes values in the `move_t ` struct.
 * `move_free()`: Frees allocated memory for a `move_t` struct
@@ -176,10 +177,12 @@ The Logic Handler module reads and updates the battle state during battle by man
 * `check_target()`: Checks the targets of a move to see if they exist and are targetable
 * `battle_over()`: Checks if battle is over; returns a `battle_status_t` struct. 
 * `goes_first()`: Determines what player goes first; combatant with the higher speed stat goes first. 
-* `find_item()`: Finds the desired item in the given combatant's inventory.
-* `consume_item()`: Applies the effects of the item to the combatant's stat struct.
-* `use_item()`: Calls `consume_item()` and decrements the quantity of the item by 1. 
+* `find_battle_item()`: Finds the desired item in the given combatant's inventory.
+* `consume_battle_item()`: Applies the effects of the item to the combatant's stat struct.
+* `use_battle_item()`: Calls `consume_item()` and decrements the quantity of the item by 1. 
+* `remove_battle_item()`: Removes a battle item from a combatant's list of battle items.
 * `award_xp()`: Awards XP to a player by increasing the XP stat. 
+* `stat_changes_add_item_node()`: Adds new temporary status changes from an item.
 
 ## AI Module
 
@@ -195,3 +198,19 @@ The AI module deals with functions specific to only the AI player. General funct
 * `find_random()`: Returns a random enemy move; called by `give_move()`.
 * `find_greedy()`: Returns the move that will deal the most damage to the player; called by `give_move()`.
 * `damage()`: Calculates the damage to be dealt by enemy to player but does **_NOT_** apply damage; used by `find_greedy()` to find the greediest move. 
+
+## Default Module
+
+### Relevant Files:
+* `battle_default_objects.h`
+* `battle_default_objects.c`
+
+### Description:
+The default module contains five functions that help to generate random default battle_item_t items (consumables or weapons), as well as default moves, and stats. This is in case the developer does not want to customize their own items we can provide a small selection of default ones. 
+
+**Functions:**
+* `randnum()`: This generates a random integer between two bounds
+* `get_random_default_consumable()`: Generates a random consumable item from a list of previously-initialized consumables.
+* `get_random_default_weapon()`: Generates a random weapon item from a list of previously-initialized weapons.
+* `get_random_default_move()`: Generates a random move from a list of previously-initialized moves.
+* `get_random_default_stat()`: Generates a random stat from a list of previously-initialized stats.
