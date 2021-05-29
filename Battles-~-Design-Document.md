@@ -122,7 +122,9 @@ The Battle Flow module depends on the rest of the modules to control what happen
 * `set_battle_player()`: Converts a chiventure player struct into a combatant struct.
 * `set_enemy()`: Sets up all enemy combatant structs for a new battle.
 * `set_battle()`: Initializes all required structs.
-* `battle_flow()`: Runs the battle itself; controls turns, players, manages HP, among other items.
+* `battle_flow_move()`: Takes in a move and target, and executes the intended move, returns a string with the results of executing the move
+* `battle_flow_item()`: Currently works with consumables, Takes in an item and allows the player to consume it, also return a string containing info about the changes.
+* `battle_flow_list()`: Takes in a string currently only works for "moves, and items" and returns a string with the appropriate list.
 * `enemy_make_move()`: Helper function for battle_flow.
 * `new_ctx_player()`: Allocates memory for and initializes values for a new player struct.
 * `new_battle_game()`: Allocates memory for and initializes values for a new game struct.
@@ -131,7 +133,7 @@ The Battle Flow module depends on the rest of the modules to control what happen
 * `print_hp()`: Returns a message describing a combatant's HP.
 * `print_battle_winner()`: Returns a message describing the combatant who won and the amount of XP gained.
 
-
+All battle_flow_[] functions currently work by completing actions and and returning strings to be printed to the CLI
 ## Battle State Module
 
 ### Relevant Files:
