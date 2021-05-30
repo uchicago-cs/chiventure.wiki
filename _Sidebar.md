@@ -18,6 +18,7 @@
     * [Possible uses to make changes in the game state.](./Custom-Scripts-~-Possible-uses-to-make-changes-in-the-game-state.)
     * [Preliminary Design Ideas for Incorporation with Current Source Code](./Custom-Scripts-~-Preliminary-Design-Ideas-for-Incorporation-with-Current-Source-Code)
   * DSL
+    * [Intro to the DSL Feature](./DSL-~-Intro to the DSL Feature)
     * [DSL Grammar](./DSL-~-DSL-Grammar)
     * [User Stories](./DSL-~-User-Stories)
   * [Feature Wishlist](./Feature-Wishlist)
