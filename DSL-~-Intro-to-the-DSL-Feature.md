@@ -1,4 +1,4 @@
-Since the DSL parser is written in Python, there are no user-facing header file interfaces as there would be if it was written in C. However, we still separated our code into modules that served distinct purposes.
+The DSL feature parses the Domain Specific Language of chiventure into the WDL that can be processed by chiventure. This feature is written in Python, which means that there are no header files that function as user-facing interfaces. However, we still separated our code into modules that serve distinct purposes.
 
 # Directory Structure
 
