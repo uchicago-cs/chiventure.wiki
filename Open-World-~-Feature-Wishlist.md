@@ -24,8 +24,8 @@ This quarter the RPG-Openworld team was able to accomplish a lot and got a great
 ***Refactoring:***
 
  - Refactor level-oriented generation code by creating a speclist-filtering helper (see issue [#982](https://github.com/uchicago-cs/chiventure/issues/982))
- - Reorganize level-oriented generation structs into a new `levelspec_t` struct (see issue [#1034](https://github.com/uchicago-cs/chiventure/issues/1034))
  - Convert `room_generate()` into a general purpose, single-room loading + connecting function (see issue [#1033](https://github.com/uchicago-cs/chiventure/issues/1033))
+ - Reorganize level-oriented generation structs into a new `levelspec_t` struct (see issue [#1034](https://github.com/uchicago-cs/chiventure/issues/1034))
 
 ### What We Wished For:
 
