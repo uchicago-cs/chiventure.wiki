@@ -13,7 +13,7 @@ This quarter the RPG-Openworld team was able to accomplish a lot and got a great
 
  - Where rooms are generated randomly according to the player's level (see issue [#882](https://github.com/uchicago-cs/chiventure/issues/882))
 
-***Autogeneration of rooms within a radius:***
+***Autogeneration Of Rooms Within A Radius:***
 
  - Where n number of rooms are generated randomly around the current room in each direction, i.e. north, south, east and west (see issue [#925](https://github.com/uchicago-cs/chiventure/issues/925))
 
