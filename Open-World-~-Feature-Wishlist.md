@@ -11,7 +11,7 @@ This quarter the RPG-Openworld team was able to accomplish a lot and got a great
 
 ***Level-Oriented Room Generation:***
 
- - Where rooms are generated randomly according to the player's level (see issue [#1039](https://github.com/uchicago-cs/chiventure/issues/1039))
+ - Where rooms are generated randomly according to the player's level (see issue [#882](https://github.com/uchicago-cs/chiventure/issues/882))
 
 ***Autogeneration of rooms within a radius:***
 
@@ -24,6 +24,7 @@ This quarter the RPG-Openworld team was able to accomplish a lot and got a great
 ***Refactoring:***
 
  - Refactor level-oriented generation code by creating a speclist-filtering helper (see issue [#982](https://github.com/uchicago-cs/chiventure/issues/982))
+ - Reorganize level-oriented generation structs into a new `levelspec_t` struct (see issue [#1034](https://github.com/uchicago-cs/chiventure/issues/1034))
  - Convert `room_generate()` into a general purpose, single-room loading + connecting function (see issue [#1033](https://github.com/uchicago-cs/chiventure/issues/1033))
 
 ### What We Wished For:
