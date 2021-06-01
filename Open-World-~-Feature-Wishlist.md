@@ -1,7 +1,7 @@
 # RPG-Openworld's Feature Wishlist
 ## Team (2021): Justin Shin, Mingyan Wang, Sumaiya Ahmed
 ***
-This quarter's RPG-Openworld team achieved a lot. Since Openworld is still currently a very isolated feature our hope is that future openworld developers will prioritize doing joint projects with other RPG teams to incorporate diverse functionality into our module–– there are countless ways (e.g. effects, NPCs, battles) in which we can expand. 
+The RPG-Openworld team this quarter achieved a lot. Unfortunately, Openworld is still currently a very isolated module. We hope that future openworld developers will prioritize 1) doing joint projects with other RPG teams to incorporate diverse functionality into our module–– there are countless ways (e.g. effects, NPCs, battles) in which we can expand–– as well as 2) implementing static/dynamic integration (which would need WDL support for openworld structs/types).
 
 ## Team (2020): Nicole Avila, Carolina Calderon, Chanik Bryan Lee, Eddy Rose
 
