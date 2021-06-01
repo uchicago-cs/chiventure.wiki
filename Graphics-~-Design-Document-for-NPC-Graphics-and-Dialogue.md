@@ -10,7 +10,43 @@ These are some general idea for NPC graphic and dialogue. With one being a heads
 * char npc_id - A string to store graphics of npc's with
 * convo_t *dialogue - Dialogue tree hash table to populate the dialogue box from NPC's
 
-#### Next Steps
+#### npc_gui.h Design
+`
+#ifndef NPC_GUI_H
+#define NPC_GUI_H
+
+#include "common/ctx.h"
+#include "ui/ui_ctx.h"
+#include "npc/npc.h"
+
+/* npc_graphic
+ * Overlays an image of an NPC that associates with a npc_id on the background.
+ *
+ * Parameters:
+ *    - char *npc_id: A string that is a NPC identifier
+ *
+ * Returns:
+ *    - 0: Failed
+ *    - 1: Success
+ */
+int npc_graphic(char *npc_id);
+
+/* dialogue_graphic
+ * Overlays an text box of an NPC dialogue that associates with a npc_id on the background.
+ *
+ * Parameters:
+ *    - char *npc_id: A string that is a NPC identifier
+ *
+ * Returns:
+ *    - 0: Failed
+ *    - 1: Success
+ */
+int dialogue_graphic(char *npc_id);
+
+#endif
+`
+
+##### Next Steps
 * Work with NPC team to tie an image to the npc_id which is in inside the NPC struct.
 * Create a game where it calls the npc_id and has the NPC come on the game.
 * Look into the image file to see how to store and utilize given images.
