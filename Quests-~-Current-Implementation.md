@@ -1,0 +1,1 @@
+As of spring 2021, quest functionality has significantly changed since the design outlined in [the original design document](https://github.com/uchicago-cs/chiventure/wiki/Quests-~-Design-Document).
