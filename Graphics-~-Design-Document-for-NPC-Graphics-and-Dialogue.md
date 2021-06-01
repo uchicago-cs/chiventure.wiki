@@ -13,7 +13,7 @@ These are some general idea for NPC graphic and dialogue. With one being a heads
 #### npc_gui.h Design
 
 `#ifndef NPC_GUI_H`
-#define NPC_GUI_H
+`#define NPC_GUI_H`
 
 #include "common/ctx.h"
 #include "ui/ui_ctx.h"
