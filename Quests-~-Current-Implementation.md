@@ -1,1 +1,135 @@
 As of spring 2021, quest functionality has significantly changed since the design outlined in [the original design document](https://github.com/uchicago-cs/chiventure/wiki/Quests-~-Design-Document).
+
+## Quest Features
+### Structure of a quest
+Quests are currently implemented as a doubly-linked non-binary tree of achievements. Achievements presently must be completed **in order** going from the root to any leaf of the tree to complete a quest. Below are the structs that presently make up a quest:
+```C
+typedef struct mission {
+    item_t *item_to_collect;
+    npc_t *npc_to_meet;
+} mission_t;
+
+typedef struct achievement {
+    mission_t *mission;
+    char *id;
+    bool completed;     //0 is not completed, 1 is completed
+} achievement_t;
+
+typedef struct achievement_tree {
+    achievement_t *achievement;
+    struct achievement_tree *parent;     //parent node of achievement
+    struct achievement_tree *rsibling;     //the nearest right-hand sibling of the achievement node
+    struct achievement_tree *lmostchild;     //the leftmost child of the achievement node
+} achievement_tree_t;
+
+typedef struct quest {
+    UT_hash_handle hh;
+    long int quest_id;
+    achievement_tree_t *achievement_tree;
+    item_t *reward;
+    int status;  
+} quest_t;
+
+typedef struct quest quest_hash_t;
+```
+These four structs are the basis of quest functionality. The fifth struct makes a quest hashable so that each quest can be referenced by a `quest_id`.
+
+In addition to new, init, and free functions for each struct, we also provide the following functionality:
+```C
+/* Adds an achievement to the tree given an parent tree id
+ *
+ * Parameters:
+ * - quest: pointer to a quest 
+ * - achievement_to_add: pointer to an achievement to add to the list
+ * - parent_id: string that is parent achievement's id
+ * 
+ * Returns:
+ * - SUCCESS 
+ * - FAILURE 
+ */
+int add_achievement_to_quest(quest_t *quest, achievement_t *achievement_to_add, char *parent_id);
+
+/* Updates a quest's status to started
+ *
+ * Parameter:
+ * - quest: pointer to quest to be marked started
+ * 
+ * Returns:
+ * - SUCCESS 
+ * - FAILURE
+ */
+int start_quest(quest_t *quest);
+
+/* Updates a quest's status to failed
+ *
+ * Parameter:
+ * - quest: pointer to quest to be marked failed
+ * 
+ * Returns:
+ * - SUCCESS 
+ * - FAILURE
+ */
+int fail_quest(quest_t *quest);
+
+/* Completes an achievement in a quest by checking if a given
+ * achievement ID matches any incomplete achievements in the
+ * appropriate level of the achievement tree.
+ * 
+ * Parameters:
+ * - quest: pointer to the quest
+ * - id: the string identifier of the completed achievement
+ *
+ * Returns:
+ * - SUCCESS
+ * - FAILURE
+ */
+int complete_achievement(quest_t *quest, char *id);
+
+/* Checks if a quest is completed
+ * 
+ * Parameter:
+ * - quest: pointer to the quest
+ *
+ * Returns:
+ * - 0 if quest is incomplete
+ * - 1 if quest is complete
+ */
+int is_quest_completed(quest_t *quest);
+
+/* Checks a quest's status.
+ *
+ * Parameter:
+ * - quest: pointer to a quest
+ * 
+ * Returns: 
+ * - the quest's status code, as described in quests_structs.h
+ */
+int get_quest_status(quest_t *quest);
+
+/* Returns the quest's reward item if the quest has been completed.
+ *
+ * Parameter:
+ * - quest: pointer to a quest
+ * 
+ * Returns:
+ * - the quest's reward item
+ * - NULL if the quest is incomplete
+ * 
+ * Note:
+ * The status of the quest should first be checked before this function is called
+ */
+item_t *complete_quest(quest_t *quest);
+```
+Quests are not fully integrated into chiventure at the moment.
+
+### Potential future features
+* Have different quest endpoints give different rewards, as well as intermediate rewards (AKA: move reward struct into achievements instead of in quests). We recommend starting with this.
+* Add a boolean "Locked/Unlocked" achievement status to allow for unordered quests, skill requirements, etc.
+  * This also includes major refactoring of the existing tree functionality, since they currently only allow for ordered quests
+* Create a graphical/textual display of quest trees so that the player can see the objectives
+* Convert quest_id from long int to char* and update functions accordingly
+* Loading a quest from the object store - there is no functionality surrounding this currently.
+* Incorporating quests in the player struct
+* Functionality to delete all/some quests from a hash table
+* Fully integrate quests into chiventure
+* Strengthen tests - they were just refactored and don’t totally test tree functionality
