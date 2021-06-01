@@ -11,7 +11,8 @@ These are some general idea for NPC graphic and dialogue. With one being a heads
 * convo_t *dialogue - Dialogue tree hash table to populate the dialogue box from NPC's
 
 #### npc_gui.h Design
-`#ifndef NPC_GUI_H
+
+`#ifndef NPC_GUI_H`
 #define NPC_GUI_H
 
 #include "common/ctx.h"
@@ -42,7 +43,7 @@ int npc_graphic(char *npc_id);
  */
 int dialogue_graphic(char *npc_id);
 
-#endif`
+#endif
 
 ##### Next Steps
 * Work with NPC team to tie an image to the npc_id which is in inside the NPC struct.
