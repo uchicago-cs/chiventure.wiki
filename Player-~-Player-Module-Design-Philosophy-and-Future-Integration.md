@@ -47,7 +47,6 @@ The player module also significantly reduces cognitive load when updating data s
 ## Creating a new player
 New `player_t` structs in chiventure are currently created using the `player_new()` function. This function only takes in one string argument for the player's ID. Despite the many fields in a given `player_t` struct, game developers may not wish to use every RPG feature in their games. For this reason, creating a new player will only initialize a player ID. Other fields in a player struct can be updated using many of the functions described in `player.h`.
 
-(The information below is contingent upon the merging of Pull Request [#1123](https://github.com/uchicago-cs/chiventure/pull/1123).)
 One important field of note is `player_t`'s `player_class` field. Classes, as currently stored in `class_t` structs, are intended to store basic information about a playerclass that will set starting values for players who choose a given class. For this reason, the `player_set_class()` function is unique in that it will create deep copies in memory to copy over the starting information of a class.
 
 As of (5/30/2021), class_t objects are defined as:
@@ -96,7 +95,7 @@ Many of the functions included in `player.h` and `player.c` are solely used as "
 
 The current plan (which is mostly implemented) for integrating the functionalities provided by modules of other RPG teams into the player module is outlined in our [interface plan](https://github.com/uchicago-cs/chiventure/wiki/Player-~-Interface-Implementation-Plan). 
 
-Currently, the player module has implemented all desired functions outlined in the Stats/Effects ([Issue #952](https://github.com/uchicago-cs/chiventure/issues/952)), Skilltrees ([also Issue #952](https://github.com/uchicago-cs/chiventure/issues/952)), and Playerclass ([Issue #1057](https://github.com/uchicago-cs/chiventure/issues/1057), once PR #1123 is merged) sections of the plan. The quests and battle sections will be implemented by Issues [#1058](https://github.com/uchicago-cs/chiventure/issues/1058) and [#1053](https://github.com/uchicago-cs/chiventure/issues/1053) respectively.
+Currently, the player module has implemented all desired functions outlined in the Stats/Effects ([Issue #952](https://github.com/uchicago-cs/chiventure/issues/952)), Skilltrees ([also Issue #952](https://github.com/uchicago-cs/chiventure/issues/952)), and Playerclass ([Issue #1057](https://github.com/uchicago-cs/chiventure/issues/1057)) sections of the plan. The quests and battle sections will be implemented by Issues [#1058](https://github.com/uchicago-cs/chiventure/issues/1058) and [#1053](https://github.com/uchicago-cs/chiventure/issues/1053) respectively.
 
 # Future Plans for the Player Module
 As described earlier, the player module will need to be continuously updated to accommodate new features created by other RPG teams. It is likely that that some functions that are updated by RPG teams in their own modules will break the corresponding wrapper function in the player module. We recommend that a member of action-management or game-state should review any necessary updates to the player module that is made to allow chiventure to build.
