@@ -57,7 +57,7 @@ typedef struct quest  {
 
 typedef struct quest quest_hash_t;
 ```
-These four structs are the basis of quest functionality. The fifth struct makes a quest hashable so that each quest can be referenced by a `quest_id`.
+These eight structs are the basis of quest functionality. The last one makes a quest hashable so that each quest can be referenced by a `quest_id`.
 
 In addition to new, init, and free functions for each struct, we also provide the following functionality:
 ```C
