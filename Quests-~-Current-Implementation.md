@@ -4,9 +4,23 @@ As of spring 2021, quest functionality has significantly changed since the desig
 ### Structure of a quest
 Quests are currently implemented as a doubly-linked non-binary tree of achievements. Achievements presently must be completed **in order** going from the root to any leaf of the tree to complete a quest. Below are the structs that presently make up a quest:
 ```C
-typedef struct mission {
+
+typedef struct passive_mission{
+    int xp;
+    int levels;
+    int health;
+} passive_mission_t;
+
+typedef struct active_mission {
     item_t *item_to_collect;
     npc_t *npc_to_meet;
+    npc_t *npc_to_kill;
+    room_t *room_to_visit;
+} active_mission_t;
+
+typedef union mission {
+    active_mission_t *a_mission;
+    passive_mission_t *p_mission;
 } mission_t;
 
 typedef struct achievement {
@@ -22,11 +36,22 @@ typedef struct achievement_tree {
     struct achievement_tree *lmostchild;     //the leftmost child of the achievement node
 } achievement_tree_t;
 
-typedef struct quest {
+typedef struct reward {
+   int xp;
+   item_t *item;
+} reward_t;
+
+typedef struct stat_req {
+    int hp;
+    int level;
+} stat_req_t;
+
+typedef struct quest  {
     UT_hash_handle hh;
     long int quest_id;
     achievement_tree_t *achievement_tree;
-    item_t *reward;
+    reward_t *reward;
+    stat_req_t *stat_req;
     int status;  
 } quest_t;
 
