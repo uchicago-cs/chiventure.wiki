@@ -61,6 +61,19 @@ These eight structs are the basis of quest functionality. The last one makes a q
 
 In addition to new, init, and free functions for each struct, we also provide the following functionality:
 ```C
+/* 
+ * Determines whether a player can start a quest with their base stats
+ * 
+ * Parameter:
+ * - quest: a quest
+ * - player: a player
+ * 
+ * Returns:
+ * - 1: a player can start the quest
+ * - 0: a player cannot start the quest
+ */
+int can_start_quest(quest_t *quest, player_t *player);
+
 /* Adds an achievement to the tree given an parent tree id
  *
  * Parameters:
@@ -120,6 +133,28 @@ int complete_achievement(quest_t *quest, char *id);
  * - 1 if quest is complete
  */
 int is_quest_completed(quest_t *quest);
+
+/* Gets a quest from the given hash table
+ *
+ * Parameters:
+ *  quest id string
+ *  pointer to quest hash table
+ *
+ * Returns:
+ *  quest struct if successful, NULL if quest is not found
+ */
+quest_t *get_quest_from_hash(char *quest_id, quest_hash_t *hash_table);
+
+/* Adds a quest to the given hash table
+ *
+ * Parameters:
+ *  pointer to quest struct
+ *  pointer to quest hash table
+ *
+ * Returns:
+ *  SUCCESS if successful, FAILURE if failed
+ */
+int add_quest_to_hash(quest_t *quest, quest_hash_t *hash_table);
 
 /* Checks a quest's status.
  *
