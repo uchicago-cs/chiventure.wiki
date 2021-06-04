@@ -45,6 +45,7 @@
     * [Implementation of Custom Scripts](./NPC-~-Implementation-of-Custom-Scripts)
     * [Independent Feature: NPC Movement Design Document](./NPC-~-Independent-Feature:-NPC-Movement-Design-Document)
     * [Player Interaction Design and Planning](./NPC-~-Player-Interaction-Design-and-Planning)
+    * [Dialogue](./NPC-~-Dialogue)
   * Open World
     * [Autogeneration and Game State](./Open-World-~-Autogeneration-and-Game-State)
     * [Deciding an integration approach](./Open-World-~-Deciding-an-integration-approach)
