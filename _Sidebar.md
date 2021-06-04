@@ -46,7 +46,7 @@
     * [Independent Feature: NPC Movement Design Document](./NPC-~-Independent-Feature:-NPC-Movement-Design-Document)
     * [Player Interaction Design and Planning](./NPC-~-Player-Interaction-Design-and-Planning)
     * [Dialogue](./NPC-~-Dialogue)
-    * [Dialogue](./NPC-~-Loading-NPCs-from-WDL-Files)
+    * [Loading NPCs from WDL Files](./NPC-~-Loading-NPCs-from-WDL-Files)
   * Open World
     * [Autogeneration and Game State](./Open-World-~-Autogeneration-and-Game-State)
     * [Deciding an integration approach](./Open-World-~-Deciding-an-integration-approach)
