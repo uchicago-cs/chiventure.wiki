@@ -3,6 +3,8 @@ This document will outline how NPC dialogue, together with its various features,
 
 **Content:**
 * [Basics](#basics)
+* [Building a Conversation](#building-a-conversation)
+* [Running a Conversation](#running-a-conversation)
 * [CLI Integration](#cli-integration)
 * [Conditional Dialogue](#conditional-dialogue)
 * [Dialogue Actions](#dialogue-actions)
@@ -63,7 +65,30 @@ typedef struct convo {
 
 Each NPC holds a convo struct, representing the conversation they have.
 
-#### Running a Conversation
+## Building a Conversation
+To build a conversation, use the following steps.
+
+Step 1: Create the conversation
+```C
+convo_t *c = convo_new()
+```
+
+Step 2: Build the nodes
+```C
+add_node(c, "Node 1", "Pick an item: a sword or a shield?");
+add_node(c, "Node 2a", "The path of offence. Good choice.");
+add_node(c, "Node 2b", "The path of defence. Smart choice.");
+```
+
+Step 3: Build the edges
+```C
+add_edge(c, "Sword", "Node 1", "Node 2a");
+add_edge(c, "Shield", "Node 1", "Node 2b");
+```
+
+The `convo` struct can then be assigned to an NPC.
+
+## Running a Conversation
 A conversation is run in the following manner:
 
 1. The player types `talk to <NPC>`. Behind the scenes, `start_conversation()` is called.
@@ -71,6 +96,13 @@ A conversation is run in the following manner:
 3. The player chooses his response. Behind the scenes, `run_conversation_step()` is called.
 4. We traverse to the selected node.
 5. Steps 2-4 are repeated, until the conversation is done.
+
+As mentioned above, the relevant functions are:
+```C
+char *start_conversation(convo_t *c, int *rc, game_t *game);
+
+char *run_conversation_step(convo_t *c, int input, int *rc, game_t *game);
+```
 
 ## CLI Integration
 To run dialogue from the CLI, we need a way to parse numbers, as opposed to words. To facilitate that, we use a **mode** functionality. (See: [mode.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/mode.h)) 
