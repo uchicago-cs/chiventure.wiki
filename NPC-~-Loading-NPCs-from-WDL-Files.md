@@ -9,7 +9,7 @@ Before we can load NPCs into the game from WDL files, a few things have to be do
 3. It is from these nested game objects that we retrieve the information from the WDL file to create our NPCs.
 4. We use the `obj_get` family of functions (in obj.h) to retrieve the game objects we want.
 
-This document will, unfortunately, not go through how exactly NPC loading is implemented. If you would like to understand that, please go over `load_npc.c`.
+This document will, unfortunately, not go through how exactly NPC loading is implemented. If you would like to understand that, please have a look at the code in `load_npc.c`.
 
 ## WDL Format for NPCs
 NPCs should be specified in WDL files in the following ways:
