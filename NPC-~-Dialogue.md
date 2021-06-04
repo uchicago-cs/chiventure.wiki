@@ -1,6 +1,13 @@
 ## Introduction
 This document will outline how NPC dialogue, together with its various features, have been implemented. (See: [dialogue.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/npc/dialogue.h), [dialogue.c](https://github.com/uchicago-cs/chiventure/blob/dev/src/npc/src/dialogue.c))
 
+**Content:**
+* [Basics](#basics)
+* [CLI Integration](#cli-integration)
+* [Conditional Dialogue](#conditional-dialogue)
+* [Dialogue Actions](#dialogue-actions)
+* [Future Work](#future-work)
+
 ## Basics
 #### Directed Graphs
 NPC dialogue is implemented using [directed graphs](https://www.educative.io/edpresso/directed-graphs-vs-undirected-graphs). That is, a combination of nodes and edges:
@@ -65,8 +72,8 @@ A conversation is run in the following manner:
 4. We traverse to the selected node.
 5. Steps 2-4 are repeated, until the conversation is done.
 
-## CLI Integration (Mode Functionality)
-To run dialogue from the CLI, we need a way to parse numbers, as opposed to words. To facilitate that, we use a **mode** functionality. (See: `mode.h`) 
+## CLI Integration
+To run dialogue from the CLI, we need a way to parse numbers, as opposed to words. To facilitate that, we use a **mode** functionality. (See: [mode.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/mode.h)) 
 
 In short, when the player types the command `talk to <NPC>`, the game switches into "conversation mode." In conversation mode, we parse the user's input as numbers rather than words. We then call the associated dialogue function to carry out the conversation. Once the conversation is over, the game switches back to "normal mode."
 
@@ -140,4 +147,4 @@ Essentially, when the player arrives at a node, `actions` is checked. If it is n
 Once Quest and Battle have been fully integrated into the game, we should explore allowing players to start quests and battles through dialogue. This would make for a more interesting gameplay experience.
 
 #### Create More Complex Edge Disabling Logic
-Currently, after the player traverses an edge, the edge is permanently disabled if the node it leads to contains actions. This is to prevent issues like receiving multiple copies of the same item, starting the same quest twice, etc. However, this is not an optimal solution, as we can surely imagine scenarios where despite having an action, we want to continue giving players access to the node in the future. For example, if a player forgets what an NPC told them about a quest, they should be able to go back and ask him. To that end, the edge disabling logic could definitely be made more complex.
+Currently, after the player traverses an edge, the edge is permanently disabled if the node it leads to contains actions. This is to prevent issues like receiving multiple copies of the same item, starting the same quest twice, etc. However, this is not an optimal solution, as we can surely imagine scenarios where despite having an action, we want to continue giving players access to the node in the future. For example, if a player forgets what an NPC told them about a quest, they should be able to go back and ask him. To that end, the edge disabling logic could be made more complex.
