@@ -5,9 +5,7 @@
 This document will outline how existing interfaces of Chiventure will be used to create non-playable characters, and how new modules will be designed to implement and future-proof NPCs. For a more in
  * [Important Existing Interfaces](#important-existing-interfaces)
  * [New NPC Module](#new-npc-module)
- * [New Dialogue Tree Module](#new-dialogue-tree-module)
- * [Dialogue Tree Implementation](#dialogue-tree-implementation)
- * [Proposed Changes to Dialogue Module](#proposed-changes-to-dialogue-Module)
+ * [Dialogue](#dialogue)
  * [Integration of NPC Module](#integration-of-NPC-module)
  * [NPC-Battle Integration](#npc-battle-integration)
  * [Task allocation between team-npc and team-rpg-npc](#task-allocation)
@@ -82,71 +80,8 @@ Also considering:
 #### npc movement
  - See https://github.com/uchicago-cs/chiventure/wiki/RPG-NPC:-Independent-Feature:-NPC-Movement-Design-Document for current documentation and design of NPC movement
 
-## New Dialogue Tree Module
-#### Branching Dialogue
-See https://github.com/uchicago-cs/chiventure/issues/446, https://docs.google.com/document/d/1Spzbc8UwZFTfwSKW1F6798EveGqcn-vX-kmCl5YR6pU/edit?usp=sharing
-#### Considerations
-From a coding perspective, dialogue trees are relatively simple to implement using functions (see https://github.com/uchicago-cs/chiventure/pull/470). This leads to the easy conclusion that a dialogue tree struct can consist of function pointers, and that the module can include functions to print text in different colors. However, the idea of functions and function pointers is complicated by the need to integrate WDL/WDL++ specification. We will have to work closely with the WDL/WDL++ team to coordinate what is possible/doable on their end as well as ours.
-
-
-
-
-## Dialogue Tree Implementation
-#### Classic Tree
-One idea is a classic tree struct, with a root, left, middle, and right. It would look something like this:
-```C
-typedef struct dialog_tree {
-    char *root;
-    dialog_tree *left;
-    dialog_tree *middle;
-    dialog_tree *right;
-} dialog_tree_t;
-```
-This design would still require functions to iterate through it based on user input.
-#### Directed Graph
-See https://www.geeksforgeeks.org/difference-between-graph-and-tree/ for the difference between a graph and a tree. Basically (for our purposes), a node on a graph can have multiple parents, while a node on a tree cannot. This means that utilizing a directed graph structure will allow us to follow "Branching Dialogue" more closely, as we will be able to define multiple dialogue paths to the same end. Personally, I have much less experience working with graphs than trees, so this implementation will involve more research.
-
-We experimented with our showcase file using the directed graph structure using the following structs: 
-```C
-typedef struct Convo{
-    unsigned int nodeCount;
-    struct Node* head[];
-} Convo_t;
-
-typedef struct Node{
-    enum scene tag;
-    char* dialog;
-    unsigned int connectionCount;
-    struct Edge* connections[];
-} Node_t;
-
-typedef struct Edge{
-    Node_t* toward;
-    char* keyword;
-    char* quip;
-} Edge_t;
-```
-Here, we have a struct representing a conversation that a player can have with an NPC. The conversation is a directed graph consisting of an array of all of the possible nodes and the number of nodes in the array (Note: not all of the nodes in the array will be explored by the player when going through a conversation). Each node consists of a scene tag that specifies the name of the scene, the dialogue that will be printed when arriving at that node, the number of connections to other nodes, and an array of possible connections to other nodes. We called these connections edges, which then point to a connecting node. When the player input matches the keyword, it prints the quip that the player would say and traverses to the next node. We also wrote some functions to assist with accessing and traversing through a conversation:
-```C
-int readInput(Node_t* n, char* input);
-
-int traverseEdge(Node_t* n);
-
-void endConvo();
-
-void runConvo(Convo_t* c);
-```
-
-
-## Proposed Changes to Dialogue Module
-#### Numeric Options
-Currently, the dialogue trees are designed with the intent that the user input the keyword which dictates which dialogue path is taken. This presents a couple of problems, namely: (1) keyword options must be present in the conversation node (to inform the player of which options are available), (2) this raises possible conflicts with how the CLI parses commands.
-
-Our solution: Instead of offering dialogue options based on keywords, we offer the player multiple dialogue options which the player can selecting by inputting 1, 2, 3, ... or some other identifier. This is not a significant structural change to how the dialogue functions, but it adheres to dialogue styles present in many other games.
-
-#### Conditional Branches
-Currently, the player can always act on every dialogue option. We propose a system for offering conditional options in which the player must meet certain conditions to be offered certain dialogue options. This offers game design flexibility that could be useful for quests, skill trees, player classes, and other RPG features.
-
+## Dialogue
+Dialogue employs a **branching dialogue** methodology, as described [here](https://github.com/uchicago-cs/chiventure/issues/446) and [here](https://docs.google.com/document/d/1Spzbc8UwZFTfwSKW1F6798EveGqcn-vX-kmCl5YR6pU/edit?usp=sharing). For more information, please see the [dialogue Wiki page](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-Dialogue).
 
 ## Integration of NPC Module
 #### game-state
