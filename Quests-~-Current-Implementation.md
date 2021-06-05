@@ -189,7 +189,7 @@ Quests are not fully integrated into chiventure at the moment.
 * Create a graphical/textual display of quest trees so that the player can see the objectives (See [Issue #1161](https://github.com/uchicago-cs/chiventure/issues/1161))
 * Convert quest_id from long int to char* and update functions accordingly (See [Issue #1158](https://github.com/uchicago-cs/chiventure/issues/1158))
 * Loading a quest from the object store - there is no functionality surrounding this currently. (See [Issue #1162](https://github.com/uchicago-cs/chiventure/issues/1162))
-* Incorporating quests in the player struct
+* Incorporating quests in the player struct (See [Issue #1163](https://github.com/uchicago-cs/chiventure/issues/1163))
 * Functionality to delete all/some quests from a hash table
 * Fully integrate quests into chiventure
 * Strengthen tests - they were just refactored and don’t totally test tree functionality
