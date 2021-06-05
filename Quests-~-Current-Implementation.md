@@ -183,7 +183,7 @@ item_t *complete_quest(quest_t *quest);
 Quests are not fully integrated into chiventure at the moment.
 
 ### Potential future features
-* Have different quest endpoints give different rewards, as well as intermediate rewards (AKA: move reward struct into achievements instead of in quests). We recommend starting with this.
+* Have different quest endpoints give different rewards, as well as intermediate rewards (AKA: move reward struct into achievements instead of in quests). We recommend starting with this. (See [Issue #1159](https://github.com/uchicago-cs/chiventure/issues/1159))
 * Add a boolean "Locked/Unlocked" achievement status to allow for unordered quests, skill requirements, etc.
   * This also includes major refactoring of the existing tree functionality, since they currently only allow for ordered quests
 * Create a graphical/textual display of quest trees so that the player can see the objectives
