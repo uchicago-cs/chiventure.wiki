@@ -182,6 +182,8 @@ item_t *complete_quest(quest_t *quest);
 ```
 Quests are not fully integrated into chiventure at the moment.
 
+Most of the work in 2021 was completed in these branches: `quests/implement-trees`, `implement_new_quest_fcts`, `quests/add-all-quests-hash`, and `quests/new_is_quest_completed` (this last one was later combined with `quests/implement-trees`)
+
 ### Potential future features
 * Have different quest endpoints give different rewards, as well as intermediate rewards (AKA: move reward struct into achievements instead of in quests). We recommend starting with this. (See [Issue #1159](https://github.com/uchicago-cs/chiventure/issues/1159))
 * Add a boolean "Locked/Unlocked" achievement status to allow for unordered quests, skill requirements, etc. (See [Issue #1160](https://github.com/uchicago-cs/chiventure/issues/1160))
