@@ -187,7 +187,7 @@ Quests are not fully integrated into chiventure at the moment.
 * Add a boolean "Locked/Unlocked" achievement status to allow for unordered quests, skill requirements, etc.
   * This also includes major refactoring of the existing tree functionality, since they currently only allow for ordered quests
 * Create a graphical/textual display of quest trees so that the player can see the objectives
-* Convert quest_id from long int to char* and update functions accordingly
+* Convert quest_id from long int to char* and update functions accordingly (See [Issue #1158](https://github.com/uchicago-cs/chiventure/issues/1158))
 * Loading a quest from the object store - there is no functionality surrounding this currently.
 * Incorporating quests in the player struct
 * Functionality to delete all/some quests from a hash table
