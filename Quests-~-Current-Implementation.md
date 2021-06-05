@@ -192,4 +192,4 @@ Quests are not fully integrated into chiventure at the moment.
 * Incorporating quests in the player struct (See [Issue #1163](https://github.com/uchicago-cs/chiventure/issues/1163))
 * Functionality to delete all/some quests from a hash table (See [Issue #1164](https://github.com/uchicago-cs/chiventure/issues/1164))
 * Fully integrate quests into chiventure
-* Strengthen tests - they were just refactored and don’t totally test tree functionality
+* Strengthen tests - they were just refactored and don’t totally test tree functionality (See [Issue #1165](https://github.com/uchicago-cs/chiventure/issues/1165))
