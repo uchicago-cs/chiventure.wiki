@@ -4,11 +4,9 @@ For most features, we have included a list of "reasons to pick this feature" and
 
   * [Adding graphics/images to interface](#adding-graphicsimages-to-interface)
   * [Sound support](#sound-support)
-  * [NPCs](#npcs)
   * [Enhanced CLI](#enhanced-cli)
   * [Framework for creating test games](#framework-for-creating-test-games)
   * [RPG features](#rpg-features)
-  * [Custom actions](#custom-actions)
   * [Multiplayer support](#multiplayer-support)
   * [Domain-Specific Language for Game Authors](#domain-specific-language-for-game-authors)
   * [Game authoring tools](#game-authoring-tools)
@@ -17,7 +15,7 @@ For most features, we have included a list of "reasons to pick this feature" and
 
 ## Adding graphics/images to interface
 
-**NOTE: Work on this feature began in 2020, but can be continued in 2021**
+**NOTE:** Two teams (in 2020 and 2021) have already made progress towards this feature; you can find a wishlist for this feature here: [[Feature Wishlist (Spring 2021)|Graphics-~-Feature-Wishlist-(Spring-2021)]]
 
 chiventure currently has a purely-text based interface, but it could have a more graphical interface while still being a text adventure game engine at its core. For example, consider the following screenshot from [King's Quest](https://en.wikipedia.org/wiki/King%27s_Quest):
 
@@ -25,67 +23,16 @@ chiventure currently has a purely-text based interface, but it could have a more
 
 Notice how there is still a text-based command prompt, but a graphical interface to display images as well as text (Note: in King's Quest, you're also able to walk around graphically; that's not something we would support)
 
-**Reasons to pick this feature:**
-- You will get to evaluate multiple software libraries, and choose one to use.
 
-**Caveats:**
-- It is likely that, at most, we would have a rudimentary prototype by the end of the quarter.
 
 ## Sound support
+
+**NOTE: Work on this feature began in 2021, but can be continued in 2022**
 
 Add support for playing background music (which could be room-dependent, etc.), as well as sound effects when certain actions are carried out.
 
 **Reasons to pick this feature:**
-- You will get to evaluate multiple software libraries, and choose one to use.
 - You will probably end up learning quite a bit about sound formats, etc.
-
-## NPCs
-
-**NOTE: Work on this feature began in 2020, but can be continued in 2021**
-
-Right now, the game has a single player who can only interact with objects. While a game could technically have an object that represent a character in the game, you would be limited to interacting with them with the standard actions (push, pull, etc.) We should add support for [Non-Player Characters](https://en.wikipedia.org/wiki/Non-player_character), where
-the player can have more meaningful interactions with these characters.
-
-One first NPC feature that could be implemented is [dialogue trees](https://en.wikipedia.org/wiki/Dialogue_tree), so that the player can have a dialogue with an NPC, potentially revealing valuable information. For example:
-
-```
-> TALK to villager
-
-Villager: "Welcome, stranger, what brings you to our village?"
-
-1) I come seeking adventure!
-2) I heard you make the finest ales in the continent.
-3) That is none of your business!
-
-CHOOSE ONE: 1
-
-You: "I come seeking adventure!"
-
-Villager: "The last person who sought adventure in our lands did not fare too well."
-
-1) In that case, I believe I will seek adventure elsewhere.
-2) Ha! Did-not-fare-too-well is my middle name!
-3) Pray tell, what happened?
-
-CHOOSE ONE: 3
-
-You: "Pray tell, what happened?"
-
-Villager: "They got on the wrong side of Throxar the Terrible. That's his castle south of the village, you know!"
-```
-
-There are a number of other NPC features that could eventually be implemented:
-
-- Having NPCs move around the world.
-- Having the ability to give items to NPCs.
-- Battle system: NPCs could be enemies and interactions with them could turn into a duel.
-
-**Reasons to pick this feature:**
-- It will be a bit heavier on design (which can be a good thing if you're interested in that aspect of software development), and you get to define NPCs in chiventure.
-- Implementation-wise, dialogue trees are a (relatively) straightforward feature that fits nicely in chiventure's existing model and interface, and which doesn't require using any external libraries, etc.
-
-**Caveats:**
-- To fully implement this feature, it will require collaborating closely with WDL++ on the format for specifying an NPC's dialogue.
 
 ## Enhanced CLI
 
@@ -113,7 +60,7 @@ Those games could then be created solely within automated tests, or invoked from
 
 ## RPG features
 
-**NOTE: Work on this feature began in 2020, but can be continued in 2021, including by exploring new RPG-related features**
+**NOTE:** A variety of RPG-related features have been worked on since 2020 (see Battles, NPC, Open World, Player Class, Quests, Skill Trees, and Stats in the sidebar). There is also an [[Open World wishlist|Open-World-~-Feature-Wishlist]] and a [[Battles wishlist|Battles-~-Wishlist]]
 
 If we wanted to allow game authors to write RPG-style games, there are a large number of features we could add to chiventure:
 
@@ -140,43 +87,6 @@ If we wanted to allow game authors to write RPG-style games, there are a large n
 To be clear, it would be infeasible for a single team to implement all of the above.
 
 
-## Custom actions
-
-**NOTE: Work on this feature began in 2020, but can be continued in 2021**
-
-chiventure currently support a set of built-in actions. We would like to allow the game author to define custom actions (beyond the standard ones)
-
-  - Might require a non-trivial rework of Action Management, but could be better for long-term customization/sustainability
-    - Create 2 new items under the header of Action Management: Action Sequences and Action Blocks
-    - Action Block- the smallest possible unit of change on the game state, for example:
-      - generate a random number between some range
-      - assert some condition, exiting the sequence if failed
-      - changing the count of a certain item in a player's inventory by `<int>`
-      - changing a player's gold count by `<int>`
-      - changing a character's stat value by `<int>` (such as decreasing a player's health by 3- in fact, a player's gold could be treated as a stat with this system)
-      - changing the state of a an object (door open to closed)
-    - Action Sequence- a sequence of Action Blocks. These would correspond to Actions as they are now. They would need to be made up of 1 or more Action Blocks
-      - a lifesteal action that generates a number `i` between a range, decreases the health of target 1 by `i`, and increases the health of target 2 (the caster) by `i` or `.5 * i`
-      - a heal action could increase a target player's health by some number, and reduce some player's mana by some number
-      - a door open could change the door's state from open to closed (and optionally, decrease a player's count of door keys by 1)
-    - So, custom commands could easily be implemented by creating a sequence of actions that either takes in designated variables and chains together Action Blocks with either hardcoded values or variables (and additionally, the current actions could be swapped over to this system as well)
-    - in particular, this would make Lua scripting much more powerful, since some of the action sequence chaining that deals with setting variables/other internals could be left in Lua
-    - example custom action (probably too complex for this year, but should demonstrate the flexibility of Action Blocks and Sequences since the only Action Blocks needed are `generate_rand`, `assert`, and `stat`):
-```
-{
-    "action": "LIFESTEAL <target>", // designate the LIFESTEAL command with 1 variable- target
-    "help": "Steals 2-10 health from the target and restores it to the user", // for displaying in the help screen
-    "environments": [ "combat" ], // allow this command only in a combat environment
-    "sequence": 
-    [
-        { "block": "assert self mana 4"}, // see if the user has 4+ mana left, otherwise exit the sequence (self refers to the user)
-        { "block": "stat self mana - 4"}, // see if the user has 4+ mana left, otherwise exit the sequence
-        { "block": "generate_rand i 2 10"}, // generate a random number between 2 and 10 and store in i
-        { "block": "stat target health - i" }, // decrease the target's health by i
-        { "block": "stat self health + i" }, // increase the caster's health by i
-    ]
-}
-```
 
 ## Multiplayer support
 
@@ -186,6 +96,8 @@ We could also add support for multiple users playing within the same chiventure 
 
 
 ## Domain-Specific Language for Game Authors
+
+**NOTE: Work on this feature began in 2021, but can be continued in 2022**
 
 Right now, we envision WDL++ as being a pretty low-level file format that is easy to process programmatically, but not easy to write by a non-technical user. Ultimately, there have to ways for game authors to easily write games, without having to understand formats like YAML or JSON. A first step in that direction is defining an author-friendly [DSL](https://en.wikipedia.org/wiki/Domain-specific_language) (Domain-Specific Language) that can be "compiled" down to WDL++.
 
@@ -202,7 +114,7 @@ Related to the previous feature, we may want to eventually have tools that make 
 
 ## Support for custom scripts
 
-**NOTE: Work on this feature began in 2020, but can be continued in 2021**
+**NOTE: Work on this feature began in 2020, but can be continued in 2022**
 
 chiventure currently has an Action Management component that allows actions to have certain effects, where the set of possible effects is fairly constrained, and has to be baked into the chiventure code. It is effectively impossible for a game author to express actions like "if the player pushes the wall, remove the wall only if the user has three amulets in their inventory, and more than 500 coins in their money bag", unless we added support in Action Management (and in the WDL!) for expressing conditions, checking the inventory, comparing integer amounts, etc.
 
