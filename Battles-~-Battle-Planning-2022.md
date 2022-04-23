@@ -1,4 +1,4 @@
-#Here are some of the things we would like to implement this quarter
+# Here are some of the things we would like to implement this quarter
 
 ## Auto-battle
 Auto-battle is used whenever the player doesn’t want to manually take actions in battle. It is essentially AI vs AI.
