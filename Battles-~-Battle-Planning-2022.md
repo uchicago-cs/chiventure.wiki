@@ -17,3 +17,10 @@ We want to add more customizability to our AI opponents. By adding a defensive m
 Where: AI Module (battle_ai.c & battle_ai.h) and battle_common.h
 
 How: Currently there is a function called find_greedy(), which returns the most offensive move possible. This would be the reverse, where it instead returns the most “defensive” move possible. We would also need to change the enum “difficulty” to support BATTLE_AI_DEFENSIVE. However, we need to also be mindful that the AI will not just spam a damage prevention move over and over again.
+
+## Integrating Support for Temporary Stats with Existing Code
+Support reverting item-based stat changes for things like temporary stat boosters that only take effect for the duration of the battle 
+
+Where:  battle_logic.h
+
+How: We will have to collaborate with and reach out to other teams to integrate our code for this functionality. Based on past documentation, we need to work with rpg_classes to do this. 
