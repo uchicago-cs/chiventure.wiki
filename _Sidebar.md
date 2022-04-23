@@ -11,6 +11,7 @@
     * [User Stories](./Battles-~-User-Stories)
     * [Wishlist](./Battles-~-Wishlist)
     * [Battle Planning 2022](./Battles-~-Battle-Planning-2022)
+  *Command-Line Interface (CLI)
   * Custom Actions
     * [Design Document](./Custom-Actions-~-Design-Document)
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
