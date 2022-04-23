@@ -1,4 +1,6 @@
-# Here are some of the things we would like to implement this quarter
+# RPG-Battle Planning 2022
+
+Here are some of the things we hope to implement for Spring 2022. These are subject to change. Currently we have an idea of what we want to add, where it should be added, and how it will be implemented. 
 
 ## Auto-battle
 Auto-battle is used whenever the player doesn’t want to manually take actions in battle. It is essentially AI vs AI.
