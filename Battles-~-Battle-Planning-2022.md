@@ -24,7 +24,7 @@ Where:  battle_logic.h
 
 How: We will have to collaborate with and reach out to other teams to integrate our code for this functionality. Based on past documentation, we need to work with rpg_classes to do this. 
 
-##Add More Generalized Stats
+## Add More Generalized Stats
 We would like to add more stats beyond just HP, Defense, and Damage. Things such as accuracy, special attack, special defense, critical chance, critical damage, and magic power.
 
 Where: battle_structs.h
