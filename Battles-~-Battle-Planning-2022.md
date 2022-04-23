@@ -45,6 +45,13 @@ Where: battle_common.h battle_moves.h battle_logic.h
 
 How: We would want the combatant struct to have a field that marks if and what status they have been inflicted with. Additionally, we need functions to be able to inflict the affects of the status on stats and moves etc. In the battle_moves.h and battle_logic.h, we need to incorporate ways for items and moves to inflict status effects on the opponent. We also need to add some functions that would allow certain items or moves to “cleanse” status effects.
 
+## Move use counters (PP)
+This will prevent a player from using a battle move after using it a certain number of times. This will encourage players to use strategy when in battle, rather than spamming the most powerful/effective attack.
+
+Where: battle_structs.h
+
+How: In battle_structs.h, there is a struct called move_t, which we can add a field to for this purpose. This field can count the number of moves left and once it reaches 0, you cannot use that move anymore. We can also have another field that has the maximum number of times you can use the certain battle move. This second field is useful in case there is an item that allows you to use a battle move more than you normally can (for example, you can use move “x” only a maximum of 5 times, but the item allows you to use it a maximum of 10 times instead).
+
 
 ## Integrating Support for Temporary Stats with Existing Code
 Support reverting item-based stat changes for things like temporary stat boosters that only take effect for the duration of the battle 
