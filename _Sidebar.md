@@ -24,7 +24,7 @@
     * [User Stories](./DSL-~-User-Stories)
   * [Feature Wishlist](./Feature-Wishlist)
   * Enhanced CLI
-    * [User Stories](./CLI-~-User-Stories)
+    * [User Stories](./Enhanced-CLI-~-User-Stories)
   * Graphics
     * [Design Plan](./Graphics-~-Design-Plan)
     * [Design document for integrating split screen graphics with chiventure](./Graphics-~-Design-document-for-integrating-split-screen-graphics-with-chiventure)
