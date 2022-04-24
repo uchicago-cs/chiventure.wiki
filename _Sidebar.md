@@ -11,8 +11,6 @@
     * [User Stories](./Battles-~-User-Stories)
     * [Wishlist](./Battles-~-Wishlist)
     * [Battle Planning 2022](./Battles-~-Battle-Planning-2022)
-  * CLI
-    * [User Stories](./CLI-~-User-Stories)
   * Custom Actions
     * [Design Document](./Custom-Actions-~-Design-Document)
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
@@ -25,6 +23,8 @@
     * [DSL Grammar](./DSL-~-DSL-Grammar)
     * [User Stories](./DSL-~-User-Stories)
   * [Feature Wishlist](./Feature-Wishlist)
+  * Enhanced CLI
+    * [User Stories](./CLI-~-User-Stories)
   * Graphics
     * [Design Plan](./Graphics-~-Design-Plan)
     * [Design document for integrating split screen graphics with chiventure](./Graphics-~-Design-document-for-integrating-split-screen-graphics-with-chiventure)
