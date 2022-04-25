@@ -15,6 +15,7 @@
     * [Design Document](./Custom-Actions-~-Design-Document)
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
   * Custom Scripts
+    * [Overall Goal](./Custom Scripts-~-Goal)
     * [Communication Notes and Dependencies](./Custom-Scripts-~-Communication-Notes-and-Dependencies)
     * [Possible uses to make changes in the game state.](./Custom-Scripts-~-Possible-uses-to-make-changes-in-the-game-state.)
     * [Preliminary Design Ideas for Incorporation with Current Source Code](./Custom-Scripts-~-Preliminary-Design-Ideas-for-Incorporation-with-Current-Source-Code)
