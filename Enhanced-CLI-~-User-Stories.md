@@ -10,6 +10,4 @@ As a user I want to...
   * eg: movement, `go west` works, but `go to west` or `go towards west` do not work
 
 As a developer I want to...
-* not sure!
-
-
+* include my own commands and rely on the framework to come up with misspell recommendation
