@@ -75,6 +75,7 @@
     * [Player Module Design Philosophy and Future Integration](./Player-~-Player-Module-Design-Philosophy-and-Future-Integration)
   * Quests
     * [API Design Document](./Quests-~-API-Design-Document)
+    * [Updated Design Document](./Quests-~-Updated-Design-Document)
     * [Current Implementation](./Quests-~-Current-Implementation)
     * [Design Document](./Quests-~-Design-Document)
     * [Feature Wishlist](./Quests-~-Feature-Wishlist)
