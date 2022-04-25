@@ -110,7 +110,7 @@ To run dialogue from the CLI, we need a way to parse numbers, as opposed to word
 In short, when the player types the command `talk to <NPC>`, the game switches into "conversation mode." In conversation mode, we parse the user's input as numbers rather than words. We then call the associated dialogue function to carry out the conversation. Once the conversation is over, the game switches back to "normal mode."
 
 ## Conditional Dialogue
-To install conditional dialogue, we introduce a `conditions` field into the `edge` struct. condition_t is defined in `condition.h` (See: [condition.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/condition.h)).
+To install conditional dialogue, we introduce a `conditions` field into the `edge` struct. condition_t is defined in `condition.h`. (See: [condition.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/condition.h))
 
 ```C
 typedef struct edge {
