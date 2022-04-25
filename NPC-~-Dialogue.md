@@ -120,7 +120,7 @@ typedef struct edge {
 } edge_t;
 ```
 
-Using functions from `condition.h`, we can create item/attribute conditions, as well as test whether these conditions are met. If the conditions are met, then the edge is available.
+Using functions from `condition.h` (See: [condition.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/condition.h)), we can create item/attribute conditions, as well as test whether these conditions are met. If the conditions are met, then the edge is available.
 
 #### Availability
 Edge availability is reflected in edge linked lists:
