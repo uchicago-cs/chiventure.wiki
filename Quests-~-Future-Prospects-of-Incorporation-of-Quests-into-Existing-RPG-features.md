@@ -1,4 +1,13 @@
-Currently, there exists a good foundation for inclusion of Quests API into chiventure, but there only exists example code in the quests directory. The other half of our group (team-a) is working on remodeling the linked list of achievements that stores missions for a quest into a tree, and will change the existing codebase to incorporate this. The current code base includes functions to create quests, achievements, and missions, but it seems that quests are on their own island and aren’t incorporated yet into the full chiventure. We want to be able to collaborate with the NPC team in order to allow quests to be obtainable from NPCs. Every NPC should have a quest function, but not every NPC would have one initialized. 
+In version 2.0, the active_mission_t struct allows for greater NPC features on given missions. Active missions will have a list of NPCs to meet and/or kill. 
+```C
+typedef struct active_mission {
+   item_t *item_to_collect;
+   npc_t *npc_to_meet;
+   npc_t *npc_to_kill;
+   room_t *room_to_visit;
+} active_mission_t;
+```
+We want to be able to collaborate with the NPC team in order to allow quests to be obtainable from NPCs. Every NPC should have a quest function, but not every NPC would have one initialized.
 
 The current NPC structure is below:
 ```C 
@@ -62,22 +71,10 @@ We have determined that the optimal data structure for quests with multiple poss
 
 # **Potential Future Issues:**
 
-Speak with NPC team on incorporating quest into their API
+* Speak with NPC team on incorporating quest into their API
+* Talk with playerstats team on using their existing code to create limitations on a player trying to accept a quest
+* Speak with the battle team about inclusion of battles into quests. In the `active_mission_t`, we can check if an npc has been killed by looking at the health of the `npc_to_kill` (see if it is set to zero).
 
-Talk with playerstats team on using their existing code to create limitations on a player trying to accept a quest
-
-
-Speak with the battle team about inclusion of battles into quests. Current idea for implementation: Adding an npc_t* for an npc to kill
-
-```C
-typedef struct mission {
-    item_t *item_to_collect;
-    npc_t *npc_to_meet;
-    npc_t *npc_to_kill;
-} mission_u;
-```
-
-Then to check if an npc has been killed we could check to see if the health of the npc_to_kill is zero. 
 
 
 
