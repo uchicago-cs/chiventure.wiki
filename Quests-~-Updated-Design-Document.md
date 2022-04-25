@@ -1,6 +1,8 @@
 This page specifies the structures and functionality of the quests module.
 ## Version 2.0
 As of spring 2021, quest functionality has changed significantly since the original design. Quests utilize a doubly-linked non-binary tree of achievements to allow for multiple pathways of completion. 
+
+### Structs used for quests
 <details> 
 <summary>Missions</summary>
 Missions are distinguished between passive and active. A passive mission is one that the player doesn't actively pick up from an NPC, or other sources. An active mission is one that the player actively searches for in the chiventure landscape. Previously, a quest was only to visit an NPC or collect an item, but we wanted to branch out more and offer more quest opportunities, like visiting a room or killing an NPC (maybe a dragon!). Both types of missions are included in the union type.
@@ -25,3 +27,179 @@ typedef union mission {
 } mission_t;
 ```
 </details>
+<details>
+<summary>Achievements</summary>
+Quests are currently implemented as a doubly-linked non-binary tree of achievements. Previously achievements were structured as a linked list, requiring the player to complete each achievement in order to complete the quest. With a doubly-linked tree, we now have the ability for the player to follow multiple pathways within a quest. This structure will allow us to progress down the tree to reach further achievements, climb back up the tree to reach other quest paths, and traverse across the tree to take different paths within a subquest. The quest can be finished only if a branch were completed and would not necessarily require every possible achievement to be finished. Currently, the structure is designed so players must stay on the branch they choose and cannot go back or change their path. Achievements presently must be completed **in order** going from the root to any leaf of the tree to complete a quest.
+
+```C
+typedef struct achievement {
+    mission_t *mission;
+    char *id;
+    bool completed;     //0 is not completed, 1 is completed
+} achievement_t;
+
+typedef struct achievement_tree {
+    achievement_t *achievement;
+    struct achievement_tree *parent;     //parent node of achievement
+    struct achievement_tree *rsibling;     //the nearest right-hand sibling of the achievement node
+    struct achievement_tree *lmostchild;     //the leftmost child of the achievement node
+} achievement_tree_t;
+```
+</details>
+<details>
+<summary>Rewards and Stat Requirements</summary>
+The current reward struct allows a quest to offer XP in addition to an item when completing a quest. Currently, the `stat_req` makes it so that the player cannot access the quest at all from wherever they might be able to get the quest until they reach the stats requirement on the quest.
+
+```C
+typedef struct reward {
+   int xp;
+   item_t *item;
+} reward_t;
+
+typedef struct stat_req {
+    int hp;
+    int level;
+} stat_req_t;
+```
+</details>
+<details>
+<summary>Quest and Hash Table</summary>
+The structure for the quest includes all the previous structures. `quest_hash_t` makes the quest hashable and identifiable by a `quest_id`
+
+```C
+typedef struct quest  {
+    UT_hash_handle hh;
+    long int quest_id;
+    achievement_tree_t *achievement_tree;
+    reward_t *reward;
+    stat_req_t *stat_req;
+    int status;  
+} quest_t;
+
+typedef struct quest quest_hash_t;
+```
+</details>
+
+### Quest Functionality
+In addition to new, init, and free functions for each struct, we also provide the following functionality:
+
+```C
+/* 
+ * Determines whether a player can start a quest with their base stats
+ * 
+ * Parameter:
+ * - quest: a quest
+ * - player: a player
+ * 
+ * Returns:
+ * - 1: a player can start the quest
+ * - 0: a player cannot start the quest
+ */
+int can_start_quest(quest_t *quest, player_t *player);
+
+/* Adds an achievement to the tree given an parent tree id
+ *
+ * Parameters:
+ * - quest: pointer to a quest 
+ * - achievement_to_add: pointer to an achievement to add to the list
+ * - parent_id: string that is parent achievement's id
+ * 
+ * Returns:
+ * - SUCCESS 
+ * - FAILURE 
+ */
+int add_achievement_to_quest(quest_t *quest, achievement_t *achievement_to_add, char *parent_id);
+
+/* Updates a quest's status to started
+ *
+ * Parameter:
+ * - quest: pointer to quest to be marked started
+ * 
+ * Returns:
+ * - SUCCESS 
+ * - FAILURE
+ */
+int start_quest(quest_t *quest);
+
+/* Updates a quest's status to failed
+ *
+ * Parameter:
+ * - quest: pointer to quest to be marked failed
+ * 
+ * Returns:
+ * - SUCCESS 
+ * - FAILURE
+ */
+int fail_quest(quest_t *quest);
+
+/* Completes an achievement in a quest by checking if a given
+ * achievement ID matches any incomplete achievements in the
+ * appropriate level of the achievement tree.
+ * 
+ * Parameters:
+ * - quest: pointer to the quest
+ * - id: the string identifier of the completed achievement
+ *
+ * Returns:
+ * - SUCCESS
+ * - FAILURE
+ */
+int complete_achievement(quest_t *quest, char *id);
+
+/* Checks if a quest is completed
+ * 
+ * Parameter:
+ * - quest: pointer to the quest
+ *
+ * Returns:
+ * - 0 if quest is incomplete
+ * - 1 if quest is complete
+ */
+int is_quest_completed(quest_t *quest);
+
+/* Gets a quest from the given hash table
+ *
+ * Parameters:
+ *  quest id string
+ *  pointer to quest hash table
+ *
+ * Returns:
+ *  quest struct if successful, NULL if quest is not found
+ */
+quest_t *get_quest_from_hash(char *quest_id, quest_hash_t *hash_table);
+
+/* Adds a quest to the given hash table
+ *
+ * Parameters:
+ *  pointer to quest struct
+ *  pointer to quest hash table
+ *
+ * Returns:
+ *  SUCCESS if successful, FAILURE if failed
+ */
+int add_quest_to_hash(quest_t *quest, quest_hash_t *hash_table);
+
+/* Checks a quest's status.
+ *
+ * Parameter:
+ * - quest: pointer to a quest
+ * 
+ * Returns: 
+ * - the quest's status code, as described in quests_structs.h
+ */
+int get_quest_status(quest_t *quest);
+
+/* Returns the quest's reward item if the quest has been completed.
+ *
+ * Parameter:
+ * - quest: pointer to a quest
+ * 
+ * Returns:
+ * - the quest's reward item
+ * - NULL if the quest is incomplete
+ * 
+ * Note:
+ * The status of the quest should first be checked before this function is called
+ */
+item_t *complete_quest(quest_t *quest);
+```
