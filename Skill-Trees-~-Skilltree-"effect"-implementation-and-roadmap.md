@@ -21,21 +21,21 @@ Crucial methods and functions were added to the effect.h/effect.c files which ap
 Damage causing effects are effects that cause damage to an opponent in battle. An example of a skill that would do this would be something like a skill named fireball, which causes 10 damage to an enemy. This effect type will hopefully also be implemented in v2 of effect.c and effect.h.  Implementation of this effect relies on working with rpg-battles.  In the future, it may be possible to change the implementation of this effect to cause damage of different types, such as poison, fire, etc.
 
 **2022 Update:**
-A move_unlock enum was added which unlocks a move as described in some of the battle team’s documentation. Further collaboration with the rpg-battles team is needed and certain aspects are unfinished for instance on the move_effect struct which describes the move being unlocked and on functions like execute_move_effect. Our understanding is that a skill will lead to a move which will ultimately affect the players statistics such as health for example.
+Damage causing effects generally rely on the battle team's documentation/implementations. For instance a move_unlock enum is used to "unlock" a move which can then be used to cause damage. Further collaboration with the rpg-battles team is needed and certain implementations are unfinished, for instance on the move_effect struct and the execute_move_effect function.
 
 # Attribute Modifying Effects
 
 Attribute modifying effects are effects that modify the attributes of objects in the game world.  This effect type would allow a game developer to add skills such as lockpicking, which would enable a player equipped with this skill to open doors that would otherwise require a key.  This effect type will also hopefully be implemented to an extent in v2 of effect.c and effect.h; however, a fully fledged implementation of this effect type may take longer than other effect types as it is probably more complex than the previous two skill types.
 
 **2022 Update:**
-Item attribute modification has been added and there are basic functions such as a function defining an attribute modifying effect. While there is a struct which defines an effect that changes the attribute of an item, it is limited to changing the attribute only if it is a boolean, character, integer, or string so this may need to be expanded to take other types if necessary. Furthermore, creating a new attribute is not yet supported. 
+Item attribute modification has been added and there are basic functions such as a function defining an attribute modifying effect. While there is a struct which defines an effect that changes the attribute of an item, it is limited to changing the attribute only if it is a boolean, character, integer, or string so this could be expanded to take other types. Furthermore, creating a new attribute is not yet supported.
 
 # Future Roadmap
 
 In the future, we hope to develop a way to link multiple atomic skill types together.  v1 relied on a linked list so that a skill could have multiple effects; however, we will delete this for v2 and add a few more effect types in the future so that we can describe complex skills in a better manner in the future.  We also hope to rewrite the current tests to support our new implementation of tests before the end of this class.  Any of these activities not completed would hopefully be taken over by the rpg-skilltrees team in 2022.
 
 **2022 Update:**
-It seems that skills still use a linked list to contain all the effects a skill can have as seen in the skilltrees_common.h file, while there isn’t a way to link multiple atomic skill types together. Furthermore, while the statistic modifying effects were separated into either player or item statistic modifying, it might be possible to add more effect types to make skills more complex. Tests seem to be fairly thoroughly implemented but some sections must be fixed which were commented out due to test failure (for instance in inventory_test). 
+It seems that skills still use a linked list to contain all the effects a skill can have as seen in the skilltrees_common.h file, while there isn’t a way to link multiple atomic skill types together in a complex skill type. Furthermore, while the statistic modifying effects were separated into either player or item statistic modifying, it might be possible to add more effect types to make skills more complex. Tests seem to be fairly thoroughly implemented but some sections must be fixed which were commented out due to test failure (for instance in inventory_test).
 
 
 
