@@ -92,6 +92,7 @@ Currently, the main game struct includes lists of all items and rooms present in
 Specifying an NPC should not be too difficult, as the struct is essentially a mix of components of items and players. The only issue I foresee is dialogue trees. As mentioned above, it is relatively simple to code dialogue trees using functions that print different text then call another function based on user input. It will be more of a challenge to program a framework for WDL/WDL++ specification of dialogue trees.
 #### Dialogue integration
 Note: As of the beginning of the 2022 edition of the class, this issue has been addressed. (See "CLI Integration" section of ["NPC ~ Dialogue"](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-Dialogue))
+
 A current issue with the way conversations are run is that it requires opportunities for players to select options that are not specifically actions. The problem with this is that it puts the user in a state where they can both take actions and select dialogue options. This would let them, for example, leave the room in the middle of a conversation.
 
 Possible solution: Modify the CLI to offer two different "modes" - (1) normal mode for regular interactions (including talk that could initiate a conversation), (2) conversation mode (in which the program only checks for dialogue options). This solution has other benefits, such as it potentially being used by the battle team if they need a way to isolate battle options from game actions.
