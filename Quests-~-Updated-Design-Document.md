@@ -64,7 +64,7 @@ typedef struct stat_req {
 </details>
 <details>
 <summary>Quest and Hash Table</summary>
-The structure for the quest includes all the previous structures. `quest_hash_t` makes the quest hashable and identifiable by a `quest_id`
+The structure for the quest includes all the previous structures. `quest_hash_t` makes the quest hashable and identifiable by a `quest_id`.
 
 ```C
 typedef struct quest  {
@@ -203,3 +203,69 @@ int get_quest_status(quest_t *quest);
  */
 item_t *complete_quest(quest_t *quest);
 ```
+
+## Version 1.0
+In the original design, quests were purely achieved through interacting with NPCs. They were limited to merely interacting and collecting items as opposed to including battle mechanisms as well. The goal was to have the quest struct as part of an NPC struct, so starting a quest would be integrated into the dialogue trees of NPCs. If the player responds accept to a quest, this initiates the start_quest function. This will have a similar means to initiating a battle in the game.  
+
+<details>
+<summary>Original Quest Structs</summary>
+Quests utilized a linked list of so-called achievements that must be unlocked in order. The mission was a union, and each achievement was converted into a linked list, so it could be passed through the quest struct. The quest struct was made hashable so that each quest can be referenced by a quest_id.
+
+Below is the rough design of each of these elements:
+
+```C
+typedef union mission {
+    item_t *item_to_collect;
+    npc_t *npc_to_meet;
+} mission_u;
+
+typedef struct achievement {
+    mission_u mission;
+    bool completed;
+} achievement_t;
+
+typedef struct achievement_llist {
+    achievement_t *achievement;
+    struct achievement_llist *next;
+} achievement_llist_t;
+
+typedef struct quest  {
+    UT_hash_handle hh;
+    char* quest_id;
+    achievement_llist_t *achievement_list;    //linked list struct holding a list of achievements that make up a quest
+    item_t *reward;    //reward of the quest is an item
+    int progress;    //0 if quest is started, 1 if in progress, 2 if completed
+} quest_t;
+
+typedef struct quest quest_hash_t;
+```
+</details>
+<details>
+<summary>Quest Functions</summary>
+Besides the basic functionalities of new, init, and free there are also the following basic quest functions:
+
+```C
+/* Adds an achievement to a quest
+ * returns SUCCESS OR FAILURE
+ */
+int add_achievement_to_quest(quest_t *quest, achievement_t *achievement_to_add);
+
+/* Starts a quest
+ * returns SUCCESS or FAILURE
+ */
+int start_quest(quest_t *quest);
+
+/* Checks the status of a quest
+ * returns status code for various status in the quest:
+ * 0: quest has been completed
+ * 1: quest has been started but not completed
+ * 2: quest has not been started
+ */
+int quest_status(quest_t *quest);
+
+/* Rewards the prize to the player once the quest has been completed
+ * returns an item (possible to be added into the inventory of the player
+ */
+item_t *quest_completed(quest_t *quest);
+```
+</details>
