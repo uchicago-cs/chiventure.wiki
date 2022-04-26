@@ -218,6 +218,7 @@ int get_quest_status(quest_t *quest);
  */
 item_t *complete_quest(quest_t *quest);
 ```
+Most of the work in 2021 was completed in these branches: `quests/implement-trees`, `implement_new_quest_fcts`, `quests/add-all-quests-hash`, and `quests/new_is_quest_completed` (this last one was later combined with `quests/implement-trees`)
 
 ## Version 1.0
 In the original design, quests were purely achieved through interacting with NPCs. They were limited to merely interacting and collecting items as opposed to including battle mechanisms as well. The goal was to have the quest struct as part of an NPC struct, so starting a quest would be integrated into the dialogue trees of NPCs. If the player responds accept to a quest, this initiates the start_quest function. This will have a similar means to initiating a battle in the game.  
