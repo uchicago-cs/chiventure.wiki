@@ -96,7 +96,8 @@
     * [SkillTree Wiki Summary](./Skill-Trees-~-SkillTree-Wiki-Summary)
     * [Skilltree "effect" implementation and roadmap](./Skill-Trees-~-Skilltree-"effect"-implementation-and-roadmap)
     * [Summary of md doc file for skilltrees](./Skill-Trees-~-Summary-of-md-doc-file-for-skilltrees)
-    * [design ideas in connection to other features](./Skill-Trees-~-design-ideas-in-connection-to-other-features)
+    * [Design ideas in connection to other features](./Skill-Trees-~-design-ideas-in-connection-to-other-features)
+    * [Summary of Skill Tree Integration 2022](./Skill-Trees-~-Summary-of-Skill-Tree-Integration-2022)
   * Sound
     * [References](./Sound-~-References)
     * [Research Implementation and User Stories](./Sound-~-Research-Implementation-and-User-Stories)
