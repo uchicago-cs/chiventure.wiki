@@ -9,7 +9,7 @@ The RPG-Openworld team this quarter achieved a lot. Unfortunately, Openworld is 
 
 This quarter the RPG-Openworld team was able to accomplish a lot and got a great start to the feature as a whole. This wiki page will go over what was done and what we have in mind for future openworld developers to work on if they would like. This wishlist consists of both things we think are a necessity to the openworld feature and things that may not be completely necessary.
 
-## Team 2022
+## Team (2022): Jesse Ssengonzi, Rohan Deme, Helena Chen, William Hu, Lukas Grunzke
 ### What Is Wished For:
 
 ***Static Generation:***
