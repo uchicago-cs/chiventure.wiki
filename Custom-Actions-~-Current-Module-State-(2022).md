@@ -51,6 +51,12 @@ Contains the struct for a custom action, along with the proper new/init/free fun
 - The type of the action (string)
 - A pointer to an AST block (more on this later); specifically, the first AST block in the sequence of actions
 
+### custom-actions-common.h
+Defines numerical values for SUCCEEDS, FAILS, TRUE, and FALSE for use in other modules. Also contains a helper function to create a new attribute, since such a function is missing from game-state/item.h.
+
+### custom_actions_cond.h/custom_actions_cond.c
+### custom_actions_effect.h/custom_actions_effect.c
+
 ### ast_block.h/ast_block.c
 Explanations for the design structure of actions can be found [here](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#design). Briefly, each custom action contains an action sequence; that is, a list of actions that will be performed in order upon execution of the custom action. Actions in the sequence are categorized into four blocks (types): action blocks, branch blocks, control blocks, and conditional blocks. An action sequence is implemented as a linked list of _ast_blocks_ (Abstract Syntax Tree blocks), created as an abstraction of the four possible block types. As such, an ast_block contains:
 - A pointer to a block (a union of all four block types)
@@ -70,15 +76,6 @@ Implements the [action block type](https://github.com/uchicago-cs/chiventure/wik
 - The list of attributes to which the above action is to be applied
 This module contains new/init/free functions for an action block struct, as well as a function for initializing an AST block of type action_block. It also contains the function exec_action_block to execute an action block by applying its action to its attributes, returning SUCCESS or FAILURE depending on the outcome.
 
-### branch_block.h/branch_block.c
-Implements the [branch block type](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#branch). Branch blocks contain conditional blocks and control blocks. Specifically, a branch block struct has:
-- An int representing the number of conditional blocks it contains
-- A list of pointers to conditional blocks
-- A control_block struct to indicate control type
-- An int representing the number of control blocks it contains
-- An list of pointers to control blocks
-This module contains new/init/free functions for a branch block struct, as well as a function for initializing an AST block of type brancg_block. It also contains the function do_branch_block to execute an action block by, returning SUCCESS or FAILURE depending on the outcome.
-
 ### conditional_block.h/conditional_block.c
 Implements the [conditional block type](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#conditional). Conditional blocks compare two attributes with a specified [binary comparison operator](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#atomic-conditionals) after verifying that the attributes have a type that can be compared in such a way. As such, conditional blocks contain:
 - The type of conditional (the comparison operation to be performed)
@@ -87,4 +84,16 @@ Implements the [conditional block type](https://github.com/uchicago-cs/chiventur
 This module contains new/init/free functions for a conditional block struct, as well as a function for initializing an AST block of type conditional_block. It also contains the function eval_conditional_block to execute the comparison of the attributes associated with the block, returning TRUE if the condition is true or FALSE otherwise.
 
 ### control_block.h/control_block.c
-Implements the [control block type](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#control). The control block simply contains a control type.
+Implements the [control block type](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#control). The control block simply contains a control type (e.g. IFELSE, WHILEENDWHILE, FORENDFOR), and was created to exist within the branch block. Control types indicate how a sequence of logic will be executed.
+This module contains new/init/free functions for a control block struct, as well as a function for initializing an AST block of type control_block.
+
+### branch_block.h/branch_block.c
+Implements the [branch block type](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#branch). Branch blocks contain conditional blocks and control blocks. Each control block **must** have at least one associated conditional in the branch. Specifically, a branch block struct has:
+- An int representing the number of conditional blocks it contains
+- A list of pointers to conditional blocks
+- A control_block struct to indicate control type
+- An int representing the number of control blocks it contains
+- An list of pointers to control blocks
+This module contains new/init/free functions for a branch block struct, as well as a function for initializing an AST block of type branch_block. It also contains the function do_branch_block to execute a branch block, returning SUCCESS or FAILURE depending on the outcome.
+- For a control block of type IFELSE, the branch block will evaluate the list of associated conditionals until one is true (conditionals act as if/elif/else statements)
+- For a control block of type FORENDFOR or WHILEENDWHILE, the branch block will evaluate the given condition(s) while the condition evaluates to true. For every true condition the block will execute the associated action, breaking the loop upon failure to complete an action.
