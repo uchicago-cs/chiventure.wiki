@@ -77,12 +77,9 @@
     * [Player Module Design Philosophy and Future Integration](./Player-~-Player-Module-Design-Philosophy-and-Future-Integration)
   * Quests
     * [API Design Document](./Quests-~-API-Design-Document)
-    * [Updated Design Document](./Quests-~-Updated-Design-Document)
-    * [Current Implementation](./Quests-~-Current-Implementation)
     * [Design Document](./Quests-~-Design-Document)
     * [Feature Wishlist](./Quests-~-Feature-Wishlist)
     * [Future Prospects of Incorporation of Quests into Existing RPG features](./Quests-~-Future-Prospects-of-Incorporation-of-Quests-into-Existing-RPG-features)
-    * [Version 2.0 of Quests Struct to Include Trees](./Quests-~-Version-2.0-of-Quests-Struct-to-Include-Trees)
   * [RPG Collaboration](./RPG-Collaboration)
   * Rooms
     * [Conditional Connections Between Rooms Design Plan](./Rooms-~-Conditional-Connections-Between-Rooms-Design-Plan)
