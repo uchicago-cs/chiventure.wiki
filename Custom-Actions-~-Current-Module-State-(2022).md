@@ -54,9 +54,6 @@ Contains the struct for a custom action, along with the proper new/init/free fun
 ### custom-actions-common.h
 Defines numerical values for SUCCEEDS, FAILS, TRUE, and FALSE for use in other modules. Also contains a helper function to create a new attribute, since such a function is missing from game-state/item.h.
 
-### custom_actions_cond.h/custom_actions_cond.c
-### custom_actions_effect.h/custom_actions_effect.c
-
 ### ast_block.h/ast_block.c
 Explanations for the design structure of actions can be found [here](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#design). Briefly, each custom action contains an action sequence; that is, a list of actions that will be performed in order upon execution of the custom action. Actions in the sequence are categorized into four blocks (types): action blocks, branch blocks, control blocks, and conditional blocks. An action sequence is implemented as a linked list of _ast_blocks_ (Abstract Syntax Tree blocks), created as an abstraction of the four possible block types. As such, an ast_block contains:
 - A pointer to a block (a union of all four block types)
@@ -76,12 +73,25 @@ Implements the [action block type](https://github.com/uchicago-cs/chiventure/wik
 - The list of attributes to which the above action is to be applied
 This module contains new/init/free functions for an action block struct, as well as a function for initializing an AST block of type action_block. It also contains the function exec_action_block to execute an action block by applying its action to its attributes, returning SUCCESS or FAILURE depending on the outcome.
 
+### custom_actions_effect.h/custom_actions_effect.c
+Contains helper functions to facilitate the changing of attributes resulting in the action block.
+- set_attr: takes two attributes and sets the value of attr_1 to that of attr_2
+- add_attr/sub_attr/mult_attr/div_attr: takes two attributes (must be a pair of ints or doubles) and adds/subtracts/multiplies/divides them,storing the result in a third attribute.
+- gen_attrval: generates a integer between a given min and max and stores it in an attribute
+- say_phrase: prints a given phrase to the user interface
+  - not yet implemented!
+- move_player: moves a player to a room
+  - not yet implemented!
+
 ### conditional_block.h/conditional_block.c
 Implements the [conditional block type](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#conditional). Conditional blocks compare two attributes with a specified [binary comparison operator](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#atomic-conditionals) after verifying that the attributes have a type that can be compared in such a way. As such, conditional blocks contain:
 - The type of conditional (the comparison operation to be performed)
 - A "left" attribute, to be compared to "right"
 - A "right" attribute, to be compared to "left"
 This module contains new/init/free functions for a conditional block struct, as well as a function for initializing an AST block of type conditional_block. It also contains the function eval_conditional_block to execute the comparison of the attributes associated with the block, returning TRUE if the condition is true or FALSE otherwise.
+
+### custom_actions_cond.h/custom_actions_cond.c
+Contains helper functions for checking the different conditions of an action, and defines an enum for the conditional types.
 
 ### control_block.h/control_block.c
 Implements the [control block type](https://github.com/uchicago-cs/chiventure/wiki/Custom-Actions-~-Design-Document#control). The control block simply contains a control type (e.g. IFELSE, WHILEENDWHILE, FORENDFOR), and was created to exist within the branch block. Control types indicate how a sequence of logic will be executed.
