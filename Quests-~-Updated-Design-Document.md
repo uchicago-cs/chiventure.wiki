@@ -45,6 +45,21 @@ typedef struct achievement_tree {
     struct achievement_tree *lmostchild;     //the leftmost child of the achievement node
 } achievement_tree_t;
 ```
+
+### Simple Visualization + Pros and Cons:
+
+```
+Quest
+ |
+ p1 ----- p2 ------ p3 ---- p4  
+ |        |         |       |
+ p1       p2        p3      p4
+          |                 |
+          p2a - p2b         p4
+```
+[Source](https://stackoverflow.com/questions/16877427/how-to-implement-a-non-binary-tree)
+
+As shown in the visualization, this data structure allows quests to branch into multiple different paths at any point. This is a huge improvement over the original linked list structure which only allowed a single path. Still, depending on the operations supported by this data structure, it may not be the most efficient solution. Once it is initialized, the size of a quest tree will remain constant, since quests generally don't change once they are given to the player (even if the ability to add more achievements to a quest after assignment to the player is added, there is never a situation where the previously assigned quests will change and where the horizontal linked list in the diagram will change size after initialization). Becuase of this, the extra capability of being able to add items to the quest tree due to the linked aspect of this data structure isn't useful, and is not worth the potential performance cost of search functions in linked data structures. Since Chiventure is a text-based adventure game engine and not an engine for a real-time game where framerate would make a massive impact, minor performance issues like this aren't the end of the world, so replacing this structure shouldn't be a priority. Still, it should be kept in mind for future improvements.
 </details>
 <details>
 <summary>Rewards and Stat Requirements</summary>
