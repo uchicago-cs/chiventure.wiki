@@ -9,6 +9,35 @@ The RPG-Openworld team this quarter achieved a lot. Unfortunately, Openworld is 
 
 This quarter the RPG-Openworld team was able to accomplish a lot and got a great start to the feature as a whole. This wiki page will go over what was done and what we have in mind for future openworld developers to work on if they would like. This wishlist consists of both things we think are a necessity to the openworld feature and things that may not be completely necessary.
 
+## Team 2022
+### What Is Wished For:
+
+***Static Generation:***
+
+ - Def. An approach for integrating the module into chiventure which loads everything on game startup, before game execution, and thus remains 'static' throughout gameplay
+ - See [issue](https://github.com/uchicago-cs/chiventure/issues/1037)
+ - Adding WDL support for openworld types/structs (e.g. `gencontext_t`, `roomspecs`) so that they can be directly parsed into the game during game startup
+
+***Dynamic Generation:***
+
+ - Def. An approach for integrating the module into chiventure which generates/modifies the map 'dynamically' throughout gameplay, e.g.:
+     - Loading new rooms when the player/NPC reaches the edge of generated space
+     - Modifying existing rooms (like a shifting labyrinth)
+     - Periodically spawning more NPCs/enemies 
+     - Locking off escape paths when you walk into a trap
+ - Subtasks:
+     - `gencontext` needs to be saved “in-memory” so it can be periodically accessed during game execution; the only way to do this is to add it as a field to `game_t` (other specialized gen structs like `levelspec` may need to be wrapped inside `gencontext`)
+
+***Environmental Effects:***
+
+ - Def. Effects that are associated with the room. 
+ - e.g. temperature, humidity, magical concentration, etc. Certain themes (see below) could be organized based on common effects.
+
+***Documentation For README.me***
+ - Current README has only one line of text
+ - We should update it so that it gives a brief description of each module and its functions/data structures
+
+
 ## Team 2021
 ### What Was Finished:
 
