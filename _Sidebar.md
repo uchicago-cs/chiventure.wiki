@@ -11,6 +11,7 @@
     * [User Stories](./Battles-~-User-Stories)
     * [Wishlist](./Battles-~-Wishlist)
     * [Battle Planning 2022](./Battles-~-Battle-Planning-2022)
+    * [Battle User Stories Review 2022](./Battles-~-User-Stories-Review-2022)
   * Custom Actions
     * [Design Document](./Custom-Actions-~-Design-Document)
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
