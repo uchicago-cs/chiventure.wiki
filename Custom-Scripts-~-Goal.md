@@ -2,7 +2,4 @@ The goal for the Custom Scripts module is an independent module is comprised of 
 
 The Ultimate Goal is to make it so that it is possible to create custom actions that are possible under certain conditions.
 
-Attached are the pros and cons determined by the custom-scripts team in regards to building upon the legacy-code from the last time this code was worked on approximately two years ago. Our team has decided to build upon this infrastructure so that we may implement more advanced and creative scripts to be incorporated into Chiventure.
-
-[reLegacyCode.txt](https://github.com/uchicago-cs/chiventure/files/8578685/reLegacyCode.2.txt)
-
+[Attached](https://github.com/uchicago-cs/chiventure/files/8578685/reLegacyCode.2.txt) are the pros and cons determined by the custom-scripts team in regards to building upon the legacy-code from the last time this code was worked on approximately two years ago. Our team has decided to build upon this infrastructure so that we may implement more advanced and creative scripts to be incorporated into Chiventure.
