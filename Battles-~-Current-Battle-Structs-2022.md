@@ -5,6 +5,11 @@ We are identifying which data structures that are related to the battle class. W
 
 [Game](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/game.h)
 
+**game_t struct**
+
+This struct contains all the information you need to work on the game. It has a hash table consisting of all the items that we can use, which includes battle items that can help out in battles. It has a pointer to a current player struct, or the person who will be battling, and we can use this information when starting the battles. There’s a pointer to a global stats hashtable which we can use to extract the stats of others besides the player. Also, there’s a pointer to a hashtable of effects, which is an important part of battles because of status effects. This simply stores all the information we need in order to make the battle module function, and if we are looking to implement new and big features, we might have to modify this struct, or at least the ones it contains, in order to accommodate for this.
+
+
 ## [player.h](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/player.h)
 
 **player_t/player_hash_t**
