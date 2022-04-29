@@ -1,16 +1,16 @@
 # Relevant Structs in Other Modules Related To Battle
 We are identifying which data structures that are related to the battle class. We have located where they are and provided a short description of what they are and how we might be able to integrate our data structures with them.
 
-## Data Structures in Game State
+# Data Structures in Game State
 
 [Game](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/game.h)
 
 [Player](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/player.h)
 
-### Stats
+## Stats
 [Link to the file](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/stats.h)
 
-**stats.h **
+**stats.h**
 
 There are a lot of structs that have different purposes all dedicated to stats. One thing that stands out is that everything is in a hash table form.
 
