@@ -5,7 +5,12 @@ We are identifying which data structures that are related to the battle class. W
 
 [Game](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/game.h)
 
-[Player](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/player.h)
+## [player.h](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/player.h)
+
+**player_t/player_hash_t**
+
+This is the player within the game. The relevant fields they have include the player’s stats(hash table), combat skills(skill_inventory_t), non combat skills(skill_inventory_t), and an inventory (hash table of items). Currently it does not store the player’s moves. Could this be what the combat skills are? We need to change this struct and make it so that it has a way of store the players moves. Additionally the stats of a player are stored in a hash table, so when a player enters a battle, there must be a way to extract these values from the hashtable and translate it to stats in combat. We also need to find or create the conversion from the inventory into our battle_item data types. 
+
 
 ## [stats.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/stats.h)
 There are a lot of structs that have different purposes all dedicated to stats. One thing that stands out is that everything is in a hash table form.
