@@ -12,7 +12,7 @@
     * [Wishlist](./Battles-~-Wishlist)
     * [Battle Planning 2022](./Battles-~-Battle-Planning-2022)
     * [Battle User Stories Review 2022](./Battles-~-User-Stories-Review-2022)
-    * [Current Battle Structs 2022](./Battles-~-Current-Battle-Structs-2022)
+    * [Structs in Other Modules Related to Battles 2022](./Battles-~-Current-Battle-Structs-2022)
   * Custom Actions
     * [Design Document](./Custom-Actions-~-Design-Document)
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
