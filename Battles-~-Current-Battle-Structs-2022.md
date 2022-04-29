@@ -34,8 +34,7 @@ Represents a modification to a stat. Has a duration as well as a pointer to the 
 ## Data Structures in Class
 [Class](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/playerclass/class_structs.h)
 
-## Data Structures in NPC
-[NPC Battle Struct](https://github.com/uchicago-cs/chiventure/blob/dev/include/npc/npc_battle.h)
+## [npc_battle.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/npc/npc_battle.h)
 
 **npc_battle_t**
 
