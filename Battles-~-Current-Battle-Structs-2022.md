@@ -39,10 +39,6 @@ Represents a modification to a stat. Has a duration as well as a pointer to the 
 
 A generic item struct item_t is declared. A battle item should be a subvariant of this generic item, so we need to either figure out an implementation that either pulls directly from item_t (rather than our battle struct) or that translates a generic item to a battle item (along with resolving complications that would arise from translating back).
 
-
-## Data Structures in Class
-[Class](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/playerclass/class_structs.h)
-
 ## [npc_battle.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/npc/npc_battle.h)
 
 **npc_battle_t**
