@@ -7,8 +7,7 @@ We are identifying which data structures that are related to the battle class. W
 
 [Player](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/player.h)
 
-## Stats
-[Link to the file](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/stats.h)
+## [Stats](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/stats.h)
 
 **stats.h**
 
