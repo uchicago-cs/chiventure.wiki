@@ -31,3 +31,7 @@ Represents a modification to a stat. Has a duration as well as a pointer to the 
 
 ## Data Structures in NPC
 [NPC Battle Struct](https://github.com/uchicago-cs/chiventure/blob/dev/include/npc/npc_battle.h)
+
+**npc_battle**
+
+This struct contains information used for battles with non-player characters. It consists of pointers to a stat struct and moves struct, difficulty level of ai, hostility level of the character, and the health level when the character will surrender. It also has the NPC health level, which might not be necessary considering there’s a pointer to a stat struct, which has this information in the struct. A lot of these elements could be replaced with a combatant struct as it has most of these elements in the structure. 
