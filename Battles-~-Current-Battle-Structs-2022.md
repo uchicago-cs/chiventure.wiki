@@ -3,7 +3,7 @@ We are identifying which data structures that are related to the battle class. W
 
 # Data Structures in Game State
 
-[Game](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/game.h)
+## [game.h](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/game.h)
 
 **game_t struct**
 
@@ -33,7 +33,7 @@ Represents a singular stat of a player. Has a maximum value, a current value, an
 Represents a modification to a stat. Has a duration as well as a pointer to the stat that it is affecting. Seems like it is similar to our stat_changes struct except it is specified to a singular stat and seems to be a linked list. Our implementations seem to be very different from one another and we will need to take time to consider how we should deal with this conflict.
 
 
-[Items](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/item.h)
+## [item.h](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/item.h)
 
 **item_t**
 
