@@ -7,7 +7,25 @@ We are identifying which data structures that are related to the battle class. W
 
 [Player](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/player.h)
 
-[Stats](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/stats.h)
+### Stats
+[Link to the file](https://github.com/uchicago-cs/chiventure/blob/dev/include/game-state/stats.h)
+
+**stats.h **
+
+There are a lot of structs that have different purposes all dedicated to stats. One thing that stands out is that everything is in a hash table form.
+
+**stats_global_t/stats_global_hash_t**
+
+Makes up a hash table that keeps track of all stats available in the game. Also keeps track of all the values in the game. If we want to implement more stats, we must make sure that this global stat struct can be able to deal with other stats. Currently uses a string to store the name for the stat.
+
+**stats_t/stats_hash_t**
+
+Represents a singular stat of a player. Has a maximum value, a current value, and a modifier attached to it. Unlike the stat_t data type in Battles, this is a singular data type, almost as if it is used to make stats. In order to make this aligned, we could make a battle_stats struct instead that is dedicated for stats for battling. 
+
+**stat_mod_t**
+
+Represents a modification to a stat. Has a duration as well as a pointer to the stat that it is affecting. Seems like it is similar to our stat_changes struct except it is specified to a singular stat and seems to be a linked list. Our implementations seem to be very different from one another and we will need to take time to consider how we should deal with this conflict.
+
 
 [Items](https://github.com/uchicago-cs/chiventure/blob/6e4d44af35c61af69e5448a7da633c4a38b4597a/include/game-state/item.h)
 
