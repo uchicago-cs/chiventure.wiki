@@ -1,3 +1,4 @@
+# We are identifying which data structures that are related to the battle class. We have located where they are and provided a short description of what they are and how we might be able to integrate our data structures with them.
 
 ## Data Structures in Game State
 
