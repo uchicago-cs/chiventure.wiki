@@ -1,0 +1,2 @@
+## Structs in battle_structs.h
+
