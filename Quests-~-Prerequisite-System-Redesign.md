@@ -69,3 +69,22 @@ typedef struct task {
 } task_t;
 
 ```
+
+# Other Changes
+Obviously, implementation functions need to be added/adjusted to help manage (create, initialize, free, etc) the new data structures. Other than that, there are a couple of other tweaks that are necessary to accommodate this new system.
+
+Currently, stat requirements are checked by the `can_start_quest(quest_t *quest, player_t *player)` function. Since the new prerequisite system requires checking these requirements both for quests and for tasks, we propose removing this function and replacing it with `meets_prereqs(prereq_t *prereq, player_t *player). By taking a `prereq_t *` instead of a `quest_t *`, the same function can be used for checking prerequisites for both quests and tasks.
+
+Right now, there is a `find_task(task_tree_t *tree, long int id)` function that searches for a task in a given `task_tree` and there is no means of searching for a quest. This is not enough functionality, as since this new prerequisite system involves storing a linked list of only quest/task ids, the ability to search through all of the player's quests and all of the player's tasks without the presence of a specific tree is necessary to find the quests and tasks that need to be checked for completion. The implementation of these searches will be largely dependant on how quests are implemented in the `player` struct, but the interface should appear as follows:
+```
+// The original find_task() function
+task_t *find_task_in_quest(task_tree_t *tree, long int id);
+
+// Searches all of the player's tasks for a specific task
+task_t *find_task(player_t *player, long int id);
+
+// Searches all of the player's quests for a specific quest
+quest_t *find_quest(player_t *player, long int id);
+```
+# Potential Areas For Improvement
+This implementation doesn't allow tasks to be associated with their quest in any way, so searching for tasks will involve searching every task on every quest tree for every quest that the player has, which will be a performance cost. It is worth considering adding a new linked list type for tasks that also includes a separate quest id so the search is limited to only a single quest.
