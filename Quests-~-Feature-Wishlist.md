@@ -7,7 +7,7 @@
     * Some form of list of prerequisites should be an element of the quest struct
     * This allows for more complicated Quest Chaining.
 
-* Rename achievements to tasks for clarity (examine dependencies & source material first)
+* Rename achievements to tasks for clarity (examine dependencies & source material first) ✓
 
 * Refactor code into separate modules other than "quest_structs" and "quest_state" for better organization/design
 
