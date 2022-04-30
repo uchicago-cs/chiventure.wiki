@@ -41,7 +41,7 @@ typedef struct prereq {
 Note the use of a new `id_list_t` type, which is a reference to a new linked-list struct of `long` ids, the current format for quest and task ids that are used for searching in other places in the quest module. The `id_list` struct should be defined as below:
 ```
 typedef struct id_list {
-    id_list_node_t *next;
+    id_list_node_t *head;
     int length;
 } id_list_t
 
