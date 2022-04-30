@@ -67,7 +67,7 @@ Depending on the player’s current stats as shown in game-state/stats.h, they m
 
 ### With regards to the linked list to trees switch:
 
-We have determined that the optimal data structure for quests with multiple possible ways to complete is a doubly-linked non-binary tree. This way, a player can complete achievements along multiple paths, and once one branch is complete (i.e. each achievement's completion status as true) a quest is complete. The existing code is not well-documented, and we'll need to go through it more thoroughly to better understand how exactly the current infrastructure works.
+We have determined that the optimal data structure for quests with multiple possible ways to complete is a doubly-linked non-binary tree. This way, a player can complete tasks along multiple paths, and once one branch is complete (i.e. each task's completion status as true) a quest is complete. The existing code is not well-documented, and we'll need to go through it more thoroughly to better understand how exactly the current infrastructure works.
 
 # **Potential Future Issues:**
 
