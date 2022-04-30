@@ -1,6 +1,6 @@
 This page specifies the structures and functionality of the quests module.
 ## Version 2.0
-As of spring 2021, quest functionality has changed significantly since the original design. Quests utilize a doubly-linked non-binary tree of achievements to allow for multiple pathways of completion. 
+As of spring 2021, quest functionality has changed significantly since the original design. Quests utilize a doubly-linked non-binary tree of tasks to allow for multiple pathways of completion. 
 
 ### Structs used for quests
 <details> 
@@ -28,22 +28,22 @@ typedef union mission {
 ```
 </details>
 <details>
-<summary>Achievements</summary>
-Quests are currently implemented as a doubly-linked non-binary tree of achievements. Previously achievements were structured as a linked list, requiring the player to complete each achievement in order to complete the quest. With a doubly-linked tree, we now have the ability for the player to follow multiple pathways within a quest. This structure will allow us to progress down the tree to reach further achievements, climb back up the tree to reach other quest paths, and traverse across the tree to take different paths within a subquest. The quest can be finished only if a branch were completed and would not necessarily require every possible achievement to be finished. Currently, the structure is designed so players must stay on the branch they choose and cannot go back or change their path. Achievements presently must be completed **in order** going from the root to any leaf of the tree to complete a quest.
+<summary>Tasks</summary>
+Quests are currently implemented as a doubly-linked non-binary tree of tasks. Previously tasks were structured as a linked list, requiring the player to complete each task in order to complete the quest. With a doubly-linked tree, we now have the ability for the player to follow multiple pathways within a quest. This structure will allow us to progress down the tree to reach further tasks, climb back up the tree to reach other quest paths, and traverse across the tree to take different paths within a subquest. The quest can be finished only if a branch were completed and would not necessarily require every possible task to be finished. Currently, the structure is designed so players must stay on the branch they choose and cannot go back or change their path. Tasks presently must be completed **in order** going from the root to any leaf of the tree to complete a quest.
 
 ```C
-typedef struct achievement {
+typedef struct task {
     mission_t *mission;
     char *id;
     bool completed;     //0 is not completed, 1 is completed
-} achievement_t;
+} task_t;
 
-typedef struct achievement_tree {
-    achievement_t *achievement;
-    struct achievement_tree *parent;     //parent node of achievement
-    struct achievement_tree *rsibling;     //the nearest right-hand sibling of the achievement node
-    struct achievement_tree *lmostchild;     //the leftmost child of the achievement node
-} achievement_tree_t;
+typedef struct task_tree {
+    task_t *task;
+    struct task_tree *parent;     //parent node of task
+    struct task_tree *rsibling;     //the nearest right-hand sibling of the task node
+    struct task_tree *lmostchild;     //the leftmost child of the task node
+} task_tree_t;
 ```
 
 ### Simple Visualization + Pros and Cons:
@@ -59,7 +59,7 @@ Quest
 ```
 [Source](https://stackoverflow.com/questions/16877427/how-to-implement-a-non-binary-tree)
 
-As shown in the visualization, this data structure allows quests to branch into multiple different paths at any point. This is a huge improvement over the original linked list structure which only allowed a single path. Still, depending on the operations supported by this data structure, it may not be the most efficient solution. Once it is initialized, the size of a quest tree will remain constant, since quests generally don't change once they are given to the player (even if the ability to add more achievements to a quest after assignment to the player is added, there is never a situation where the previously assigned quests will change and where the horizontal linked list in the diagram will change size after initialization). Becuase of this, the extra capability of being able to add items to the quest tree due to the linked aspect of this data structure isn't useful, and is not worth the potential performance cost of search functions in linked data structures. Since Chiventure is a text-based adventure game engine and not an engine for a real-time game where framerate would make a massive impact, minor performance issues like this aren't the end of the world, so replacing this structure shouldn't be a priority. Still, it should be kept in mind for future improvements.
+As shown in the visualization, this data structure allows quests to branch into multiple different paths at any point. This is a huge improvement over the original linked list structure which only allowed a single path. Still, depending on the operations supported by this data structure, it may not be the most efficient solution. Once it is initialized, the size of a quest tree will remain constant, since quests generally don't change once they are given to the player (even if the ability to add more tasks to a quest after assignment to the player is added, there is never a situation where the previously assigned quests will change and where the horizontal linked list in the diagram will change size after initialization). Becuase of this, the extra capability of being able to add tasks to the quest tree due to the linked aspect of this data structure isn't useful, and is not worth the potential performance cost of search functions in linked data structures. Since Chiventure is a text-based adventure game engine and not an engine for a real-time game where framerate would make a massive impact, minor performance issues like this aren't the end of the world, so replacing this structure shouldn't be a priority. Still, it should be kept in mind for future improvements.
 </details>
 <details>
 <summary>Rewards and Stat Requirements</summary>
@@ -85,7 +85,7 @@ The structure for the quest includes all the previous structures. `quest_hash_t`
 typedef struct quest  {
     UT_hash_handle hh;
     long int quest_id;
-    achievement_tree_t *achievement_tree;
+    task_tree_t *task_tree;
     reward_t *reward;
     stat_req_t *stat_req;
     int status;  
@@ -112,18 +112,18 @@ In addition to new, init, and free functions for each struct, we also provide th
  */
 int can_start_quest(quest_t *quest, player_t *player);
 
-/* Adds an achievement to the tree given an parent tree id
+/* Adds an task to the tree given an parent tree id
  *
  * Parameters:
  * - quest: pointer to a quest 
- * - achievement_to_add: pointer to an achievement to add to the list
- * - parent_id: string that is parent achievement's id
+ * - task_to_add: pointer to a task to add to the list
+ * - parent_id: string that is parent task's id
  * 
  * Returns:
  * - SUCCESS 
  * - FAILURE 
  */
-int add_achievement_to_quest(quest_t *quest, achievement_t *achievement_to_add, char *parent_id);
+int add_task_to_quest(quest_t *quest, task_t *task_to_add, char *parent_id);
 
 /* Updates a quest's status to started
  *
@@ -147,19 +147,19 @@ int start_quest(quest_t *quest);
  */
 int fail_quest(quest_t *quest);
 
-/* Completes an achievement in a quest by checking if a given
- * achievement ID matches any incomplete achievements in the
- * appropriate level of the achievement tree.
+/* Completes an task in a quest by checking if a given
+ * task ID matches any incomplete tasks in the
+ * appropriate level of the task tree.
  * 
  * Parameters:
  * - quest: pointer to the quest
- * - id: the string identifier of the completed achievement
+ * - id: the string identifier of the completed task
  *
  * Returns:
  * - SUCCESS
  * - FAILURE
  */
-int complete_achievement(quest_t *quest, char *id);
+int complete_task(quest_t *quest, char *id);
 
 /* Checks if a quest is completed
  * 
@@ -225,7 +225,7 @@ In the original design, quests were purely achieved through interacting with NPC
 
 <details>
 <summary>Original Quest Structs</summary>
-Quests utilized a linked list of so-called achievements that must be unlocked in order. The mission was a union, and each achievement was converted into a linked list, so it could be passed through the quest struct. The quest struct was made hashable so that each quest can be referenced by a quest_id.
+Quests utilized a linked list of tasks that must be unlocked in order. The mission was a union, and each task was converted into a linked list, so it could be passed through the quest struct. The quest struct was made hashable so that each quest can be referenced by a quest_id.
 
 Below is the rough design of each of these elements:
 
@@ -235,20 +235,20 @@ typedef union mission {
     npc_t *npc_to_meet;
 } mission_u;
 
-typedef struct achievement {
+typedef struct task {
     mission_u mission;
     bool completed;
-} achievement_t;
+} task_t;
 
-typedef struct achievement_llist {
-    achievement_t *achievement;
-    struct achievement_llist *next;
-} achievement_llist_t;
+typedef struct task_llist {
+    task_t *task;
+    struct task_llist *next;
+} task_llist_t;
 
 typedef struct quest  {
     UT_hash_handle hh;
     char* quest_id;
-    achievement_llist_t *achievement_list;    //linked list struct holding a list of achievements that make up a quest
+    task_llist_t *task_list;    //linked list struct holding a list of tasks that make up a quest
     item_t *reward;    //reward of the quest is an item
     int progress;    //0 if quest is started, 1 if in progress, 2 if completed
 } quest_t;
@@ -261,10 +261,10 @@ typedef struct quest quest_hash_t;
 Besides the basic functionalities of new, init, and free there are also the following basic quest functions:
 
 ```C
-/* Adds an achievement to a quest
+/* Adds a task to a quest
  * returns SUCCESS OR FAILURE
  */
-int add_achievement_to_quest(quest_t *quest, achievement_t *achievement_to_add);
+int add_task_to_quest(quest_t *quest, task_t *task_to_add);
 
 /* Starts a quest
  * returns SUCCESS or FAILURE
