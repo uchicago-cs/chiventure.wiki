@@ -82,6 +82,7 @@
     * [API Design Document](./Quests-~-API-Design-Document)
     * [Design Document](./Quests-~-Design-Document)
     * [Feature Wishlist](./Quests-~-Feature-Wishlist)
+    * [Prerequisite System Redesign](./Quests-~-Prerequisite-System-Redesign)
     * [Future Prospects of Incorporation of Quests into Existing RPG features](./Quests-~-Future-Prospects-of-Incorporation-of-Quests-into-Existing-RPG-features)
   * [RPG Collaboration](./RPG-Collaboration)
   * Rooms
