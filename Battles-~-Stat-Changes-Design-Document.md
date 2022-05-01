@@ -1,16 +1,16 @@
 # Stat Changes Design Document
 
 As currently defined in battle_structs.h and described in the general battle design document:
-`typedef struct stat {`
-    `int speed; //The combatant's speed. Used to determine who goes first in battle.`
-    `int defense; //The defense value of the player. Used in damage calculations.`
-    `int strength; //No description given; presumably the offensive value of the player used for damage calculation.`
-    `int dexterity; //The dexterity of the player. Not implemented yet.`
-    `int hp; //The current HP of the combatant.`
-    `int max_hp; //The max HP of the combatant.`
-    `int xp; //The current XP of the combatant.`
-    `int level; //The current level of the combatant.`
-`} stat_t;`
+typedef struct stat {
+    int speed; //The combatant's speed. Used to determine who goes first in battle.
+    int defense; //The defense value of the player. Used in damage calculations.
+    int strength; //No description given; presumably the offensive value of the player used for damage calculation.
+    int dexterity; //The dexterity of the player. Not implemented yet.
+    int hp; //The current HP of the combatant.
+    int max_hp; //The max HP of the combatant.
+    int xp; //The current XP of the combatant.
+    int level; //The current level of the combatant.
+} stat_t;
 
 My team had quite a few questions after examining this declaration of player statistics, including
 * What is dexterity? How is it used in battles? Does it not include speed?
