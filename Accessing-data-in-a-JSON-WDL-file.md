@@ -54,6 +54,8 @@ JSON also supports lists of values delimited by square brackets. In the example 
 }
 ```
 
+For a (slightly) longer introduction to JSON, please check out the following DigitalOcean article: [An Introduction to JSON](https://www.digitalocean.com/community/tutorials/an-introduction-to-json)
+
 A WDL file is, at a high level, a JSON object with three attributes: ``GAME``, ``ROOMS``, and ``ITEMS``
 
 ```
