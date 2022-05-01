@@ -55,3 +55,10 @@ A local virtual box installed with Linux has access to our local computer's soun
 Implement play/load sound function:
 Play sound within src/sound/sound.c appears to be working, but the sound_init() function does not incorporate the given variables correctly. This doesn’t seem to be an issue when playing a sound, so perhaps sound_init() is unnecessary. Additionally, to play the sound we are able to use SDL_OpenAudioDevice(), SDL_QueueAudio(), SDL_delay() functionally while also ending and closing the sound file with SDL_CloseAudioDevice(), SDL_FreeWAV(), and SDL_Quit().
 
+
+##SDL Research:
+Notes from https://wiki.libsdl.org/Introduction
+
+CMake builds the library. 
+The library supports the following: Windows, Mac OS, Linus, iOS, android. 
+SDL can access the following: Video (3D graphics, creates and manages multiple windows), input events (Mouse, keyboard, joystick, force feedback), audio (runs independently in a separate thread), file I/O abstraction (built-in support for files and memory), threads, timers, CPU feature detection, endian independence, power managements
