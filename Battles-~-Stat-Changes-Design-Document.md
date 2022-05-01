@@ -1,6 +1,7 @@
 # Stat Changes Design Document
 
 As currently defined in battle_structs.h and described in the general battle design document:
+
 typedef struct stat {
 
      int speed; //The combatant's speed. Used to determine who goes first in battle.
@@ -31,20 +32,35 @@ We also wanted to include features from the wishlist and of our own design, such
 * accuracy or the odds of missing, potentially factored on both the side of the player and move
 
 Thus, we would like to change the stat struct to 
+
 `typedef struct stat {`
+
     `int max_hp; //The maximum amount of health this unit can currently have.`
+
     `int hp; //The current health of the unit; the battle ends when this hits 0.`
+
     `int max_sp; //The maximum amount of skill/special points this unit can currently have.`
+
     `int sp; //The current amount of skill/special points of the player; magic and skills deplete this resource.`
+
     `int phys_atk; //The physical damage capacity of the unit; used in damage calculation against phys_def.`
+
     `int mag_atk; //The magical damage capacity of the unit; used in damage calculation against mag_def.`
+
     `int phys_def; //The physical damage resistance of the unit; calculated against phys_atk.`
+
     `int mag_def; //The magical damage resistance of the unit; calculated against mag_atk;`
+
     `int speed; //How quickly the unit moves; used to determine turn order, with faster units going first.`
+
     `int crit; //The default odds of this unit getting bonus damage; the value is out of 100.`
+
     `int accuracy; //The default odds of any move used by this unit hitting the target; the value is out of 100.`
+
     `int xp; //The current amount of experience points gained by this unit.`
+
     `int level; //The current level of the unit.`
+
 `} stat_t;`
 
 For the crit and accuracy fields, the default values would be 0 (no chance of a critical hit) and 100 (all moves always hit) respectively, allowing developers to choose if they want the functionality of either for their game. We can use the randnum function in battle_default_objects.h for implementation.
