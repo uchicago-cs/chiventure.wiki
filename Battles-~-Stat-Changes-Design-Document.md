@@ -2,7 +2,7 @@
 
 As currently defined in battle_structs.h and described in the general battle design document:
 
-typedef struct stat {
+`typedef struct stat {`
 
      int speed; //The combatant's speed. Used to determine who goes first in battle.
 
@@ -20,7 +20,7 @@ typedef struct stat {
 
      int level; //The current level of the combatant.
 
- } stat_t;
+` } stat_t;`
 
 My team had quite a few questions after examining this declaration of player statistics, including
 * What is dexterity? How is it used in battles? Does it not include speed?
@@ -35,31 +35,31 @@ Thus, we would like to change the stat struct to
 
 `typedef struct stat {`
 
-    `int max_hp; //The maximum amount of health this unit can currently have.`
+    int max_hp; //The maximum amount of health this unit can currently have.
 
-    `int hp; //The current health of the unit; the battle ends when this hits 0.`
+    int hp; //The current health of the unit; the battle ends when this hits 0.
 
-    `int max_sp; //The maximum amount of skill/special points this unit can currently have.`
+    int max_sp; //The maximum amount of skill/special points this unit can currently have.
 
-    `int sp; //The current amount of skill/special points of the player; magic and skills deplete this resource.`
+    int sp; //The current amount of skill/special points of the player; magic and skills deplete this resource.
 
-    `int phys_atk; //The physical damage capacity of the unit; used in damage calculation against phys_def.`
+    int phys_atk; //The physical damage capacity of the unit; used in damage calculation against phys_def.
 
-    `int mag_atk; //The magical damage capacity of the unit; used in damage calculation against mag_def.`
+    int mag_atk; //The magical damage capacity of the unit; used in damage calculation against mag_def.
 
-    `int phys_def; //The physical damage resistance of the unit; calculated against phys_atk.`
+    int phys_def; //The physical damage resistance of the unit; calculated against phys_atk.
 
-    `int mag_def; //The magical damage resistance of the unit; calculated against mag_atk;`
+    int mag_def; //The magical damage resistance of the unit; calculated against mag_atk;
 
-    `int speed; //How quickly the unit moves; used to determine turn order, with faster units going first.`
+    int speed; //How quickly the unit moves; used to determine turn order, with faster units going first.
 
-    `int crit; //The default odds of this unit getting bonus damage; the value is out of 100.`
+    int crit; //The default odds of this unit getting bonus damage; the value is out of 100.
 
-    `int accuracy; //The default odds of any move used by this unit hitting the target; the value is out of 100.`
+    int accuracy; //The default odds of any move used by this unit hitting the target; the value is out of 100.
 
-    `int xp; //The current amount of experience points gained by this unit.`
+    int xp; //The current amount of experience points gained by this unit.
 
-    `int level; //The current level of the unit.`
+    int level; //The current level of the unit.
 
 `} stat_t;`
 
