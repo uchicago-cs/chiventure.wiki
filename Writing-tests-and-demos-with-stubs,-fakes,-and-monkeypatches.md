@@ -19,7 +19,7 @@ int get_player_strength(player_t *plyr)
 
 This is not uncommon in unit tests, even after `get_player_strength` is fully implemented, because it allows us to run our tests without dependencies (if the tests called the actual `get_player_strength`, they would cross over into being integration tests). Using these stubs will also make the actual integration easier, as they may help us identify potential integration issues early.
  
-A related concept is *mocks*. While a stub implements an interface in a static manner, a mock will emulate a behaviour in a testable way. For example, If suppose I was writing a test for a `SAVE` command in the CLI, which should eventually result in a `save_game` function being called. Writing the following mock allows me to check that the function was actually called:
+A related concept is *mocks*. While a stub implements an interface in a static manner, a mock will emulate a behaviour in a testable way. For example, suppose I was writing a test for a `SAVE` command in the CLI, which should eventually result in a `save_game` function being called. Writing the following mock allows me to check that the function was actually called:
 
 ```
 int save_game(chiventure_ctx_t *c)
