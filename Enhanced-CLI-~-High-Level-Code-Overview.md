@@ -3,7 +3,7 @@ z # CLI Documentation
 ##### Spring 2021 Team: Marta Beramendi-Conde, Beza Desta, Marcus Goodman, David Chen, Sam Donio
 ##### Spring 2022 Team: Faruk Badur, Brianna Zeng, Kate Shchukina, Miles Gardner, Matteo Restuccia
 
-The cli (command-line interface) is the way in which the player interacts with the chiventure program. By typing things into the command line the user is able to perform a multitude of actions inside of chiventure. At a high level the cli takes in a string that is inputted by the user, parses it using the cli parser, and then, depending on what the user has inputted, performs different actions. 
+The cli (command-line interface) is the way in which the player interacts with the chiventure program. By typing things into the command line the user is able to perform a multitude of actions inside of chiventure. At a high level the cli takes in a string that is inputted by the user, parses it using the Bison Parsing Library, and then, depending on what the user has inputted, performs different actions. 
 
 ## cli Module
 The cli module consists of several parts
