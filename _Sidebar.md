@@ -61,7 +61,7 @@
     * [Dialogue](./NPC-~-Dialogue)
     * [Design Document for NPC Dialogue and Action Implementation](./NPC-~-Design-Document-for-NPC-Dialogue-and-Action-Implementation)
     * [Loading NPCs from WDL Files](./NPC-~-Loading-NPCs-from-WDL-Files)
-    * [NPC Battle Integration Design Document] (./NPC-~-NPC-Battle-Integration-Design-Document)
+    * [NPC Battle Integration Design Document](./NPC-~-NPC-Battle-Integration-Design-Document)
   * Open World
     * [Autogeneration and Game State](./Open-World-~-Autogeneration-and-Game-State)
     * [Deciding an integration approach](./Open-World-~-Deciding-an-integration-approach)
