@@ -33,6 +33,7 @@
   * [Feature Wishlist](./Feature-Wishlist)
   * Enhanced CLI
     * [User Stories](./Enhanced-CLI-~-User-Stories)
+    * [Parsing Specification Doc](./Enhanced-CLI-~-Parsing-Specification-Doc)
     * [High-Level Code Overview](./Enhanced-CLI-~-High-Level-Code-Overview)
     * [Feature request wishlist from other teams](./Enhanced-CLI-~-Feature-request-wishlist-from-other-teams)
   * Graphics
