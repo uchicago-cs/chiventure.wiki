@@ -14,6 +14,7 @@
     * [Battle User Stories Review 2022](./Battles-~-User-Stories-Review-2022)
     * [Structs in Other Modules Related to Battles 2022](./Battles-~-Current-Battle-Structs-2022)
     * [Stat Changes Design Document](./Battles-~-Stat-Changes-Design-Document)
+    * [Run Function Design Document](./Battles-~-Run-Function-Design-Document)
   * Custom Actions
     * [Design Document](./Custom-Actions-~-Design-Document)
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
