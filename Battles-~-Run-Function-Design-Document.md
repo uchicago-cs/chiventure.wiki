@@ -5,23 +5,22 @@ Already Implemented Structs to include (may need some modification):
 /* see battle_flow_structs.h */
 
 typedef struct battle_player {
-
     // Other fields: hash handle, inventory, other stats
-
     char *player_id;
-
     class_t *class_type;
-
     stat_t *stats;
     move_t *moves;
     battle_item_t *items;
 } battle_player_t;
 
 /* see battle_flow_structs.h */
+
 typedef struct battle_game {
+
     // Would have other fields (eg hash tables for players, rooms, battle_items)
     battle_player_t *player;
     battle_t *battle;
+
 } battle_game_t;
 
 /* see battle_common.h */
