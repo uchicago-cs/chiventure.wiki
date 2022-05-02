@@ -13,3 +13,10 @@ Implement a parser using [LIBRARY] which will
 * suggest skills that are unlocked when player tries to use skills they haven't unlocked yet  
 * allow for (simple) custom commands
 
+
+## Alternative Commands
+
+Chiventure should allow for synonyms of commands to call the same function if called.
+
+Below are key examples:
+
