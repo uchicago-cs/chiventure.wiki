@@ -1,22 +1,17 @@
-I have gone through the header files within the cli include directory.
-For each header file I have gotten my own summary of what they are doing, along with relevant functions and details for our purposes of changing the string parsing.
-I have also included points which were confusing to me along with particular implementation detail to look into, which is what I will be doing after this.
+# Intro
 
-Specifically, I will be looking into the implementations of different operation.h function, command hashmap, and parsing functions. This is because they seem the most relevant to our goal of changing the way that commands strings are processed.
+Specifically, we are looking into the implementations of different operation.h function, command hashmap, and parsing functions. This is because they seem the most relevant to our goal of changing the way that commands strings are processed.
 
 If we can identify how this works, we can figure out what aspects of the existing codebase we can leave alone
 
-Here are my personal notes (Also pasted below):
-NOTE: This is not meant to be official documentation, merely my own notes.
-personal_cli_documentation.md
 
-cli_ctx.h:
+### cli_ctx.h:
 defines cli context struct, has list of previous actions and
 hashmap of "action entries"
 
 has an allocate and free function
 
-###cmd.h:
+### cmd.h:
 contains a lot of functions related to hashmaps
 
 ######includes
