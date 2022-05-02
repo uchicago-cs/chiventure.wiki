@@ -15,7 +15,7 @@ There are 5 Parts to creating a lark file:
 # Optimizing
 
 
-Example calculator built using LARK:
+## Example calculator built using LARK:
 ```
 from lark import Lark, Transformer, v_args
  
