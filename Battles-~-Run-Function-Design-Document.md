@@ -5,12 +5,14 @@ Already Implemented Structs to include (may need some modification):
 /* see battle_flow_structs.h */
 
 typedef struct battle_player {
+
     // Other fields: hash handle, inventory, other stats
     char *player_id;
     class_t *class_type;
     stat_t *stats;
     move_t *moves;
     battle_item_t *items;
+
 } battle_player_t;
 
 /* see battle_flow_structs.h */
@@ -24,30 +26,35 @@ typedef struct battle_game {
 } battle_game_t;
 
 /* see battle_common.h */
-typedef enum battle_status
-{
+typedef enum battle_status {
+
     BATTLE_IN_PROGRESS,
     BATTLE_VICTOR_PLAYER,
     BATTLE_VICTOR_ENEMY,
     NO_BATTLE
+
 } battle_status_t;
 
 Structs We Need to Implement:
 
 /* Determined by the game creator, allows for players to either use an item or make a move in a turn or do both */
 typedef struct turn_component {
+
   bool item;
   bool move;
   turn_component *next;
+
 } turn_component_t;
 
 /* A linked list of turn_components, used if a player can use multiple items in one turn or make multiple moves 
  * Will most likely be included in the battle_cxt_t
  */
 typedef struct turn_component_list {
+
   bool item;
   bool move;
   turn_component *next;
+
 } turn_component_list_t;
 
 New Helper Functions:
