@@ -15,7 +15,6 @@ typedef struct battle_player {
     battle_item_t *items;
 
 } battle_player_t;
-
 ```
 ```
 /* see battle_flow_structs.h */
@@ -27,7 +26,6 @@ typedef struct battle_game {
     battle_t *battle;
 
 } battle_game_t;
-
 ```
 ```
 /* see battle_common.h */
@@ -41,9 +39,7 @@ typedef enum battle_status {
 
 } battle_status_t;
 ```
-
 Structs We Need to Implement:
-
 ```
 /* Determined by the game creator, allows for players to either use an item or make a move in a turn or do both */
 typedef struct turn_component {
@@ -53,10 +49,8 @@ typedef struct turn_component {
   turn_component *next;
 
 } turn_component_t;
-
 ```
 ```
-
 /* A linked list of turn_components, used if a player can use multiple items in one turn or make multiple moves 
  * Will most likely be included in the battle_cxt_t
  */
@@ -67,10 +61,8 @@ typedef struct turn_component_list {
   turn_component *next;
 
 } turn_component_list_t;
-
 ```
 New Helper Functions:
-
 ```
 /* Will apply the effect of the status of a player or NPC to their stats
 *
@@ -91,11 +83,9 @@ battle_player_t *apply_status_effects(battle_player_t *combatant);
 *Return:
 */	-returns the new battle status after the turn
 battle_status_t *run_turn(battle_ctx_t *ctx);
-
 ```
-```
-
 Main Run Battle Funtion:
+```
 /* sets up, runs, and ends a rpg battle
  * runs each turn by carrying out the phases specified by a given linked list in battle context
  * 
@@ -109,7 +99,6 @@ Main Run Battle Funtion:
  *
  */
 battle_status_t *run_battle(battle_ctx_t *ctx, npc_t *npc_enemy, environment_t env);
-
 ```
 Example:
 
