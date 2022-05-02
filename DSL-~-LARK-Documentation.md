@@ -8,6 +8,13 @@ There are 5 Parts to creating a lark file:
 5. Optimizing
 
 
+# Writing the Grammar
+# Creating the Parser
+# Shaping the Tree
+# Evaluating the Tree
+# Optimizing
+
+
 Example calculator built using LARK:
 ```
 from lark import Lark, Transformer, v_args
