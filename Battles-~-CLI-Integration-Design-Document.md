@@ -58,6 +58,7 @@ char *battle_end_line(battle_ctx_t * ctx);
 Example:
 Say the player would like to use the move “kick” and the item “super strong boots”. Then, the CLI Integration will be as followed:
 
+```
  >> Please select your item:
    >> super strong boots_
  >> Super strong boots have been chosen! Your attack goes up by 5!
@@ -65,3 +66,4 @@ Say the player would like to use the move “kick” and the item “super stron
    >> kick_
  >> Kick has been chosen! You dealt 3 damage!
  >> You have defeated the enemy! You have gained 30 EXP!
+```
