@@ -80,4 +80,19 @@ Main Run Battle Funtion:
  */
 battle_status_t *run_battle(battle_ctx_t *ctx, npc_t *npc_enemy, environment_t env);
 
+Example:
+
+The game developer wants to have a turn-based battle system in their game where in a turn, a combatant can use an item, then use another item or use an ability, then use another item. They would specify this in the WDL and it would be converted into this linked list of turn components:
+
+(item=true, move=false) -> (item=true, move=true) -> (item=true, move=false) -> NULL
+
+Then, when a battle is loaded, each player turn would work like this:
+
+A loop in run_turn() would point at the first item in the linked list (item=true, move=false in this case) and call the battle_flow_item() function, prompting the user to select an item to use. 
+After the user uses an item or decides not to, the loop would run again, this time pointing at the second item of the linked list (item=true, move=true). The CLI would prompt the user to either use a move or an item.
+Then the loop would iterate again, pointing to (item=true, move=false) and prompting the user to choose an item to use.
+Then the loop would iterate again, pointing to NULL. This signals the end of the turn. run_turn() returns, and run_battle flips the turn in the battle_ctx and calls run_turn() for the enemy with a fresh pointer pointing to the beginning of the linked list again.
+run_turn() would then do a similar thing, this time calling the enemy’s ai rather than prompting the user for each turn component. At the end of the enemy’s turn, run_battle() would flip the turn again and call run_turn() for the user again
+This loop would continue until one combatant or the other wins the fight, at which point run_battle() will call battle_over() and return to the larger game.
+
 
