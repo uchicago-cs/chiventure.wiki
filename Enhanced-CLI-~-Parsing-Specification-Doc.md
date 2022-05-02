@@ -6,7 +6,7 @@ Below is the specification for our enhanced CLI this quarter
 
 ## Goals
 
-Implement a parser using [LIBRARY] which will
+Implement a parser using Bison/Flex which will
 * recognise alternative commands (e.g. "go south" or "head south" instead of "south")
 * recognise synonyms (e.g. "see" instead of "look")
 * suggest commands/objects similar in spelling when a word isn't recognised
