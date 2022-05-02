@@ -70,6 +70,14 @@ start
 ```
 
 # Optimizing
+By default, Lark uses the Earley algorithm to parse language and grammar. While versatile and powerful, with the ability to parse context-free languages (more on the Earley parser [here](https://en.wikipedia.org/wiki/Earley_parser)), it runs in cubic time in the general case. If we write grammar that is LR-compatible we can parse using an LR parser in linear time. Specifically, we would need to use a deterministic context-free language with unambiguous grammar [more here](https://en.wikipedia.org/wiki/Ambiguous_grammar). This would allow us to use the LALR(1) parser which runs in linear time, toggled via a command line option.
+```
+json_parser = Lark(json_grammar, start='value', parser='lalr')
+````
+A full understanding of various optimizations required an elementary knowledge in formal language. Some more information can be found here: 
+[formal language](https://en.wikipedia.org/wiki/Formal_language)
+[formal grammar](https://en.wikipedia.org/wiki/Formal_grammar)
+[context-free languages](https://en.wikipedia.org/wiki/Deterministic_context-free_language)
 
 
 ## Example calculator built using LARK:
