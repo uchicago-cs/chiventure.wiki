@@ -5,7 +5,7 @@ Specifically, we are looking into the implementations of different operation.h f
 If we can identify how this works, we can figure out what aspects of the existing codebase we can leave alone
 
 
-### cli_ctx.h:
+###  cli_ctx.h:
 defines cli context struct, has list of previous actions and
 hashmap of "action entries"
 
@@ -14,19 +14,15 @@ has an allocate and free function
 ### cmd.h:
 contains a lot of functions related to hashmaps
 
-######includes
+****includes
 "parser.h"
 "common/uthash.h"
 "action_management/action_structs.h"
 "common/ctx.h"
 
-confused on what the typedef functions are:
-eg: cmd.h line 10:
-typedef char *operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx);
-
 defines lookup_t struct, which is the entry for the actions hashtable
 
-Hashmap implementation:
+### Hashmap implementation:
 
 -use the hashmap in common/uthash (within chiventure), originally from http://troydhanson.github.com/uthash/
 -used commonly throughout chiventure as well as other projects so safe to assume its a pretty good implementation
@@ -34,16 +30,16 @@ Hashmap implementation:
 
 defines cmd data structure, contains string array and operation datatype
 
-Operation type:
+### Operation type:
 
 typedef char *operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx);
 
 Defines operation as something that takes in (char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx) and returns a string. So when a function has this pattern ((char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t ctx) in, (char )out), this is just a shorthand for it
 
-###shell.h
+### shell.h
 contains basic shell stuff like printing the help text, greeting the user, printing the history of commands, and functions to handle errors.
 
-###parser.h
+### parser.h
 defines a linked list struct for command words
 defines a max word length for a command
 
@@ -75,26 +71,26 @@ Thoughts on this:
 -I think we can use some/most of the token structure
 -the limit for input is 4 space separated commands. It makes sense they would do that for a simple cli, but we would definitely need a bigger size (we should have more details on this from the other teams wish lists but it would make sense to allow at least for and commands, accidental spaces etc)
 
-###operations.h
+### operations.h
 Contains a shit ton of functions related to actually doing things within the CLI
 Going to look into the implementation of these to see how information is used.
 
 All of these functions take in the parameter "char *tokens[TOKEN_LIST_SIZE]" which is the parsed and "validated" input string.
 
-notable functions:
+### notable functions:
 
 name_operation supposedly allows for the creation of synonyms of existing commands.
 TODO: look into how various functions actually use the token string array
 should be able to explain what is going on.
 
-###cmdlist.h
+### cmdlist.h
 very simple module just describing the command list struct and function to
 add a command to the list.
 Only serves to record command history.
 
 So long as we leave the actual command struct alone, we should be fine leaving this alone
 
-##stuff we'd probably have to update:
+### Likely features to update:
 cmd.h line 122: lookup_t_init
 
 this function populates the actions hashmap with all possible commands.
@@ -105,7 +101,7 @@ shell.h:
 Update the greet/help text based on the changes we make the parsing
 All of these functions take in the parameter "*tokens[TOKEN_LIST_SIZE]" which is the parsed and "validated" input string.
 
-#####errors spotted:
+****errors spotted:
 cmd.h misspell of creates
 shell.h, function paramaters make no mention of chiventure context struct
 shell.h, greet function should be moved to operation.c (apprently)
