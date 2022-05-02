@@ -3,7 +3,8 @@ Lark is the parsing tool used by the domain specific language team to enable alg
 
 Example Calculator built using LARK:
 
-`from lark import Lark, Transformer, v_args
+`
+from lark import Lark, Transformer, v_args
   
   #Seems to be something you add to avoid compatibility issues
 try:
@@ -11,7 +12,7 @@ try:
 except NameError:
     pass
  
-my_grammar_calc = """
+my_grammar_calc = \"""
     %import common.CNAME -> NAME
     %import common.NUMBER
     %import common.WS_INLINE
@@ -32,7 +33,7 @@ my_grammar_calc = """
         | "-" parenth -> neg
     ?parenth: value
         |"(" value ")"
-"""
+\"""
  
 @v_args(inline = True)
 class my_calc_tree(Transformer):
