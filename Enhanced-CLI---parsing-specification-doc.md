@@ -16,7 +16,7 @@ Implement a parser using [LIBRARY] which will
 
 ## Alternative Commands
 
-Chiventure should allow for synonyms of commands to call the same function if called.
+Using our parser, Chiventure should allow for synonyms of commands to call the same function if called.
 
 Below are key examples:
 
