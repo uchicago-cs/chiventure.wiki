@@ -40,7 +40,7 @@ Shaping the tree allows you to structure grammar inputs that would normally be f
 ```
 - The little arrows represent aliases, which is a name for a specific part of the rule. In this case, we will name the true/false/null matches, and this way we won’t lose the information. We also alias SIGNED_NUMBER to mark it for later processing.
 - ?[value] tells the code to arrange the tree so that it only has one branch since it only has one member (value).
-- We turned the ESCAPED_STRING terminal into a rule. This way it will appear in the tree as a branch. This is equivalent to aliasing (like we did for the number), but now string can also be used elsewhere in the grammar (namely, in the pair rule).
+- By turning the string terminal into a rule, we can have it appear as a branch of the tree so that it can be used in other places that are part of grammar (mainly in pair rule).
 
 
 # Evaluating the Tree
