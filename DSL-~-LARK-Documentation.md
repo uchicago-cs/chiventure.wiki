@@ -1,4 +1,12 @@
-Lark is the parsing tool used by the domain specific language team to enable algorithmic, grammar based conversion of dsl files, which are largely written in plaintext, to a WDL++.
+LARK is the parsing tool used by the domain specific language team to enable algorithmic, grammar based conversion of dsl files, which are largely written in plaintext, to a WDL++.
+
+There are 5 Parts to creating a lark file:
+1. Writing the grammar
+2. Creating the parser
+3. Shaping the tree
+4. Evaluating the tree
+5. Optimizing
+
 
 Example calculator built using LARK:
 ```
