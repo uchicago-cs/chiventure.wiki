@@ -9,7 +9,7 @@ There are 5 Parts to creating a lark file:
 
 
 # Writing the Grammar
-Lark accepts its grammars in a format called EBNF:\n
+Lark accepts its grammars in a format called EBNF:<br>
 Example of EBNF code can be found here: https://tomassetti.me/ebnf/
 
 ```
