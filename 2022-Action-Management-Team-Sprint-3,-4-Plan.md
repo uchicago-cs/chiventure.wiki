@@ -1,0 +1,4 @@
+## Focus: action-management module
+
+**Sprint 3:** Working on major existing issues implementing actions such as abstracting action functions to involve and handle NPCs and implementing teleportation, location checking, and inventory checking. We recognize that many of these issues will require heavy collaboration with other teams.<br><br>
+**Sprint 4:** Wrapping up any unfinished work within the issues from Sprint 3. We will then brainstorm other actions we think should be implemented within Chiventure. The rest of Sprint 4 will be dedicated to implementing these new issues and creating new documentation for them for future action management teams to refer to.
