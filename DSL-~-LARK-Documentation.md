@@ -25,6 +25,12 @@ _NL: ( /(\r?\n[\t ]*)/ | COMMENT) +
 %ignore COMMENT
 ```
 # Shaping the Tree
+
+- The little arrows represent aliases, which is a name for a specific part of the rule. In this case, we will name the true/false/null matches, and this way we won’t lose the information. We also alias SIGNED_NUMBER to mark it for later processing.
+- The question-mark prefixing value (”?value”) tells the tree-builder to inline this branch if it has only one member. In this case, value will always have only one member, and will always be inlined.
+- We turned the ESCAPED_STRING terminal into a rule. This way it will appear in the tree as a branch. This is equivalent to aliasing (like we did for the number), but now string can also be used elsewhere in the grammar (namely, in the pair rule).
+
+
 # Evaluating the Tree
 # Optimizing
 
