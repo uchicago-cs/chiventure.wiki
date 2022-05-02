@@ -34,6 +34,7 @@
   * Enhanced CLI
     * [User Stories](./Enhanced-CLI-~-User-Stories)
     * [High-Level Overview](./Enhanced-CLI-~-High-Level-Code-Overview)
+    * [Feature request wishlist from other teams](./Feature-request-wishlist-from-other-teams)
   * Graphics
     * [Design Plan](./Graphics-~-Design-Plan)
     * [Design document for integrating split screen graphics with chiventure](./Graphics-~-Design-document-for-integrating-split-screen-graphics-with-chiventure)
