@@ -16,6 +16,10 @@ Example of EBNF code can be found here: https://tomassetti.me/ebnf/
 item: _NL "ITEM" id "IN" location property* action*
     | _NL "ITEM" id property* action*
 ```
+EBNF syntax is a method to rigorously specify formal language (that is, a language with precise structure and little ambiguity). We use EBNF to specify the exact rules and terminals that define our language.
+
+Terminals can be thought of as the alphabet of a language. Rules can be thought of as defining how we combine and structure the terminals.
+
 # Creating the Parser
 To create a parser, all we need to do is to tell Lark to take a value
 ```
@@ -44,6 +48,27 @@ Shaping the tree allows you to structure grammar inputs that would normally be f
 
 
 # Evaluating the Tree
+Trees are built automatically based on the structure (rules) of the grammar. Each rule that is matched becomes a node on the tree, with children nodes that are generated from all of the parent rule's matches.
+
+As an example (from the Lark documentation):
+
+Let us define the grammar as follows:
+```
+start:  PNAME pname
+
+PNAME:  "(" NAME ")"
+pname:  "(" NAME ")"
+
+NAME:   /\w+/
+%ignore /\s+/
+```
+Then Lark parses "(Hello)(World)" as
+```
+start
+    (Hello)
+    pname World
+```
+
 # Optimizing
 
 
