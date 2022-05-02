@@ -6,13 +6,12 @@ Example Calculator built using LARK:
 `
 from lark import Lark, Transformer, v_args
   
-  #Seems to be something you add to avoid compatibility issues
 try:
     input = raw_input
 except NameError:
     pass
  
-my_grammar_calc = \"""
+my_grammar_calc = """
     %import common.CNAME -> NAME
     %import common.NUMBER
     %import common.WS_INLINE
@@ -33,7 +32,7 @@ my_grammar_calc = \"""
         | "-" parenth -> neg
     ?parenth: value
         |"(" value ")"
-\"""
+"""
  
 @v_args(inline = True)
 class my_calc_tree(Transformer):
