@@ -26,6 +26,7 @@ typedef struct battle_game {
 } battle_game_t;
 
 /* see battle_common.h */
+
 typedef enum battle_status {
 
     BATTLE_IN_PROGRESS,
