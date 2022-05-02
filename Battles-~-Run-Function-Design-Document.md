@@ -2,7 +2,7 @@ This function runs a battle from start to finish, calling battle setup functions
 
 Already Implemented Structs to include (may need some modification):
 
-'''
+```
 /* see battle_flow_structs.h */
 
 typedef struct battle_player {
@@ -16,7 +16,7 @@ typedef struct battle_player {
 
 } battle_player_t;
 
-'''
+```
 /* see battle_flow_structs.h */
 
 typedef struct battle_game {
