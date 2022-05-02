@@ -38,9 +38,9 @@ Shaping the tree allows you to structure grammar inputs that would normally be f
           | "null"             -> null
 
 ```
-- The little arrows represent aliases, which is a name for a specific part of the rule. In this case, we will name the true/false/null matches, and this way we won’t lose the information. We also alias SIGNED_NUMBER to mark it for later processing.
+- The little arrows represent aliases, which is a name for a specific rule. Creating of aliases will allow it to be easier for later processing.
 - ?[value] tells the code to arrange the tree so that it only has one branch since it only has one member (value).
-- By turning the DEC_NUM terminal into a rule, we can have it appear as a branch of the tree so that it can be used in other places that are part of grammar (mainly in pair rule).
+- By turning the string terminal into a rule, we can have it appear as a branch of the tree so that it can be used in other places that are part of grammar (mainly in pair rule).
 
 
 # Evaluating the Tree
