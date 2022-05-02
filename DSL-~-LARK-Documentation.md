@@ -13,6 +13,8 @@ Lark accepts its grammars in a format called EBNF:<br>
 Example of EBNF code can be found here: https://tomassetti.me/ebnf/
 
 ```
+item: _NL "ITEM" id "IN" location property* action*
+    | _NL "ITEM" id property* action*
 ```
 # Creating the Parser
 # Shaping the Tree
