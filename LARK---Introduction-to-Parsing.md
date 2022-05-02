@@ -3,7 +3,7 @@ Lark is the parsing tool used by the domain specific language team to enable alg
 
 Example Calculator built using LARK:
 
-`
+```
 from lark import Lark, Transformer, v_args
   
 try:
@@ -53,4 +53,4 @@ def test():
     print(calculator("a = 3-4"));
  
 test()
-`
+```
