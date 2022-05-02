@@ -17,6 +17,13 @@ item: _NL "ITEM" id "IN" location property* action*
     | _NL "ITEM" id property* action*
 ```
 # Creating the Parser
+To create a parser, all we need to do is to tell Lark to take a value
+```
+_NL: ( /(\r?\n[\t ]*)/ | COMMENT) +
+
+%import .util.COMMENT
+%ignore COMMENT
+```
 # Shaping the Tree
 # Evaluating the Tree
 # Optimizing
