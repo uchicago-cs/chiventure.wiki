@@ -3,10 +3,15 @@ This function runs a battle from start to finish, calling battle setup functions
 Already Implemented Structs to include (may need some modification):
 
 /* see battle_flow_structs.h */
+
 typedef struct battle_player {
+
     // Other fields: hash handle, inventory, other stats
+
     char *player_id;
+
     class_t *class_type;
+
     stat_t *stats;
     move_t *moves;
     battle_item_t *items;
