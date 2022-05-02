@@ -59,6 +59,8 @@ typedef struct turn_component_list {
 } turn_component_list_t;
 
 New Helper Functions:
+{
+
 /* Will apply the effect of the status of a player or NPC to their stats
 *
 * Parameters:
@@ -67,6 +69,8 @@ New Helper Functions:
 *Return:
 */	-returns a battle_player_t with status effects applied.
 battle_player_t *apply_status_effects(battle_player_t *combatant);
+
+}
 
 /* Will apply the effect of the turn
 *
