@@ -24,8 +24,20 @@ _NL: ( /(\r?\n[\t ]*)/ | COMMENT) +
 %import .util.COMMENT
 %ignore COMMENT
 ```
+
 # Shaping the Tree
 
+Shaping the tree allows you to structure grammar inputs that would normally be filtered out such as DEC_NUMBER, "true", "false", etc... Examples and a more complex description of functionalities are included below.
+```
+    ?value: dict
+          | array
+          | noun verb "like" noun -> comparative
+          | DEC_NUMBER      -> number
+          | "true"             -> true
+          | "false"            -> false
+          | "null"             -> null
+
+```
 - The little arrows represent aliases, which is a name for a specific part of the rule. In this case, we will name the true/false/null matches, and this way we won’t lose the information. We also alias SIGNED_NUMBER to mark it for later processing.
 - ?[value] tells the code to arrange the tree so that it only has one branch since it only has one member (value).
 - We turned the ESCAPED_STRING terminal into a rule. This way it will appear in the tree as a branch. This is equivalent to aliasing (like we did for the number), but now string can also be used elsewhere in the grammar (namely, in the pair rule).
