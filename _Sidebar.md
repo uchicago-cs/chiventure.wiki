@@ -27,7 +27,7 @@
     * [Intro to the DSL Feature](./DSL-~-Intro-to-the-DSL-Feature)
     * [DSL Grammar](./DSL-~-DSL-Grammar)
     * [User Stories](./DSL-~-User-Stories)
-    * [Introduction to LARK Parsing](./DSL-~-LARK-Documentation)
+    * [Creating LARK](./DSL-~-LARK-Documentation)
   * [Feature Wishlist](./Feature-Wishlist)
   * Enhanced CLI
     * [User Stories](./Enhanced-CLI-~-User-Stories)
