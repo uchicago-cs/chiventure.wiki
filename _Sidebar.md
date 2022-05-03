@@ -79,6 +79,7 @@
     * [Dependencies](./Player-Class-~-Dependencies)
     * [Design](./Player-Class-~-Design)
     * [Example Stats and Abilities](./Player-Class-~-Example-Stats-and-Abilities)
+    * [NPC Integration](./Player-Class-~-NPC-Integration)
     * [Multiclassing: Design](./Player-Class-~-Multiclassing:-Design)
     * [Requirements, User Stories, Dependencies](./Player-Class-~-Requirements,-User-Stories,-Dependencies)
     * [Loading Classes from WDL](./Player-Class-~-Loading-Classes-from-WDL)
