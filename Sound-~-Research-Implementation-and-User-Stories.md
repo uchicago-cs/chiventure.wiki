@@ -24,6 +24,17 @@ The following wiki will document the progress of implementing sound.
 
 11. As a player, I want different sound effects or music to play when new characters are introduced which would allow sound to support each character’s development and their relative differences.  
 
+## Text to Speech Library Research
+### 1. Festival
+We ran into issues setting up festival. Not only was it written in c++, but we think the version of c++ it was written in is now outdated. The sample hello world program they gave as a compiler check has errors which stack overflow claims are due to conflicts between pre and post 2000s C++ compilers.
+
+### 2. GNU speech
+When reading through it's features, we were struck by the range of inputs it could handle. Aside from a 70,000 word dictionary with 6,000 names, it can parse non-word attributes into words (dates, numbers, etc.) and speak them. It can also pronounce words not in it's dictionary, just with less accuracy.
+
+However, there seems to be little recent documentation about how to set it up and how to make a demo. The website is from ~2003 I believe so I'm not even positive its a good idea for us to look into based off of the possibility its simply too old.
+
+### 3. [espeak](https://github.com/espeak-ng/espeak-ng/blob/master/docs/integration.md)
+We tried to get the demo to run as it was written in the readme but we ran into the problem of not being allowed to download the libraries on the linux system due to restrictions. Espeak seems like a really good option for chiventure because of its seemingly straightforward usage, variety of options to choose from, versatility, and the fact that it's written in C.
 
 ## Sound Library Research
 ### 1. PortAudio
