@@ -152,7 +152,13 @@ Selecting a number corresponding to a move (in this case 1, 2, or 3) will lead t
         3 - Warlock			mage	150 hp
         4 - Back
 ```		
-Again, INFO [number] gives information on a potential target. Selecting a target completes the action- the move is executed and the CLI prints the result, e.g.
+Again, INFO [number] gives information on a potential target. Selecting a target leads to a confirmation page, e.g.
+```
+        Use Fireball on Goblin Bodyguard?
+        1 - Confirm
+        2 - Back
+```
+completes the action- the move is executed and the CLI prints the result, e.g.
 ```
         > 1
         You hurl a ball of arcane fire at Goblin Bodyguard. It does 42 dmg. Goblin Bodyguard has 28 hp remaining.
