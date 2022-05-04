@@ -168,16 +168,16 @@ The turn then progresses to the next phase, either prompting the user for anothe
 
 Overall, here is the list of commands that will need to be supported by the CLI in battle mode:
 
-    ```[number]```: selects a menu item labeled as the given number
+1. ```[number]```: selects a menu item labeled as the given number
 
-    ```INFO [number]```: works on a numeric menu item that is an item, move, or combatant. Also works with the arguments PLAYER or SELF which 
-    bring up information about the player
+2. ```INFO [number]```: works on a numeric menu item that is an item, move, or combatant. Also works with the arguments PLAYER or SELF which 
+   bring up information about the player
 
-    ```OVERVIEW```, ```SUMMARY```: lists all combatants in a numeric menu with their class and hp
+3. ```OVERVIEW```, ```SUMMARY```: lists all combatants in a numeric menu with their class and hp
 
-    ```RUN```, ```FLEE```: attempt to leave the battle
+4. ```RUN```, ```FLEE```: attempt to leave the battle
 
-    ```INVENTORY```: lists items in the player’s inventory
+5. ```INVENTORY```: lists items in the player’s inventory
 
 
 
