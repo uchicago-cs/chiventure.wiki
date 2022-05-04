@@ -116,3 +116,46 @@ run_turn() would then do a similar thing, this time calling the enemy’s ai rat
 This loop would continue until one combatant or the other wins the fight, at which point run_battle() will call battle_over() and return to the larger game.
 
 
+Here is an example of what we would like the player to see when running a battle:
+
+Turn starts with a numbered menu of possible action types, e.g.
+```
+Select an action:
+1 - Use move
+		2 - Use item
+		3 - Do nothing
+```
+Entering 1 or 2 here opens a menu of items and moves that can be used, e.g.
+```
+> 1
+Select a move:
+		1 - Fireball		Single target	50 dmg
+		2 - Magic Missile	Multitarget	20 dmg
+		3 - Healing pool	Area		5 hp/turn
+		4 - Back
+```
+Selecting 4 brings the user back to the menu of possible actions. Running INFO [number] brings up an info blurb about the given menu item, e.g.
+```
+	> INFO 3
+	Healing pool
+	Type: 		magic (defensive)
+	Targets:	none (area)
+	Uses:		1
+	1 - Back
+```
+Selecting a number corresponding to a move (in this case 1, 2, or 3) will lead to a targeting/ confirmation page (target for targeted abilities, confirmation for non targeted ones), e.g.
+```
+	> 1
+Select a target:
+1 - Goblin Bodyguard		soldier	70 hp
+2 - Goblin Bodyguard		soldier	70 hp
+	3 - Warlock			mage	150 hp
+4 - Back
+```		
+Again, INFO [number] gives information on a potential target. Selecting a target completes the action- the move is executed and the CLI prints the result, e.g.
+```
+> 1
+You hurl a ball of arcane fire at Goblin Bodyguard. It does 42 dmg. Goblin Bodyguard has 28 hp remaining.
+The turn then progresses to the next phase, either prompting the user for another action or continuing to the enemies’ turn. 
+```
+
