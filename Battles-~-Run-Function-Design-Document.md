@@ -157,6 +157,6 @@ Again, INFO [number] gives information on a potential target. Selecting a target
         > 1
         You hurl a ball of arcane fire at Goblin Bodyguard. It does 42 dmg. Goblin Bodyguard has 28 hp remaining.
 ```
-        The turn then progresses to the next phase, either prompting the user for another action or continuing to the enemies’ turn. 
+The turn then progresses to the next phase, either prompting the user for another action or continuing to the enemies’ turn. 
 
 
