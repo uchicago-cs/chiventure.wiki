@@ -154,6 +154,7 @@ Selecting a number corresponding to a move (in this case 1, 2, or 3) will lead t
 ```		
 Again, INFO [number] gives information on a potential target. Selecting a target leads to a confirmation page, e.g.
 ```
+        > 1
         Use Fireball on Goblin Bodyguard?
         1 - Confirm
         2 - Back
