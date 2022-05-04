@@ -121,7 +121,7 @@ Here is an example of what we would like the player to see when running a battle
 Turn starts with a numbered menu of possible action types, e.g.
 ```
 Select an action:
-1 - Use move
+                1 - Use move
 		2 - Use item
 		3 - Do nothing
 ```
@@ -146,16 +146,16 @@ Selecting 4 brings the user back to the menu of possible actions. Running INFO [
 Selecting a number corresponding to a move (in this case 1, 2, or 3) will lead to a targeting/ confirmation page (target for targeted abilities, confirmation for non targeted ones), e.g.
 ```
 	> 1
-Select a target:
-1 - Goblin Bodyguard		soldier	70 hp
-2 - Goblin Bodyguard		soldier	70 hp
-	3 - Warlock			mage	150 hp
-4 - Back
+        Select a target:
+        1 - Goblin Bodyguard		soldier	70 hp
+        2 - Goblin Bodyguard		soldier	70 hp
+        3 - Warlock			mage	150 hp
+        4 - Back
 ```		
 Again, INFO [number] gives information on a potential target. Selecting a target completes the action- the move is executed and the CLI prints the result, e.g.
 ```
-> 1
-You hurl a ball of arcane fire at Goblin Bodyguard. It does 42 dmg. Goblin Bodyguard has 28 hp remaining.
-The turn then progresses to the next phase, either prompting the user for another action or continuing to the enemies’ turn. 
+        > 1
+        You hurl a ball of arcane fire at Goblin Bodyguard. It does 42 dmg. Goblin Bodyguard has 28 hp remaining.
+        The turn then progresses to the next phase, either prompting the user for another action or continuing to the enemies’ turn. 
 ```
 
