@@ -15,7 +15,7 @@ Where `stat_req_t` objects are then stored in the `quest` struct and not in the 
 ```
 typedef struct quest  {
     UT_hash_handle hh;
-    long int quest_id;
+    char *quest_id;
     achievement_tree_t *achievement_tree;
     reward_t *reward;
     stat_req_t *stat_req;
@@ -55,7 +55,7 @@ Additionally, references to this new `prereq` struct should be added to the `que
 typedef struct quest  {
     UT_hash_handle hh;
     char *quest_id;
-    achievement_tree_t *achievement_tree;
+    task_tree_t *task_tree;
     reward_t *reward;
     prereq_t *prereq;
     int status;  
