@@ -9,7 +9,7 @@ Right now, the prerequisite system consists of the following `stat_req` struct:
 typedef struct stat_req {
     int hp;
     int level;
-} stat_req_t
+} stat_req_t;
 ```
 Where `stat_req_t` objects are then stored in the `quest` struct and not in the `task` struct:
 ```
@@ -36,19 +36,19 @@ typedef struct prereq {
     int level;
     id_list_t *task_list;
     id_list_t *quest_list;
-} prereq_t
+} prereq_t;
 ```
 Note the use of a new `id_list_t` type, which is a reference to a new linked-list struct of string ids, the current format for quest and task ids that are used for searching in other places in the quest module. The `id_list` struct should be defined as below:
 ```
 typedef struct id_list {
     id_list_node_t *head;
     int length;
-} id_list_t
+} id_list_t;
 
 typedef struct id_list_node {
     long int id;
     id_list_node_t *next;
-} id_list_node_t
+} id_list_node_t;
 ```
 Additionally, references to this new `prereq` struct should be added to the `quest` and `task` structs. The revised structs should look as follows:
 ```
