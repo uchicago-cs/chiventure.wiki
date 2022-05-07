@@ -1,4 +1,4 @@
-Currently, this is what our current move_t struct looks like
+## Currently, this is what our current move_t struct looks like
 
 `typedef struct move {`
 
@@ -24,7 +24,7 @@ Currently, this is what our current move_t struct looks like
 
 `} move_t;`
 
-Here are the changes we would like to add/change:
+## Here are the changes we would like to add/change
 
 `typedef enum damage_type {`
 
