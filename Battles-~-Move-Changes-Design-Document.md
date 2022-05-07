@@ -1,24 +1,26 @@
 
 
-`typedef enum move_type {`
+`typedef enum damage_type {`
 
-     int speed; //The combatant's speed. Used to determine who goes first in battle.
+     PHYS, //A move that would inflict physical damage on the opponent.
 
-     int defense; //The defense value of the player. Used in damage calculations.
+     MAG; //A move that would inflict magical damage on the opponent. 
 
-     int strength; //No description given; presumably the offensive value of the player used for damage calculation.
+     NONE; //A move that does not inflict damage.
 
-     int dexterity; //The dexterity of the player. Not implemented yet.
+` } damage_type_t;`
 
-     int hp; //The current HP of the combatant.
+`typedef enum target_type {`
 
-     int max_hp; //The max HP of the combatant.
+     USER, //A move that targets the user.
 
-     int xp; //The current XP of the combatant.
+     OPPONENT; //A move that would target the opponent.
 
-     int level; //The current level of the combatant.
+     BOTH; //A move that targets both the user and opponent. How it affects both can be different.
 
-` } move_type_t;`
+     NONE; //A move that does not target the opponent nor the user that is not an attacking move.
+
+` } target_type_t;`
 
 `typedef struct move_t {`
 > int id;
