@@ -89,7 +89,7 @@
 ## battle_flow.c
 
 ### battle_flow_move()
-This function would need to change to accommodate different types of moves. We would have to filter the types using if statements kind of like this:
+This function would need to change to accommodate different types of moves. We would have to filter the types using if statements kind of like this after the accuracy check. This also raises some questions as to how battle_print_move.c will have to change. :
 
 `if(move->dmg_type != NONE){`
 
@@ -110,5 +110,9 @@ This function would need to change to accommodate different types of moves. We w
 `}`
 
 ### enemy_make_move()
+See above implementation of enemy_make_move(). It will be very similar. 
 
 ### calculate_accuracy()
+We must now think about how to account for the move's accuracy too. This might not be a change to the actual function, but instead the function takes one argument and it is the product of the move's accuracy with the user's accuracy. 
+
+## battle_print.c
