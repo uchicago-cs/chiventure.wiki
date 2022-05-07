@@ -1,4 +1,30 @@
+Currently, this is what our current move_t struct looks like
 
+`typedef struct move {`
+
+    battle_item_t *item;
+
+    int id;
+
+    // NOTE: functions to create move_new do not take into account a name
+
+    char* name;
+
+    char* info;
+
+    bool attack;
+
+    int damage;
+
+    int defense;
+
+    struct move *next;
+
+    struct move *prev;
+
+`} move_t;`
+
+Here are the changes we would like to add/change:
 
 `typedef enum damage_type {`
 
