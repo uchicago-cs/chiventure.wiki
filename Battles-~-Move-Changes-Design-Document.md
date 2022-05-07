@@ -85,4 +85,20 @@
      move_t* next; //the next move in the list, or NULL for no move
 `} move_t;`
 
-## Modules and Functions that need to be changed for this implementation
+# Modules and Functions that need to be changed for this implementation
+## battle_flow.c
+
+### battle_flow_move()
+This function would need to change to accommodate different types of moves. We would have to filter the types using if statements kind of like this:
+if(move->dmg_type != NONE){
+    //call the damage function and inflict damage on opponent.
+}
+if(move->stat_mods != NONE){
+    //calls a function that would inflict stat changes on opponent and user
+}
+if(move->effects != NONE){
+    //calls a function that would inflict affects. Not implemented in the PR
+}
+### enemy_make_move()
+
+### calculate_accuracy()
