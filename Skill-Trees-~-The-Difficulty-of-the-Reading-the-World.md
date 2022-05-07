@@ -22,7 +22,7 @@ The issue with this approach is that the ctx object (or rather, the game_t objec
 
 	`if(SINGLE_TARGET){`
 
-		`char* s = ctx->game->battles->enemy->class->name;`
+		char* s = ctx->game->battles->enemy->class->name;
 
 	`}	`
 
