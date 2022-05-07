@@ -44,9 +44,9 @@
 
      USER, //A move that targets the user.
 
-     OPPONENT; //A move that would target the opponent.
+     TARGET; //A move that would target the target.
 
-     BOTH; //A move that targets both the user and opponent. How it affects both can be different.
+     BOTH; //A move that targets both the user and target. How it affects both can be different.
 
      NONE; //A move that does not target the opponent nor the user that is not an attacking move.
 
@@ -64,9 +64,9 @@
 
      damage_type_t dmg_type; //whether a move does physical damage, magical damage, or no damage
 
-     target_type_t stat_mods; //whether a move changes a user's stats, the enemy's stats, both, or neither
+     target_type_t stat_mods; //whether a move changes a user's stats, the opponent's stats, both, or neither
 
-     target_type_t effects; //whether a move has an effect that targets the user, enemy, both, or neither
+     target_type_t effects; //whether a move has an effect that targets the user, opponent, both, or neither
 
      int sp_cost; //the amount of sp required to use a move
 
@@ -78,7 +78,7 @@
 
      stat_change_t* user_mods; //stat changes for the user
 
-     stat_change_t* enemy_mods; //stat changes for the enemy
+     stat_change_t* opponent_mods; //stat changes for the opponent
 
      move_t* prev; //the previous move in the list, or NULL for no move
 
@@ -87,9 +87,9 @@
 
 # Modules and Functions that need to be changed for this implementation
 ## battle_flow.c
-
+We will need to move calculate_crit() to this file. 
 ### battle_flow_move()
-This function would need to change to accommodate different types of moves. We would have to filter the types using if statements kind of like this after the accuracy check. This also raises some questions as to how battle_print_move.c will have to change. :
+This function would need to change to accommodate different types of moves. We would have to filter the types using if statements kind of like this after the accuracy check. This also raises some questions as to how battle_print_move.c will have to change. Needs to also account for sp change:
 
 `if(move->dmg_type != NONE){`
 
@@ -116,3 +116,31 @@ See above implementation of enemy_make_move(). It will be very similar.
 We must now think about how to account for the move's accuracy too. This might not be a change to the actual function, but instead the function takes one argument and it is the product of the move's accuracy with the user's accuracy. 
 
 ## battle_print.c
+### print_battle_move()
+This will now need to print messages for stat changes and effect inflictions. Also needs to accommodate for critical hit.
+
+### print_battle_miss()
+This will need to make sure that it is clear that everything has missed and that damage isn't 0 for a non damaging move.
+
+## battle_ai.c
+### damage()
+Needs to accommodate if the move is physical or magical damage.
+
+## battle_default_object.c
+### get_random_default_move.c
+Needs to change to accommodate new fields of move_t.
+
+## battle_moves.c
+### move_init
+Needs to change to accommodate new fields of move_t.
+### move_new
+Needs to change to accommodate new fields of move_t.
+### move_free
+Freeing move_t may have to become a bit different now that there are different fields.
+### (example moves)
+These need to be updated to accommodate new move_t
+
+# Functions to be added
+### inflict_stat_change(stat_changes_t changes, combatant *target)
+This will inflict the stat changes of a move on a user. This will be located in battle_logic.c
+
