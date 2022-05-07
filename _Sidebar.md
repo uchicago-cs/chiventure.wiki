@@ -113,6 +113,7 @@
     * [Summary of md doc file for skilltrees](./Skill-Trees-~-Summary-of-md-doc-file-for-skilltrees)
     * [Design ideas in connection to other features](./Skill-Trees-~-design-ideas-in-connection-to-other-features)
     * [Summary of Skill Tree Integration 2022](./Skill-Trees-~-Summary-of-Skill-Tree-Integration-2022)
+    * [The Difficulty of the Reading the World](./Skill-Trees-~-The Difficulty of the Reading the World)
   * Sound
     * [References](./Sound-~-References)
     * [Research Implementation and User Stories](./Sound-~-Research-Implementation-and-User-Stories)
