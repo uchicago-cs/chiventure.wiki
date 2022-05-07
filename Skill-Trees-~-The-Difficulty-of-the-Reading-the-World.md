@@ -20,11 +20,11 @@ The issue with this approach is that the ctx object (or rather, the game_t objec
 
 `execute_attribute_reader_effect(“undead”, SINGLE_TARGET){`
 
-	`if(SINGLE_TARGET){`
+	if(SINGLE_TARGET){
 
 		char* s = ctx->game->battles->enemy->class->name;
 
-	`}	`
+	}	`
 
 `}`
 
