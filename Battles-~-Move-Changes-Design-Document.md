@@ -26,6 +26,8 @@
 
 ## Here are the changes we would like to add/change
 
+### This defines what type of damage if any the move would do. We will do this to specify attack.
+
 `typedef enum damage_type {`
 
      PHYS, //A move that would inflict physical damage on the opponent.
@@ -35,6 +37,8 @@
      NONE; //A move that does not inflict damage.
 
 ` } damage_type_t;`
+
+### This defines who the target is for the move. This would be used for moves that do not do damage, i.e. stat changing ones as well as status effects ones.
 
 `typedef enum target_type {`
 
@@ -47,6 +51,8 @@
      NONE; //A move that does not target the opponent nor the user that is not an attacking move.
 
 ` } target_type_t;`
+
+### This is the new move_t struct. It will be able to support physical attacking moves, magical attacking moves, status changing moves, and eventually effect inflicting moves. We will not be implementing effects for this pull request.
 
 `typedef struct move_t {`
      
@@ -78,3 +84,4 @@
 
      move_t* next; //the next move in the list, or NULL for no move
 `} move_t;`
+
