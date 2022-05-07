@@ -18,7 +18,8 @@ The issue with this approach is that the ctx object (or rather, the game_t objec
 
 //Pseudo code
 
-`execute_attribute_reader_effect(“undead”, SINGLE_TARGET){
+`
+execute_attribute_reader_effect(“undead”, SINGLE_TARGET){
 
 	if(SINGLE_TARGET){
 
@@ -26,7 +27,8 @@ The issue with this approach is that the ctx object (or rather, the game_t objec
 
 	}	
 
-}`
+}
+`
 
 If statements like these would have to be written manually, and enums checking each possible thing also have to be written manually. For attributes, this isn’t so bad, as a game designer will likely only want to check something simple like the class of an enemy or its name. The problem comes with stat readers, which will be explained. A stat reader could like something like the following: a integer, an enum representing the stat being looked at, what comparison is being made between the int and the stat, and the target being looked at, for example:
 
