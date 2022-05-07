@@ -19,9 +19,13 @@ The issue with this approach is that the ctx object (or rather, the game_t objec
 //Pseudo code
 
 `execute_attribute_reader_effect(“undead”, SINGLE_TARGET){`
+
 	`if(SINGLE_TARGET){`
+
 		`char* s = ctx->game->battles->enemy->class->name;`
+
 	`}	`
+
 `}`
 
 If statements like these would have to be written manually, and enums checking each possible thing also have to be written manually. For attributes, this isn’t so bad, as a game designer will likely only want to check something simple like the class of an enemy or its name. The problem comes with stat readers, which will be explained. A stat reader could like something like the following: a integer, an enum representing the stat being looked at, what comparison is being made between the int and the stat, and the target being looked at, for example:
@@ -49,19 +53,32 @@ etc.
 We may be able to loop through these statistics with the help of switch statements (or using if statements as described above). Here's an example of using switch statements to loop through structs as found from this source https://stackoverflow.com/questions/14418595/c-method-for-iterating-through-a-structs-members-like-an-array
 
 `typedef struct vec3_s `
+
 `{ `
+
 `float x, y, z; `
+
 `} vec3;`
 
 `float get_vec3(v *vec3, int i) {`
+
    `switch(i) {`
+
    `case 0: return v->x;`
+
    `case 1: return v->y;`
+
    `case 2: return v->z;`
+
    `}`
+
    `assert(0);`
+
  `}`
+
 `for (int i = 0; i < 3; i++) {`
+
      `printf("%f\n", get_vec3(v, i));`
+
  `}`
 
