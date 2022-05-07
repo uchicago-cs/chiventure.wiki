@@ -46,26 +46,42 @@ Example of implementing a potential reader reading combatants statistics:
 The battles team created statistics for a combatant all in the type of Ints. These involve fields such as:
 
 `int speed; //The combatant's speed. Used to determine who goes first in battle.`
+
 `int defense; //The defense value of the player. Used in damage calculations.`
+
 `int strength; //No description given; presumably the offensive value of the player used for damage calculation`
+
 etc.
 
 We may be able to loop through these statistics with the help of switch statements (or using if statements as described above). Here's an example of using switch statements to loop through structs as found from this source https://stackoverflow.com/questions/14418595/c-method-for-iterating-through-a-structs-members-like-an-array
 
-`typedef struct vec3_s 
-{ 
-float x, y, z; 
-} vec3;
+`typedef struct vec3_s `
+
+`{ `
+
+`float x, y, z; `
+
+`} vec3;`
 
 
-float get_vec3(v *vec3, int i) {
-   switch(i) {
-   case 0: return v->x;
-   case 1: return v->y;
-   case 2: return v->z;
-   }
-   assert(0);
- }
-for (int i = 0; i < 3; i++) {
-     printf("%f\n", get_vec3(v, i));
- }`
+`float get_vec3(v *vec3, int i) {`
+
+   `switch(i) {`
+
+   `case 0: return v->x;`
+
+   `case 1: return v->y;`
+
+   `case 2: return v->z;`
+
+   `}`
+
+   `assert(0);`
+
+ `}`
+
+`for (int i = 0; i < 3; i++) {`
+
+     `printf("%f\n", get_vec3(v, i));`
+
+ `}`
