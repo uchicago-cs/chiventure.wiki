@@ -50,29 +50,31 @@
 
 `typedef struct move_t {`
      
-     int id;
+     int id; //the unique identifier of the move
 
-     char* name;
+     char* name; //the name of the move
 
-     char* info;
+     char* info; //a description of what the move does
 
-     damage_type_t dmg_type;
+     damage_type_t dmg_type; //whether a move does physical damage, magical damage, or no damage
 
-     target_type_t stat_mods;
+     target_type_t stat_mods; //whether a move changes a user's stats, the enemy's stats, both, or neither
 
-     target_type_t effects;
+     target_type_t effects; //whether a move has an effect that targets the user, enemy, both, or neither
 
-     int sp_cost;
+     int sp_cost; //the amount of sp required to use a move
 
-     battle_item_t* req_item;
+     battle_item_t* req_item; //an item required to use the move or NULL for none
 
-     int damage;
+     int damage; //the damage the move will do
 
-     stat_change_t* user_mods;
+     int accuracy; //the accuracy of the move
 
-     stat_change_t* enemy_mods;
+     stat_change_t* user_mods; //stat changes for the user
 
-     move_t* prev;
+     stat_change_t* enemy_mods; //stat changes for the enemy
 
-     move_t* next;
+     move_t* prev; //the previous move in the list, or NULL for no move
+
+     move_t* next; //the next move in the list, or NULL for no move
 `} move_t;`
