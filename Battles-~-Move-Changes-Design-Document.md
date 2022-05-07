@@ -23,6 +23,7 @@
 ` } target_type_t;`
 
 `typedef struct move_t {`
+     
      int id;
 
      char* name;
@@ -48,4 +49,4 @@
      move_t* prev;
 
      move_t* next;
-} move_t;
+`} move_t;`
