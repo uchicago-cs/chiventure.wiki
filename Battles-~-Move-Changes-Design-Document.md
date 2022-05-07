@@ -23,16 +23,29 @@
 ` } target_type_t;`
 
 `typedef struct move_t {`
-> int id;
-> char* name;
-> char* info;
-> damage_type_t dmg_type;
-> target_type_t stat_mods;
-> target_type_t effects;
-> int sp_cost;
-> battle_item_t* req_item;
-> int damage;
-> stat_change_t* user_mods;
-> stat_change_t* enemy_mods;
-> move_t* prev;
-`move_t* next;`
+     int id;
+
+     char* name;
+
+     char* info;
+
+     damage_type_t dmg_type;
+
+     target_type_t stat_mods;
+
+     target_type_t effects;
+
+     int sp_cost;
+
+     battle_item_t* req_item;
+
+     int damage;
+
+     stat_change_t* user_mods;
+
+     stat_change_t* enemy_mods;
+
+     move_t* prev;
+
+     move_t* next;
+} move_t;
