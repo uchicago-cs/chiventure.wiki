@@ -28,6 +28,7 @@
     * [Preliminary Design Ideas for Incorporation with Current Source Code](./Custom-Scripts-~-Preliminary-Design-Ideas-for-Incorporation-with-Current-Source-Code)
   * DSL
     * [Intro to the DSL Feature](./DSL-~-Intro-to-the-DSL-Feature)
+    * [DSL Tutorial](./DSL-~-DSL-Tutorial)
     * [DSL Grammar](./DSL-~-DSL-Grammar)
     * [User Stories](./DSL-~-User-Stories)
     * [Creating LARK](./DSL-~-LARK-Documentation)
