@@ -13,11 +13,13 @@ Note that quests are already getting stored in `game_state`, so this rework is n
 The easiest way of accomplishing this design change is by replacing the `quest_hash_t` we were going to add to the player module with a hash table of `player_quest_t` structs and a hash table of `player_task_t` structs as defined below:
 ```
 typedef struct player_quest {
+    UI_hash_handle hh;
     char *quest_id;
     int status;
 } player_quest_t;
 
 typedef struct player_task {
+    UT_hash_handle hh;
     char *task_id;
     bool completed;
 } player_task_t;
