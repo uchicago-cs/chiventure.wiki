@@ -15,7 +15,7 @@ The easiest way of accomplishing this design change is by replacing the `quest_h
 typedef struct player_quest {
     UI_hash_handle hh;
     char *quest_id;
-    int status;
+    int completion;
 } player_quest_t;
 
 typedef struct player_task {
