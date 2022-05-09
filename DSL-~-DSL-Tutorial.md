@@ -134,6 +134,7 @@ Features currently supported:
 Variables can be extremely useful for when multiple items/objects in the DSL have the same format with few differences. Some examples detailing the use of variables are listed below.
 
 
+**Example 1**
 (Defining:)
 ```
 $intro = "hello {firstname} {lastname}"
@@ -145,6 +146,7 @@ intro: $intro {firstname: John, lastname: "Smith"}
 ```
 
 
+**Example 2**
 ```
    $room_var = """ROOM room {letter}
   	short: "This is room {letter}"
