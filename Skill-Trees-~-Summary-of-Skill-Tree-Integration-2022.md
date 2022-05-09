@@ -8,7 +8,7 @@ The vision of the player class team is well documented starting around line 264.
 
 # Future Steps, Improvements
 
-## move_efect_t struct 
+## move_effect_t struct 
 
 It is unclear from previous years what, if any, other functions were meant to use the move_effect_t struct--they only noted "More fields will probably be added after speaking with the rpg-battles team / TODO - Add more fields". There are currently 3 functions which use the move_effect_t struct; 1) defines an move effect that unlocks and returns a pointer to it, 2) takes the given move effect and converts it to an effect, and 3) takes the given move effect and adds the move to the player. These functions rely on the only field of the move_effect_t struct, which is a pointer to a move_t struct. From the documentation in the file, it is unclear what other fields were intended to be added and how else this struct was intended to be used after the past year met with their respective rpg-battles team. There are no unfinished functions using this struct that offer suggestions on how else they intended to use this struct.
 
