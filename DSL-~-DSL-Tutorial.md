@@ -108,23 +108,23 @@ The DSL is still in early stages of development. As such, many features that may
 
 Features currently supported:
 * GAME 
-* * Where the player starts
-* * Where the player ends
-* * Intro text
+  * Where the player starts
+  * Where the player ends
+  * Intro text
 * ROOM
-* * Short description
-* * Long description
-* * Connections (which rooms/locations it is linked to)
-* * * (example)    connections: WEST TO room C
+  * Short description
+  * Long description
+  * Connections (which rooms/locations it is linked to)
+    * (example)    connections: WEST TO room C
 * ITEM
-* * Short description
-* * Long description
-* * Actions
+  * Short description
+  * Long description
+  * Actions
 * ACTION
   * Conditions
   * Action Fail
   * Action Success
 * VARIABLES
-* * Note: Can be defined anywhere
-* * Short, long, connection, items, actions, etc.
+  * Note: Can be defined anywhere
+  * Short, long, connection, items, actions, etc.
 
