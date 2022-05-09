@@ -136,6 +136,7 @@ Variables can be extremely useful for when multiple items/objects in the DSL hav
 
 (Defining:)
 ```$intro = "hello {firstname} {lastname}"```
+
 (Use:)   
 ```intro: $intro {firstname: John, lastname: "Smith"}```
 
