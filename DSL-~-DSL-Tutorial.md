@@ -128,3 +128,35 @@ Features currently supported:
   * Note: Can be defined anywhere
   * Short, long, connection, items, actions, etc.
 
+
+## Syntax and Notes on Variables
+
+Variables can be extremely useful for when multiple items/objects in the DSL have the same format with few differences. Some examples detailing the use of variables are listed below.
+
+
+(Defining:)
+```$intro = "hello {firstname} {lastname}"```
+(Use:)   
+```intro: $intro {firstname: John, lastname: "Smith"}```
+
+
+```$room_var = """ROOM room {letter}
+  	short: "This is room {letter}"
+        long: "This is room {letter}. There's a {contents} and an exit to the {exitdir}."
+        connections: {exitdir}   TO room {nextletter}
+        ITEM {contents}"""
+  
+   GAME START room A END room C
+  
+   $room_var {letter: A, contents: chair, exitdir: SOUTH, nextletter: B}
+   $room_var {letter: B, contents: table, exitdir: WEST, nextletter: C}
+   $room_varm {letter: C, contents: trophy, exitdir: NORTH, nextletter: A}
+```
+
+Defining and using a variable necessitates the use of ‘$’ followed by the variable name (i.e. ``$var_name``). When defining a variable, we use the syntax $var_name = with either one pair of double quotes (i.e. ``$var_name= “       “``) if it fits on a single line, or a pair of three double quotes (i.e. ``$var_name= “””      “””``) for a more complex, multi-line definition.
+
+
+Anytime there is an element that may change depending on context, we use curly braces (i.e. ``{input}``) to define it. 
+
+When actually using the variable, we use ``$var_name {}``. Inside the curly braces, we explicitly define what our desired input is (i.e. ``{input: desired}``).
+
