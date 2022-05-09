@@ -180,4 +180,38 @@ Overall, here is the list of commands that will need to be supported by the CLI 
 5. ```INVENTORY```: lists items in the player’s inventory
 
 
+New function documentation:
 
+In battle_flow module:
+```
+/* Finds the possible targets for a move
+ *
+ * Parameters:
+ * - move: the move that was chosen by the player. Should have information about what targets            
+ * it can be used on.
+ * 
+ * Returns:
+ * - return a linked list of possible targets
+ */
+combatant_t get_possible_move_targets(move_t move);
+```
+
+```
+/ * Parameters:
+ *  - b: pointer to a battle
+ *  - input: string that identifies the move or item the user will use
+ *  - e.g. M1, I3.
+ *  - rc: return code
+ *  - game: the Chiventure game being run
+ *
+ * Returns:
+ *  - A string confirming the selection and a prompt for the next action
+ *    printed by the CLI.
+ *  - An RC of: 1 if the battle has ended, 0 if the battle is still ongoing, 
+ *    and -1 if an error occured.
+ */
+run_turn_component(battle_t *b, int input, int *rc, game_t *game);
+```
+
+
+We will need to update print_moves and print_battle_items to include the key that each move/item corresponds to.
