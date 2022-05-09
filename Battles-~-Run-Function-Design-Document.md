@@ -118,48 +118,35 @@ This loop would continue until one combatant or the other wins the fight, at whi
 
 Here is an example of what we would like the player to see when running a battle:
 
-Turn starts with a numbered menu of possible action types, e.g.
-```
+Turn starts with a numbered menu of possible actions as determined by the current turn component, e.g.
+
 Select an action:
-                1 - Use move
-		2 - Use item
-		3 - Do nothing
+		M1 - Fireball		I1 - Potion of Healing     P - Do nothing (pass)
+		M2 - Magic Missile	I2 - Lucky Dice
+		M3 - Healing pool	
+		
 ```
-Entering 1 or 2 here opens a menu of items and moves that can be used, e.g.
+Running INFO [key] brings up an info blurb about the given menu item, e.g.
 ```
-> 1
-Select a move:
-		1 - Fireball		Single target	50 dmg
-		2 - Magic Missile	Multitarget	20 dmg
-		3 - Healing pool	Area		5 hp/turn
-		4 - Back
-```
-Selecting 4 brings the user back to the menu of possible actions. Running INFO [number] brings up an info blurb about the given menu item, e.g.
-```
-	> INFO 3
+	> INFO M3
 	Healing pool
 	Type: 		magic (defensive)
 	Targets:	none (area)
 	Uses:		1
-	1 - Back
+	B - Back
 ```
-Selecting a number corresponding to a move (in this case 1, 2, or 3) will lead to a targeting/ confirmation page (target for targeted abilities, confirmation for non targeted ones), e.g.
+Selecting a number corresponding to an action (M1, I2, etc.) will lead to a targeting page e.g.,
 ```
-	> 1
+	> M1
         Select a target:
         1 - Goblin Bodyguard		soldier	70 hp
         2 - Goblin Bodyguard		soldier	70 hp
         3 - Warlock			mage	150 hp
         4 - Back
 ```		
-Again, INFO [number] gives information on a potential target. Selecting a target leads to a confirmation page, e.g.
+
 ```
-        > 1
-        Use Fireball on Goblin Bodyguard?
-        1 - Confirm
-        2 - Back
-```
-completes the action- the move is executed and the CLI prints the result, e.g.
+entering the key for a valid target completes the action- the move is executed and the CLI prints the result, e.g.
 ```
         > 1
         You hurl a ball of arcane fire at Goblin Bodyguard. It does 42 dmg. Goblin Bodyguard has 28 hp remaining.
@@ -168,9 +155,9 @@ The turn then progresses to the next phase, either prompting the user for anothe
 
 Overall, here is the list of commands that will need to be supported by the CLI in battle mode:
 
-1. ```[number]```: selects a menu item labeled as the given number
+1. ```[key]```: selects a menu item labeled as the given key
 
-2. ```INFO [number]```: works on a numeric menu item that is an item, move, or combatant. Also works with the arguments PLAYER or SELF which 
+2. ```INFO [key]```: works on a menu item that is an item, move, or combatant. Also works with the arguments PLAYER or SELF which 
    bring up information about the player
 
 3. ```OVERVIEW```, ```SUMMARY```: lists all combatants in a numeric menu with their class and hp
