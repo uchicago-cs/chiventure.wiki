@@ -135,13 +135,18 @@ Variables can be extremely useful for when multiple items/objects in the DSL hav
 
 
 (Defining:)
-```$intro = "hello {firstname} {lastname}"```
+```
+$intro = "hello {firstname} {lastname}"
+```
 
 (Use:)   
-```intro: $intro {firstname: John, lastname: "Smith"}```
+```
+intro: $intro {firstname: John, lastname: "Smith"}
+```
 
 
-```$room_var = """ROOM room {letter}
+```
+   $room_var = """ROOM room {letter}
   	short: "This is room {letter}"
         long: "This is room {letter}. There's a {contents} and an exit to the {exitdir}."
         connections: {exitdir}   TO room {nextletter}
