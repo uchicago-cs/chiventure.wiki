@@ -102,3 +102,29 @@ As can be observed from the above, GAME has a START and an END where specific RO
 
 The first ROOM is room B. One step below, we describe its short/long descriptions, and defined its first ITEM. When defining the ACTIONS for the ITEM, we list all the names first and then define conditions for the ACTION, the success and the failures.
 
+## What is Currently Supported in the DSL
+
+The DSL is still in early stages of development. As such, many features that may be functional or in-progress through a WDL format are not yet implemented.
+
+Features currently supported:
+* GAME 
+* * Where the player starts
+* * Where the player ends
+* * Intro text
+* ROOM
+* * Short description
+* * Long description
+* * Connections (which rooms/locations it is linked to)
+* * * (example)    connections: WEST TO room C
+* ITEM
+* * Short description
+* * Long description
+* * Actions
+* ACTION
+* * Conditions
+* * Action Fail
+* * Action Success
+* VARIABLES
+* * Note: Can be defined anywhere
+* * Short, long, connection, items, actions, etc.
+
