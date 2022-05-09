@@ -169,3 +169,6 @@ Anytime there is an element that may change depending on context, we use curly b
 
 When actually using the variable, we use ``$var_name {}``. Inside the curly braces, we explicitly define what our desired input is (i.e. ``{input: desired}``).
 
+For more specifications on DSL Grammar, refer to the page here: https://github.com/uchicago-cs/chiventure/wiki/DSL-~-DSL-Grammar
+
+
