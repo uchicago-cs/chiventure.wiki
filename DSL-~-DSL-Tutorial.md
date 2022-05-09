@@ -16,3 +16,89 @@ This command will likely take a little bit to run to completion. Afterwards, whe
 While more simple than WDL files (which follow json format), there are still syntax patterns and rules to follow when writing a DSL file.
 
 Let’s consider the following example, and see how we can convert it to DSL.
+
+```
+  1 {
+  2   "GAME": {
+  3     "start": "room B",
+  4     "end": {
+  5       "in_room": "room C"
+  6     },
+  7     "intro": "Welcome!"
+  8   },
+  9   "ROOMS": {
+ 10     "room C": {
+ 11       "items": [],
+ 12       "long_desc": "This is a room C. ",
+ 13       "short_desc": "room C"
+ 14     },
+ 15     "room B": {
+ 16       "short_desc": "A dungeon room.",
+ 17       "items": [
+ 18         "Door"
+ 19       ],
+ 20       "long_desc": "This is a room B. "
+ 21     }
+ 22   },
+ 23   "ITEMS": {
+ 24     "DOOR": {
+ 25       "short_desc": "A large wooden door",
+ 26       "actions": [
+ 27         {
+ 28           "action": "OPEN",
+ 29           "condition": "Door is in front of you.",
+ 30           "text_success": "You open the door.",
+ 31           "text_fail": "You can't open the door."
+ 32         },
+ 33         {
+ 34           "action": "BREAK",
+ 35           "condition": "Door is in front of you.",
+ 36           "text_success": "You break the door.",
+ 37           "text_fail": "You can't break the door."
+ 38         }
+ 39       ],
+ 40       "in": "room B",
+ 41       "long_desc": "This is a Door. A large wooden door"
+ 42     }
+ 43   }
+ 44 }
+```
+
+This short example declares the game start condition first. This includes what room the player starts in, where the game ends, and what the introduction text would look like. 
+
+It then goes on to declare the two different rooms, what the short/long descriptions for the rooms are, and what items are in the rooms.
+
+Lastly, it describes the one item in the game, the door. This includes where it is located, its short/long descriptions, and the two different actions the player can do with it. Those action themselves have conditions and success/failure text depending on whether the action could be completed.
+
+
+In contrast, let us look at its DSL counterpart.
+
+```
+ 1 GAME START room B END room C
+  2    intro: "Welcome!"
+  3
+  4
+  5 ROOM room B
+  6    short desc: "A dungeon room."
+  7    long desc: "This is a room B."
+  8    ITEM Door IN room B
+  9     short desc: "A large wooden door"
+ 10     action: OPEN, BREAK
+ 11       OPEN condition: "Door is in front of you."
+ 12         OPEN success: "You open the door."
+ 13       OPEN fail: "You can't open the door."
+ 14       BREAK condition: "Door is in front of you."
+ 15         BREAK success: "You break the door."
+ 16       BREAK fail: "You can't break the door."
+ 17
+ 18 ROOM room C
+ 19    short desc: "Room C"
+ 20    long desc: "This is a room C."
+```
+
+Instead of the constant repetitive information, this is much more concise and readable. Let’s examine the DSL syntax. Firstly, curly braces {} are not used in the DSL format. Additionally, instead of defining rooms and items separately, there is a hierarchy in-place such that we define the GAME state and the ROOMS. Then ITEMS are a step below ROOMS, and ACTIONS are a step below ITEMS.
+
+As can be observed from the above, GAME has a START and an END where specific ROOM names are specified. Then a step below that (separated by two spaces) we define the intro: text.
+
+The first ROOM is room B. One step below, we describe its short/long descriptions, and defined its first ITEM. When defining the ACTIONS for the ITEM, we list all the names first and then define conditions for the ACTION, the success and the failures.
+
