@@ -1,4 +1,4 @@
-# Loading Classes from WDL
+# Loading OpenWorld from WDL
 Note: This feature is currently in the design stage. 
 
 Subject to PR #1086, Classes can be stored and loaded from WDL files.
