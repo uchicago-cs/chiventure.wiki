@@ -121,9 +121,9 @@ Features currently supported:
 * * Long description
 * * Actions
 * ACTION
-* * Conditions
-* * Action Fail
-* * Action Success
+  * Conditions
+  * Action Fail
+  * Action Success
 * VARIABLES
 * * Note: Can be defined anywhere
 * * Short, long, connection, items, actions, etc.
