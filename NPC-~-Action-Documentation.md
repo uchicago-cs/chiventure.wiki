@@ -12,11 +12,12 @@ The six current actions we have are represented in an enum called npc_actions.
     
         // KIND 5 ACTIONS
         GIVE,
-        STEAL,
+        TAKE,
 
         // KIND 6 ACTIONS
         TRADE,
-        BUY
+        BUY,
+        SELL
     };
 
 
