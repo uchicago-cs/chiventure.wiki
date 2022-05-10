@@ -52,6 +52,17 @@
 
 ` } target_type_t;`
 
+### This defines how many targets the move hits.
+
+`typedef enum target_count {`
+
+     SINGLE, //A move that hits a single target
+
+     MULTI; //A move that hits multiple targets
+
+` } target_count_t;`
+
+
 ### This is the new move_t struct. It will be able to support physical attacking moves, magical attacking moves, status changing moves, and eventually effect inflicting moves. We will not be implementing effects for this pull request.
 
 `typedef struct move_t {`
@@ -67,6 +78,8 @@
      target_type_t stat_mods; //whether a move changes a user's stats, the opponent's stats, both, or neither
 
      target_type_t effects; //whether a move has an effect that targets the user, opponent, both, or neither
+
+     target_count_t count; 
 
      int sp_cost; //the amount of sp required to use a move
 
