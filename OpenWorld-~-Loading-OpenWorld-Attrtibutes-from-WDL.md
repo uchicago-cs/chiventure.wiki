@@ -1,14 +1,28 @@
 # Loading OpenWorld from WDL
 Note: This feature is currently in the design stage. 
 
-Subject to PR #1086, Classes can be stored and loaded from WDL files.
-The code that converts a WDL file to a game with classes lives in the WDL module.
+This page contains information of the WDL format for "Openworld" related attributes. 
 
 
 The following fields are slated to be supported:
 -
+### "Itemspecs": 
+These are the specifications for items that may spawn within a room. It is formatted as a list of individual itemspec objects, which contain the following attributes: "name" (name of the item), "spawnchance" (the chance that the item spawns), "min" & "max" (the minimum and maximum number of items of that type that can spawn in the room), "hash_handle" (the hash_handle for the item).
 
-## Example WDL File for OpenWorld Class
+### "Roomspecs":
+This contains a list of individual specifications per each room. It contains the following attributes: "room_name" (name of the room), "short_desc"/"long_desc" (a short and long description of the room), "num_rooms" (the number of rooms of the same type that have already spawned), "items" (a list of items in the room), hash_handle (hash handle for the list of roomspecs). 
+
+### "Gencontext":
+"Gencontext" contains information about the game context of a given room. Its attributes include the following: "open_paths" (paths by the room which are open), "num_open_paths" (the number of open paths available), "level" (the level associated with the room), "hash_handle" (the hash handle for the Gencontext). 
+
+### "Roomlevel":
+"Roomlevel" contains more information related to the level of each room (beyond what is given by "Gencontext") It contains the following attributes: "room_name" (name of the room), difficulty (difficulty level of the room), "hash_handle" (the hash handle for the "Roomlevel" struct). 
+
+### "Levelspec": 
+This object contains all of the information necessary for level oriented room generation. It contains the following attributes: "num_thresholds" the number of total thresholds, "thresholds" (a list of player thresholds).  
+
+
+## Example WDL File for OpenWorld module
 
 
 ```
@@ -62,5 +76,3 @@ The following fields are slated to be supported:
   }
 }
 ```
-
-This demonstrates a number of ...
