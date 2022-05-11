@@ -11,5 +11,12 @@ The full implementation of this design document will be complete when all open s
 Structs to be updated in the game-state module:
 * battle_structs.h
     * Update battle_item_t
+    * Update move_t
+    * Update stat_t
+    * Update stat_changes_t
 * battle_common.h
+    * Update combatant_t
 * battle_flow_structs.h
+    * Update battle_ctx_t
+    * Update battle_player_t
+    * Update battle_game_t
