@@ -10,5 +10,6 @@ The full implementation of this design document will be complete when all open s
 ### Action Items
 Structs to be updated in the game-state module:
 * battle_structs.h
+    * Update battle_item_t
 * battle_common.h
 * battle_flow_structs.h
