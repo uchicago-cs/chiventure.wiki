@@ -21,4 +21,4 @@ Structs to be updated for the game_state module:
     * Update battle_player_t
     * Update battle_game_t
 
-Structs in game_state module that will be updated: game_t, item_t, player_t
+Structs/functions in game_state module that will be updated: game_t, player_t, player_new, game_new, etc.
