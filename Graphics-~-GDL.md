@@ -61,4 +61,4 @@ The game supports the following customization for statistics:
                 ]
             "Mode: Numerical"
         }
-} ```
+} 
