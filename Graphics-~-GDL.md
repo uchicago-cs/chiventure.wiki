@@ -7,24 +7,6 @@ Each file will begin with a "Display_Dimensions" object to define the width and 
 Unspecified objects will have built-in default settings. Support currently exists only for STATS and INVENTORY customizations
 
 ## Objects
-### Class:
-Display of moves available to user and how the author can customize is subject
-to a future endeavor
-
-### Effects:
-Display of moves available to user and how the author can customize is subject
-to a future endeavor
-
-### Inventory:
-The game supports the following customization of the inventory: Row, Column, Color
-
-### Moves:
-Display of moves available to user and how the author can customize is subject 
-to a future endeavor
-
-### Skills:
-Display of moves available to user and how the author can customize is subject
-to a future endeavor
 
 ### Statistics:
 The game supports the following customization for statistics:
@@ -37,6 +19,28 @@ The game supports the following customization for statistics:
     - Mode: How the statistic will be reported
         - Options include: numerical, geometrical, or graphical as specified
           by an image
+
+### Inventory:
+Display of players current inventory (with images and names). The game supports the following customization of the inventory: Row, Column, Color
+
+### Input Box (wishlist item):
+Display of text input box. The game will support the following customization of the input box (height, width, color).
+
+### Class (wishlist item):
+Display of moves available to user and how the author can customize is subject to a future endeavor
+
+### Effects (wishlist item):
+Display of effects available to user and how the author can customize is subject to future design and implementation. 
+
+### Text Input Box:
+Display of text box for user user input. 
+
+### Moves (wishlist item):
+Display of moves available to user and how the author can customize is subject to future design and implementation
+
+### Skills (wishlist item):
+Display of skills available to user and how the author can customize is subject to future design and implementation.
+
 
 ## Sample
 ```
