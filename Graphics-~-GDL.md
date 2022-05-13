@@ -26,7 +26,7 @@ to a future endeavor
 Display of moves available to user and how the author can customize is subject
 to a future endeavor
 
-###Statistics:
+### Statistics:
 The game supports the following customization for statistics:
 - On-screen statistics:
     - Corner: which corner of the screen they will be listed
