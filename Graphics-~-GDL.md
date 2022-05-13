@@ -32,9 +32,6 @@ Display of moves available to user and how the author can customize is subject t
 ### Effects (wishlist item):
 Display of effects available to user and how the author can customize is subject to future design and implementation. 
 
-### Text Input Box:
-Display of text box for user user input. 
-
 ### Moves (wishlist item):
 Display of moves available to user and how the author can customize is subject to future design and implementation
 
