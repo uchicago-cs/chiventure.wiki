@@ -7,12 +7,8 @@ Each file will begin with a "Display_Dimensions" object to define the width and 
 Unspecified objects will have built-in default settings. Support currently exists only for STATS and INVENTORY customizations
 
 ## Objects
-### Class
-
-Objects:
-
 ### Class:
-Display of moves availible to user and how the author can customize is subject
+Display of moves available to user and how the author can customize is subject
 to a future endeavor
 
 ### Effects:
