@@ -21,7 +21,10 @@ The game supports the following customization for statistics:
           by an image
 
 ### Inventory:
-Display of players current inventory (with images and names). The game supports the following customization of the inventory: Row, Column, Color
+Display of players current inventory (with images and names). The game supports the following customization of the inventory:
+- Row
+- Column
+- Color
 
 ### Input Box (wishlist item):
 Display of text input box. The game will support the following customization of the input box (height, width, color).
