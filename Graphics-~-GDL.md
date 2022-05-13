@@ -39,8 +39,7 @@ The game supports the following customization for statistics:
           by an image
 
 ## Sample
-` Sample:
-
+```
 {
     "Display_Dimensions":
         {
@@ -62,4 +61,4 @@ The game supports the following customization for statistics:
                 ]
             "Mode: Numerical"
         }
-} `
+} ```
