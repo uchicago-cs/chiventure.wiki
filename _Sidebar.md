@@ -50,7 +50,7 @@
     * [Module Interactions](./Graphics-~-Module-Interactions)
     * [Working with Raylib and SSH](./Graphics-~-Working-with-Raylib-and-SSH)
     * [raylib](./Graphics-~-raylib)
-    * [GDL (Graphical Description Language)](./Graphics-~-GDL)
+    * [GDL](./Graphics-~-GDL)
   * [Linking the Libzip and Json C to chiventure on CSIL machines](./Linking-the-Libzip-and-Json-C-to-chiventure-on-CSIL-machines)
   * Lua
     * [Linking the Lua library to chiventure on CSIL machines](./Lua-~-Linking-the-Lua-library-to-chiventure-on-CSIL-machines)
