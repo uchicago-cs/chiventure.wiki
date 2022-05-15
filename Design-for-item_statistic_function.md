@@ -53,6 +53,9 @@ Takes the given attribute modifying effect and executes it. Parameters: item_sta
 Overall this implementation is very similar to that of the player statistic effect. The most difficult part of this code will be the define_item_stat_effect as it is not clear that the items we will be modifying will be that of strictly from the players inventory file in the ctx ->game->curr_player->inventory;
 
 
+## Testing
+
+After implementation testing needs to be done to see if code is executed coherently and according to the predefined nature of chiventure
 
 
 
