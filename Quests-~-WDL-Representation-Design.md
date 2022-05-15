@@ -142,6 +142,7 @@ As depicted in the outline above, each quest will have the following:
                 {
                     "Task Name": "Ask Nicely",
                     "Mission": {
+                        "Room to Visit": "Bubble Museum",
                         "NPC to Meet": "Innocent Guard"
                     },
                     "Rewards": {
@@ -151,6 +152,7 @@ As depicted in the outline above, each quest will have the following:
                 {
                     "Task Name": "Murder Innocent Guard",
                     "Mission: {
+                        "Room to Visit": "Bubble Museum",
                         "NPC to Kill": "Innocent Guard",
                         "Item to Get": "World's Oldest Bubble"
                     },
