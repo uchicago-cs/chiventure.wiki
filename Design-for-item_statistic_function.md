@@ -30,16 +30,16 @@ An item stat effect should take an item and a list of statistics and mods and ap
 `} item_stat_effect_t;`
 
 
-## defin item_stat_effect
+## define item_stat_effect
 
-Defines an item stat effect and returns a pointer to it. Takes in parameters of the struct and returns: A pointer to the created item stat modifying effect.
+ Takes in parameters of the struct and returns: A pointer to the created item stat modifying effect.
 
 `item_stat_effect_t* define_item_stat_effect(item_t* item, char** stat_names, double* modifications, int* durations, int num_stats, chiventure_ctx_t* ctx);`
 
 
 
 `Convert to effect_t`
-/* Takes the given item statistic modifying effect and converts it into an effect. Parameters: item_stat_effect_t* item_stat_effect - Pointer to the item statistic modifying effect. Returns: A pointer to an effect
+Takes the given item statistic modifying effect and converts it into an effect. Parameters: item_stat_effect_t* item_stat_effect - Pointer to the item statistic modifying effect. Returns: A pointer to an effect
 
 `effect_t* make_item_stat_effect(item_stat_effect_t* item_stat_effect);`
 
@@ -48,6 +48,9 @@ Defines an item stat effect and returns a pointer to it. Takes in parameters of 
 Takes the given attribute modifying effect and executes it. Parameters: item_stat_effect_t* item_stat_effect - a pointer to the item stat modifying effect. Returns: 0 is the execution was successful, 1 otherwise
 
 `int execute_item_stat_effect(item_stat_effect_t* item_stat_effect, chiventure_ctx_t* ctx);`
+
+
+Overall this implementation is very similar to that of the player statistic effect. The most difficult part of this code will be the define_item_stat_effect as it is not clear that the items we will be modifying will be that of strictly from the players inventory file in the ctx ->game->curr_player->inventory;
 
 
 
