@@ -65,17 +65,16 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > **Throw Light:** Momentarily cast a ball of light into the player’s current room.
 
 #### Combat Abilities:
-> **Magic Bolt:** A small bolt of magic. 
-> * Base Damage: 5 Magic
+> **Blinding Charm:** A charm that blinds the wizard's opponents. 
+> * Base Damage: 4 Magic
 > * Cost: 1 Magic Energy
 > 
-> **Sorcerer’s Defense:** Create a thin magical barrier.
-> * Base Effect: +2 Physical Defense for 5 turns. 
+> **Paralyze Spell:** A spell that causes pain and then paralyzes the opponent.
+> * Base Damage: 9 Magic
 > * Cost: 3 Magic Energy
 > 
-> **Slowing Goob:** Covers your opponent in a mysterious goop. 
-> * Base Damage: 3 Magic 
-> * Base Effecct: Opponent Speed -2 
+> **Arcane Explosion:** A powerful spell that causes a massive explosion with high area damage!
+> * Base Damage: 14 Magic  
 > * Cost: 5 Magic Energy
 
 ### Ranger
@@ -91,16 +90,15 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > **Expert Forager:** The ranger is able to masterfully ration consumable items, making their effects 10% more pronounced.
 
 #### Combat abilities:
-> **Get to a Vantage Point!:** The ranger loses a turn searching for a good location, but on the following turn is extremely well positioned.
-> * Forfeit current turn.
-> * Immune to Magic Damage and Physical Damage on next turn.
+> **Close shot:** The ranger hits a close, but weak shot. 
+> * Base Damage: 3 Ranged
 > * +5 Ranged Attack on next turn.
 > 
-> **Arrow strike:** Basic attack for the ranger class.
-> * Base Damage: 5 Ranged
+> **Mid-Shot:** Basic attack for the ranger class.
+> * Base Damage: 12 Ranged
 > 
-> **Piercing Shot:** Advanced attack for the ranger class.
-> * Base Damage: 4 Ranged
+> **Long Shot:** Advanced attack for the ranger class.
+> * Base Damage: 25 Ranged
 > * Base Effect: Ignores 50% of enemy armor.
 
 ### Bard
