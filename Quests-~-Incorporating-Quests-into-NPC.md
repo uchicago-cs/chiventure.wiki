@@ -1,4 +1,4 @@
-In version 2.0, the active_mission_t struct allows for greater NPC features on given missions. Active missions will have a list of NPCs to meet and/or kill. 
+In version 2.0, the active_mission_t struct allows for greater NPC features on given missions. Active missions will have a list of NPCs to meet and/or kill. We are currently changing the mission struct, so this may change as well.
 ```C
 typedef struct active_mission {
    item_t *item_to_collect;
@@ -40,7 +40,6 @@ typedef struct npc {
 
 } npc_t;
 ```
-
 It would be interesting to include starting a quest inside of the existing conversation struct, and in particular, the node_t typedef struct:
 
 ```C 
@@ -63,7 +62,10 @@ Suppose an NPC had three dialogue options at a current speaking point. Such a sc
 	I’m always up for an adventure! (Needs 30 Health (current is 23))
 	Sorry, I’ll have to pass.
 
-Depending on the player’s current stats as shown in game-state/stats.h, they may or may not even be able to accept the quest in the first place. We’d most likely have quick collaboration with the playerstats team as well on this.
+With an initialized quest struct, the NPC's struct should include the necessary stat reqs and several tasks initialized. The NPC does not need to have an entire tree initialized, just the tasks that the player must complete with the specific NPC (NPCs that are part of the active mission). When the player encounters an NPC, they should have matching `quest_id` before proceeding with the completion of the quest. Depending on the player’s current stats as shown in game-state/stats.h, they may or may not even be able to accept the quest in the first place. We would also need to check the player's stats with the `stat_req_t` that is initialized in the NPC's quest. 
+
+Another option would be to first initialize the NPC's quest struct then build dialogue from that. This would not require placing a quest struct inside `node_t`. Instead, the NPC's dialogue options will be constructed based on the already initialized quest struct and could incorporate elements of the `quest_id` or the id of the specific task, both of which are in the form of strings. The same sort of dialogue (like example above) would occur and we would need to check if the player stats and quest stat_reqs match along with checking the quest_id for both.
+
 
 ### With regards to the linked list to trees switch:
 
@@ -72,7 +74,6 @@ We have determined that the optimal data structure for quests with multiple poss
 # **Potential Future Issues:**
 
 * Speak with NPC team on incorporating quest into their API
-* Talk with playerstats team on using their existing code to create limitations on a player trying to accept a quest
 * Speak with the battle team about inclusion of battles into quests. In the `active_mission_t`, we can check if an npc has been killed by looking at the health of the `npc_to_kill` (see if it is set to zero).
 
 
