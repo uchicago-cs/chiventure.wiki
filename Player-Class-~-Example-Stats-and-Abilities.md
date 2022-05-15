@@ -110,12 +110,33 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 |----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
 |   15     |    15     |     10      |      5       |       5       |     20      |      20        |    20    |
 
+#### Combat abilities:
+> **Magic word:** The bard deals damage to your opponent with just a word.
+> * +6 damage 
+> 
+> **Poetic line:** A full line of poetry hits the bard's opponent!
+> * Base Damage: +12 damage
+> 
+> **Enchanted Stanza:** The full weight of your stanza strikes your opponent!
+> * Base Damage: +18
+
 ### Rogue
 
 #### Stats:
 |  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
 |----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
 |   10     |    25     |     25      |      15      |       15      |     10      |        5       |    15    |
+
+#### Combat abilities:
+> **Quick Hit:** Hit's the rogue's opponent with a quick jab. 
+> * Base Damage: +5
+> 
+> **Backstab:** Attacks the rogue's opponent from behind, catching them by surprise!
+> * Base Damage: +12 damage
+> 
+> **Leg Swipe:** Knock the rogue's opponent’s legs out from under them, bringing them to the ground!
+> * Base Damage: +18
+
 
 
 
