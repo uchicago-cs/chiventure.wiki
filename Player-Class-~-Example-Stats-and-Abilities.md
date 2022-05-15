@@ -110,10 +110,10 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 
 #### Combat abilities:
 > **Magic word:** The bard deals damage to your opponent with just a word.
-> * +6 damage 
+> * +6  
 > 
 > **Poetic line:** A full line of poetry hits the bard's opponent!
-> * Base Damage: +12 damage
+> * Base Damage: +12 
 > 
 > **Enchanted Stanza:** The full weight of your stanza strikes your opponent!
 > * Base Damage: +18
