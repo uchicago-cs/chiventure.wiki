@@ -100,7 +100,7 @@
     * [Mission Framework Redesign](./Quests-~-Redesign-Missions)
     * [WDL Representation Design](./Quests-~-WDL-Representation-Design)
     * [Quest Globalization/Player Integration Redesign](./Quests-~-Globalization)
-    * [Future Prospects of Incorporation of Quests into Existing RPG features](./Quests-~-Future-Prospects-of-Incorporation-of-Quests-into-Existing-RPG-features)
+    * [Incorporating Quests into NPC](./Quests-~-Incorporating-Quests-into-NPC)
   * [RPG Collaboration](./RPG-Collaboration)
   * Rooms
     * [Conditional Connections Between Rooms Design Plan](./Rooms-~-Conditional-Connections-Between-Rooms-Design-Plan)
