@@ -130,7 +130,7 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > * Base Damage: +5
 > 
 > **Backstab:** Attacks the rogue's opponent from behind, catching them by surprise!
-> * Base Damage: +12 damage
+> * Base Damage: +12 
 > 
 > **Leg Swipe:** Knock the rogue's opponent’s legs out from under them, bringing them to the ground!
 > * Base Damage: +18
