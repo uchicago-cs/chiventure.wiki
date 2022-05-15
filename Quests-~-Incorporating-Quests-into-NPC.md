@@ -69,7 +69,7 @@ Another option would be to first initialize the NPC's quest struct then build di
 
 ### With regards to the linked list to trees switch:
 
-We have determined that the optimal data structure for quests with multiple possible ways to complete is a doubly-linked non-binary tree. This way, a player can complete tasks along multiple paths, and once one branch is complete (i.e. each task's completion status as true) a quest is complete. The existing code is not well-documented, and we'll need to go through it more thoroughly to better understand how exactly the current infrastructure works.
+Each quest has a doubly-linked non-binary `task_tree_t` so a player can complete tasks along multiple paths, and once one branch is complete (i.e. each task's completion status as true) a quest is complete. The NPC's task tree could just be one of these possible paths where each task directly involved the NPC, or the task tree could include a few tasks then require the player to interact with another NPC which would have the same quest_id but different task tree (a continuation of the tree).
 
 # **Potential Future Issues:**
 
