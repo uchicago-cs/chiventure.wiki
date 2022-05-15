@@ -31,12 +31,12 @@ These changes should increase the effectiveness of the quests module and its abi
 The passive mission struct should be deleted and the active mission struct should now become the new mission struct. Thus, the mission struct should now look as follows:
 
 ```
-typedef struct active_mission {
+typedef struct mission {
     item_t *item_to_collect;
     npc_t *npc_to_meet;
     npc_t *npc_to_kill;
     room_t *room_to_visit;
-} active_mission_t;
+} mission_t;
 ```
 
 Function changes are extremely simple for this redesign, as all functions that begin with `passive_mission` need to be removed, and all functions that begin with `active_mission` need to be renamed to only begin with `mission`. After this is implemented, `mission_init()` needs to be reworked to include a check that only a single field in the mission struct is set and `task_init` similarly needs to add a check to make sure that a task with a mission doesn't have any other requirements. Other than that, the `is_task_complete()` function needs to be updated to actually check if tasks are complete now that that is possible. Similarly, the `complete_task()` function needs to complete the task no matter what (without checking if conditions are met) so it can be called by other modules (NPC, Battles, etc.) as a means of interacting with our quest system. 
