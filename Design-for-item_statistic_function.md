@@ -38,7 +38,7 @@ An item stat effect should take an item and a list of statistics and mods and ap
 
 
 
-`Convert to effect_t`
+## make_item_stat_effect
 Takes the given item statistic modifying effect and converts it into an effect. Parameters: item_stat_effect_t* item_stat_effect - Pointer to the item statistic modifying effect. Returns: A pointer to an effect
 
 `effect_t* make_item_stat_effect(item_stat_effect_t* item_stat_effect);`
