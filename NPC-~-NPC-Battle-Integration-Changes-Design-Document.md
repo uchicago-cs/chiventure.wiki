@@ -154,3 +154,38 @@ The following are modules to make changes to in order to implement the aforement
 In addition to modifying the above modules, for the next sprint we will first focus on working with NPC dialogue to implement a situation where the player provokes a CONDITIONAL FRIENDLY npc and starts a battle. Second, as mentioned in our [initial design document](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-NPC-Battle-Integration-Design-Document), we will work with Open World to design where npcs will be located based on their `hostility_level`, how a player can come up to challenge an npc to battle, and how a HOSTILE npc will come up to a player to start a fight.
 
 ### Ideas for Hostility Implementation in Dialogue
+A joint meeting between the Battle and Dialogue teams produced the following ideas for a potential use of a npc hostility struct in dialogue:
+
+1) Implement more NPC Actions specifically designed to provoke NPCs. Some examples could include INSULT, PUNCH/KICK, or YELL. These actions could be taken outside or inside of dialogue, causing the dynamic modification of an NPC's hostility. However, this would be dependent on the integration of dialogue and action, which likely may not happen soon enough to begin implementation.
+
+2) Implement a tone enum within edge struct. Edges contain player dialogue responses. 
+
+`typedef struct edge {`
+    `char *quip;`
+    `node_t *from, *to;`
+    `condition_t *conditions;`
+`} edge_t;`
+
+We suggest the following modification of the edge struct to include a tone enum. 
+
+`typedef struct edge {`
+    `char *quip;`
+    `node_t *from, *to;`
+    `condition_t *conditions;`
+    `tone tone;`
+`} edge_t;`
+
+Various types of tones could be defined which would then be checked to dynamically alter an NPC's hostility. Here are some potential examples of types of tones:
+
+`typedef enum {`
+     `FRIENDLY,`
+     `ANGRY,`
+     `SAD,`
+     `JEALOUS,`
+     `SHY,`
+     `DISAPPOINTED,`
+     `APOLOGETIC,`
+     `HAPPY;`
+`} tone;`
+
+When the player chooses a response in dialogue, the tone value of the option will be checked. Certain types of tones could cause the a conditional_hostility NPC to become HOSTILE (ANGRY, JEALOUS) or DOCILE (APOLOGETIC, FRIENDLY).
