@@ -152,3 +152,5 @@ The following are modules to make changes to in order to implement the aforement
 
 ### Next Steps
 In addition to modifying the above modules, for the next sprint we will first focus on working with NPC dialogue to implement a situation where the player provokes a CONDITIONAL FRIENDLY npc and starts a battle. Second, as mentioned in our [initial design document](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-NPC-Battle-Integration-Design-Document), we will work with Open World to design where npcs will be located based on their `hostility_level`, how a player can come up to challenge an npc to battle, and how a HOSTILE npc will come up to a player to start a fight.
+
+### Ideas for Hostility Implementation in Dialogue
