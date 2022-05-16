@@ -156,9 +156,42 @@ In addition to modifying the above modules, for the next sprint we will first fo
 ### Ideas for Hostility Implementation in Dialogue
 A joint meeting between the Battle and Dialogue teams produced the following ideas for a potential use of a npc hostility struct in dialogue:
 
-1) Implement more NPC Actions specifically designed to provoke NPCs. Some examples for future implementation could include INSULT, PUNCH/KICK, or YELL. These actions could be taken outside or inside of dialogue, causing the dynamic modification of an NPC's hostility. However, this would be dependent on the integration of dialogue and action, which likely may not happen soon enough to begin implementation.
+1) Implement more NPC Actions specifically designed to provoke NPCs. Actions are represented as nodes within the directed graph representing dialogue. The node struct is defined as follows:
 
-2) Implement a tone enum within edge struct. Edges contain player dialogue responses. 
+
+```C
+typedef struct node {
+    char *node_id;
+    char *npc_dialogue;
+    int num_edges;
+    int num_available_edges;
+    edge_list_t *edges;
+    node_action_t *actions;
+} node_t;
+```
+
+A specific struct called node_action_t represents action nodes, meaning that for every NPC dialogue option, there are a certain number of defined actions that the player can take in response. The types of actions are defined by the node_action enum.
+
+```C
+typedef enum {
+    GIVE_ITEM,
+    TAKE_ITEM,
+    START_QUEST,
+    START_BATTLE
+} node_action_type;
+```
+
+```C
+typedef struct node_action {
+    node_action_type action;
+    char *action_id;
+    struct node_action *next, *prev;
+} node_action_t;
+```
+
+In future implementations, more options could be added to node_action_type that could directly affect NPC hostility. Some examples for future implementation could include `INSULT`, `PUNCH`/`KICK`, or `YELL`. These actions could be taken outside or inside of dialogue, causing the dynamic modification of an NPC's hostility. However, this would be dependent on the integration of dialogue and action, which likely may not happen soon enough to begin implementation.
+
+2) Implement a `tone` enum within edge struct. Edges contain player dialogue responses. 
 
 ```C
 typedef struct edge {
@@ -168,7 +201,7 @@ typedef struct edge {
 } edge_t;
 ```
 
-We suggest the following modification of the edge struct to include a tone enum. 
+We suggest the following modification of the edge struct to include a `tone` enum. 
 
 ```C
 typedef struct edge {
@@ -194,6 +227,6 @@ typedef enum {
 } tone;
 ```
 
-When the player chooses a response in dialogue, the tone value of the option will be checked. Certain types of tones could cause the a CONDITIONAL_FRIENDLY NPC to become HOSTILE (ANGRY, JEALOUS) or vice-versa (APOLOGETIC, FRIENDLY).
+When the player chooses a response in dialogue, the tone value of the option will be checked. Certain types of tones could cause the a `CONDITIONAL_FRIENDLY` NPC to become `HOSTILE` (`ANGRY`, `JEALOUS`) or vice-versa (`APOLOGETIC`, `FRIENDLY`).
 
-3) A simpler way to modify NPC hostility would be to check for certain NPC dialogue responses in the code designing a conversation itself. For example, an example for NPC Dialogue called convotest.c defines a scene enum, where each NPC dialogue option is identified with a certain scene. We could also simply check for the scenes and modify NPC HOSTILITY directly based on which scene the player is in.
+3) A simpler way to modify NPC hostility would be to check for certain NPC dialogue responses in the code designing a conversation itself. For example, an example for NPC Dialogue called `convotest.c` defines a `scene` enum, where each NPC dialogue option is identified with a certain scene. We could also simply check for the scenes and modify NPC `HOSTILITY` directly based on which `scene` the player is in.
