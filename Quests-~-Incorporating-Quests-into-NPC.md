@@ -67,6 +67,35 @@ With an initialized quest struct, the NPC's struct should include the necessary 
 Another option would be to first initialize the NPC's quest struct then build dialogue from that. This would not require placing a quest struct inside `node_t`. Instead, the NPC's dialogue options will be constructed based on the already initialized quest struct and could incorporate elements of the `quest_id` or the id of the specific task, both of which are in the form of strings. The same sort of dialogue (like example above) would occur and we would need to check if the player stats and quest stat_reqs match along with checking the quest_id for both.
 
 
+### NPC and Quest Functionality
+We currently have `start_quest` and `complete_task` functions which the NPC can call on to either give a player the quest or indicate the task has been completed. Once the player is given these two functions by the NPC, the other quest functions will look at completion/failure of the tasks/quests. Below is the code for these two functions:
+```C
+int start_quest(quest_t *quest, player_t *player)
+{
+    assert(quest != NULL);
+    assert(player != NULL);
+
+    int rc = add_quest_to_player_hash(quest, &player->player_quests, 1); // 1 means the quest started, should be replaced when completion status is replaced with enums
+    assert(rc == SUCCESS);
+    player_quest_t *test = get_player_quest_from_hash(quest->quest_id, player->player_quests);
+    task_tree_t *cur = quest->task_tree;
+    while(cur) {
+        assert(add_task_to_player_hash(cur->task, &player->player_tasks) == SUCCESS);
+        cur = cur->rsibling;
+    }   
+
+    return SUCCESS;
+}
+
+reward_t *complete_task(task_t *task, player_t *player)
+{
+    if (get_player_task_status(task, player) == true)
+        return task->reward;
+    else
+        return NULL;
+}
+```
+
 ### With regards to the linked list to trees switch:
 
 Each quest has a doubly-linked non-binary `task_tree_t` so a player can complete tasks along multiple paths, and once one branch is complete (i.e. each task's completion status as true) a quest is complete. The NPC's task tree could just be one of these possible paths where each task directly involved the NPC, or the task tree could include a few tasks then require the player to interact with another NPC which would have the same quest_id but different task tree (a continuation of the tree).
@@ -74,6 +103,7 @@ Each quest has a doubly-linked non-binary `task_tree_t` so a player can complete
 # **Potential Future Issues:**
 
 * Speak with NPC team on incorporating quest into their API
+* Make sure quests are included in the NPC WDL
 * Speak with the battle team about inclusion of battles into quests. In the `active_mission_t`, we can check if an npc has been killed by looking at the health of the `npc_to_kill` (see if it is set to zero).
 
 
