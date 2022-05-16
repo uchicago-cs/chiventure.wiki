@@ -6,7 +6,7 @@ This document will cover how NPCs can be integrated with battle modules. While t
     * Skill Trees Integration
 * Open World Integration
 
-**Note: please take a look at the NPC Battle Changes Design Document for details on changes made to NPC-Battle Integration modules.**
+**Note: please take a look at the [NPC Battle Changes Design Document](https://github.com/uchicago-cs/chiventure/wiki/NPC-Battle-Integration-Changes-Design-Document) for details on changes made to NPC-Battle Integration modules.**
 
 ##  Relevant Modules
 * Battle
