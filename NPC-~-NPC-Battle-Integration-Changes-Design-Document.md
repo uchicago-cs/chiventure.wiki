@@ -194,4 +194,6 @@ typedef enum {
 } tone;
 ```
 
-When the player chooses a response in dialogue, the tone value of the option will be checked. Certain types of tones could cause the a conditional_hostility NPC to become HOSTILE (ANGRY, JEALOUS) or DOCILE (APOLOGETIC, FRIENDLY).
+When the player chooses a response in dialogue, the tone value of the option will be checked. Certain types of tones could cause the a CONDITIONAL_FRIENDLY NPC to become HOSTILE (ANGRY, JEALOUS) or vice-versa (APOLOGETIC, FRIENDLY).
+
+3) A simpler way to modify NPC hostility would be to check for certain NPC dialogue responses in the code designing a conversation itself. For example, an example for NPC Dialogue called convotest.c defines a scene enum, where each NPC dialogue option is identified with a certain scene. We could also simply check for the scenes and modify NPC HOSTILITY directly based on which scene the player is in.
