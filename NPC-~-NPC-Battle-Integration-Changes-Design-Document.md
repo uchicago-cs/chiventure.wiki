@@ -160,32 +160,38 @@ A joint meeting between the Battle and Dialogue teams produced the following ide
 
 2) Implement a tone enum within edge struct. Edges contain player dialogue responses. 
 
-`typedef struct edge {`
-    `char *quip;`
-    `node_t *from, *to;`
-    `condition_t *conditions;`
-`} edge_t;`
+```C
+typedef struct edge {
+    char *quip;
+    node_t *from, *to;
+    condition_t *conditions;
+} edge_t;
+```
 
 We suggest the following modification of the edge struct to include a tone enum. 
 
-`typedef struct edge {`
-    `char *quip;`
-    `node_t *from, *to;`
-    `condition_t *conditions;`
-    `tone tone;`
-`} edge_t;`
+```C
+typedef struct edge {
+    char *quip;
+    node_t *from, *to;
+    condition_t *conditions;
+    tone tone;
+} edge_t;
+```
 
 Various types of tones could be defined which would then be checked to dynamically alter an NPC's hostility. Here are some potential examples of types of tones:
 
-`typedef enum {`
-     `FRIENDLY,`
-     `ANGRY,`
-     `SAD,`
-     `JEALOUS,`
-     `SHY,`
-     `DISAPPOINTED,`
-     `APOLOGETIC,`
-     `HAPPY;`
-`} tone;`
+```C
+typedef enum {
+    FRIENDLY,
+    ANGRY,
+    SAD,
+    JEALOUS,
+    SHY,
+    DISAPPOINTED,
+    APOLOGETIC,
+    HAPPY;
+} tone;
+```
 
 When the player chooses a response in dialogue, the tone value of the option will be checked. Certain types of tones could cause the a conditional_hostility NPC to become HOSTILE (ANGRY, JEALOUS) or DOCILE (APOLOGETIC, FRIENDLY).
