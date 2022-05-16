@@ -6,6 +6,8 @@ This document will cover how NPCs can be integrated with battle modules. While t
     * Skill Trees Integration
 * Open World Integration
 
+**Note: please take a look at the NPC Battle Changes Design Document for details on changes made to NPC-Battle Integration modules.**
+
 ##  Relevant Modules
 * Battle
     * battle_structs.h
@@ -116,7 +118,7 @@ typedef struct stat {
 ```
 
 # NPC_Battle
-Comparing the structs in the NPC and battle modules respectively, we’re interested in including class_type and battle_item_t *items into the npc_battle_t in order to increase compatibility with combatant_t in the battle_structs module. In terms of compatibility issues between npc and battle structs, we find none, but we see the potential for improvement in the stat_changes_t struct to implement the temporary stat change feature. For example, stat_changes_t could be incorporated into stat_t such that the temp_stat struct contains temporary stats implemented only during battle. However, this implementation is highly dependent on the battles team’s design choices.
+Comparing the structs in the NPC and battle modules respectively, we’re interested in including class_type and battle_item_t *items into the npc_battle_t in order to increase compatibility with combatant_t in the battle_structs module. In terms of compatibility issues between NPC and battle structs, we find none, but we see the potential for improvement in the stat_changes_t struct to implement the temporary stat change feature. For example, stat_changes_t could be incorporated into stat_t such that the temp_stat struct contains temporary stats implemented only during battle. However, this implementation is highly dependent on the battles team’s design choices. Please see Battle's design document for [stat changes](https://github.com/uchicago-cs/chiventure/wiki/Battles-~-Stat-Changes-Design-Document) for more information.
 
 Some changes can be made to the npc_t and npc_battle_t struct:
 1. Incorporating `class_t` and `item_hash_t *inventory` into the `npc_battle_t` struct
