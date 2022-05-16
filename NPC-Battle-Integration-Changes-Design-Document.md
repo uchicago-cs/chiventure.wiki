@@ -133,6 +133,8 @@ const char* const DEFAULT_CLASS_NAMES[] = {
 
 To differentiate between npcs and players, however, Player Class will include a flag in `class_prefab_new()` indicating whether the character is an npc or not. This way, the functions `class_prefab_add_skills()`, `class_allocate_skills()`, etc. will be applicable to npcs as well which will be useful when setting distinct skills for certain `class_types`. For example, the vanilla/basic npc can have a default max_hp set to 30 and speed set to 20 while a bard npc can have max_hp set to 15 and speed set to 15.
 
+We also decided to keep `hostility_level` and `class_type` as separate attributes. That is, an npc will not have a predetermined `hostility_level` based simply on their `class_type`. Instead, each class can have players with various hostility levels that can even change throughout the game upon provocation.
+
 In our meeting with Skill Trees, we discussed having certain special skill nodes unlocked already for certain classes like wizard or warrior that are more powerful than other classes, while having all nodes locked for the vanilla npc case. The Skill Trees team is currently more focused on developing the effects of skills to be more complex and adding nodes to the skill tree struct rather than on differentiating skill trees for each `class_type`. But in the future, they could collaborate with Player Class to develop a separate skill tree for each `class_type`, including the basic npc.
 
 # Implementation
