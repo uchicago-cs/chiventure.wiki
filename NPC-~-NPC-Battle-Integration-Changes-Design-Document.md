@@ -156,7 +156,7 @@ In addition to modifying the above modules, for the next sprint we will first fo
 ### Ideas for Hostility Implementation in Dialogue
 A joint meeting between the Battle and Dialogue teams produced the following ideas for a potential use of a npc hostility struct in dialogue:
 
-1) Implement more NPC Actions specifically designed to provoke NPCs. Actions are represented as nodes within the directed graph representing dialogue. The node struct is defined as follows:
+1) Implement more NPC Actions specifically designed to provoke NPCs. Actions are represented as `nodes` within the directed graph representing dialogue. The `node` struct is defined as follows:
 
 
 ```C
@@ -170,7 +170,7 @@ typedef struct node {
 } node_t;
 ```
 
-A specific struct called node_action_t represents action nodes, meaning that for every NPC dialogue option, there are a certain number of defined actions that the player can take in response. The types of actions are defined by the node_action enum.
+A specific struct called `node_action_t` represents action nodes, meaning that for every NPC dialogue option, there are a certain number of defined actions that the player can take in response. The types of actions are defined by the `node_action` enum.
 
 ```C
 typedef enum {
