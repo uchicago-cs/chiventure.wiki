@@ -156,7 +156,7 @@ In addition to modifying the above modules, for the next sprint we will first fo
 ### Ideas for Hostility Implementation in Dialogue
 A joint meeting between the Battle and Dialogue teams produced the following ideas for a potential use of a npc hostility struct in dialogue:
 
-1) Implement more NPC Actions specifically designed to provoke NPCs. Some examples could include INSULT, PUNCH/KICK, or YELL. These actions could be taken outside or inside of dialogue, causing the dynamic modification of an NPC's hostility. However, this would be dependent on the integration of dialogue and action, which likely may not happen soon enough to begin implementation.
+1) Implement more NPC Actions specifically designed to provoke NPCs. Some examples for future implementation could include INSULT, PUNCH/KICK, or YELL. These actions could be taken outside or inside of dialogue, causing the dynamic modification of an NPC's hostility. However, this would be dependent on the integration of dialogue and action, which likely may not happen soon enough to begin implementation.
 
 2) Implement a tone enum within edge struct. Edges contain player dialogue responses. 
 
