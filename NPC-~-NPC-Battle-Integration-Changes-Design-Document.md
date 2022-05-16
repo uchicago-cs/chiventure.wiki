@@ -153,12 +153,10 @@ The following are modules to make changes to in order to implement the aforement
 ### Next Steps
 In addition to modifying the above modules, for the next sprint we will first focus on working with NPC dialogue to implement a situation where the player provokes a CONDITIONAL FRIENDLY npc and starts a battle. Second, as mentioned in our [initial design document](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-NPC-Battle-Integration-Design-Document), we will work with Open World to design where npcs will be located based on their `hostility_level`, how a player can come up to challenge an npc to battle, and how a HOSTILE npc will come up to a player to start a fight.
 
-### Ideas for Hostility Implementation in Dialogue
-A joint meeting between the Battle and Dialogue teams produced the following ideas for a potential use of a npc hostility struct in dialogue:
+# Provocation in Dialogue
+A joint meeting between the Battle and Dialogue teams produced the following ideas for a potential use of `hostility_t` in dialogue:
 
 1) Implement more NPC Actions specifically designed to provoke NPCs. Actions are represented as `nodes` within the directed graph representing dialogue. The `node` struct is defined as follows:
-
-
 ```C
 typedef struct node {
     char *node_id;
@@ -189,9 +187,9 @@ typedef struct node_action {
 } node_action_t;
 ```
 
-In future implementations, more options could be added to node_action_type that could directly affect NPC hostility. Some examples for future implementation could include `INSULT`, `PUNCH`/`KICK`, or `YELL`. These actions could be taken outside or inside of dialogue, causing the dynamic modification of an NPC's hostility. However, this would be dependent on the integration of dialogue and action, which likely may not happen soon enough to begin implementation.
+In future implementations, we could have dialogues trigger certain actions by adding more options to `node_action_type` that can directly affect `hostility_level`. Some examples include `INSULT`, `PUNCH`/`KICK`, or `YELL`. These actions can be taken outside or inside a dialogue, causing the dynamic modification of `hostility_level`. However, this would depend on the integration of dialogue and action, which likely may not happen soon enough.
 
-2) Implement a `tone` enum within edge struct. Edges contain player dialogue responses. 
+2) Implement a `tone_t` enum within edge struct. Edges contain player dialogue responses. 
 
 ```C
 typedef struct edge {
@@ -201,18 +199,18 @@ typedef struct edge {
 } edge_t;
 ```
 
-We suggest the following modification of the edge struct to include a `tone` enum. 
+We suggest the following modification of the `edge_t` to include a `tone_t` enum. 
 
 ```C
 typedef struct edge {
     char *quip;
     node_t *from, *to;
     condition_t *conditions;
-    tone tone;
+    tone_t tone;
 } edge_t;
 ```
 
-Various types of tones could be defined which would then be checked to dynamically alter an NPC's hostility. Here are some potential examples of types of tones:
+Various types of tones could be defined which would then be checked to dynamically alter `hostility_level`. Here are some potential examples of types of tones:
 
 ```C
 typedef enum {
@@ -224,9 +222,32 @@ typedef enum {
     DISAPPOINTED,
     APOLOGETIC,
     HAPPY;
-} tone;
+} tone_t;
 ```
 
 When the player chooses a response in dialogue, the tone value of the option will be checked. Certain types of tones could cause the a `CONDITIONAL_FRIENDLY` NPC to become `HOSTILE` (`ANGRY`, `JEALOUS`) or vice-versa (`APOLOGETIC`, `FRIENDLY`).
 
-3) A simpler way to modify NPC hostility would be to check for certain NPC dialogue responses in the code designing a conversation itself. For example, an example for NPC Dialogue called `convotest.c` defines a `scene` enum, where each NPC dialogue option is identified with a certain scene. We could also simply check for the scenes and modify NPC `HOSTILITY` directly based on which `scene` the player is in.
+3) Another way to modify `hostility_level` would be to check for certain NPC dialogue responses in the code designing a conversation itself. For example, an example for NPC Dialogue called `convotest.c` defines a `scene_t` enum, where each NPC dialogue option is identified with a certain scene. We could simply check which scene the conversation is taking place in and modify `hostility_level` accordingly.
+```C
+enum scene {wellMet, privacyVio, homeExpl, FightFlwr, FightStnd, Leave, ERROR};
+char *scene_name(enum scene s)
+{
+    switch(s)
+    {
+    case 1:
+        return "WellMet";
+    case 2:
+        return "PrivacyVio";
+    case 3:
+        return "HomeExpl";
+    case 4:
+        return "FightFlwr";
+    case 5:
+        return "FightStnd";
+    case 6:
+        return "Leave";
+    default:
+        return "ERROR";
+    };
+}
+```
