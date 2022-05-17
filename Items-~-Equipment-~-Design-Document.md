@@ -86,3 +86,9 @@ typedef struct battle_item{
 } battle_item_t;
 ```
 ## Functions and Files to Be Changed
+### battle_default_objects.c
+We will need to change the following functions:
+- get_random_default_weapon()
+- get_random_default_consumable()
+Additionally, we will need to add a function:
+- get_random_equipment_set()
