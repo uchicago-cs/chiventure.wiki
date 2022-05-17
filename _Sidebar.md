@@ -18,6 +18,7 @@
     * [CLI Integration Design Document](./Battles-~-CLI-Integration-Design-Document)
     * [Move Changes Design Document](./Battles-~-Move-Changes-Design-Document)
     * [Unstubbing Stubs Design Document](./Battles-~-Unstubbing-Stubs-Design-Document)
+    * [Battle Items and Equipment Design Document](./Items-~-Equipment-~-Design-Document)
   * Custom Actions
     * [Design Document](./Custom-Actions-~-Design-Document)
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
