@@ -16,6 +16,7 @@
     char* name;
 
     char* description;
+
     bool battle;
 
     int attack;
