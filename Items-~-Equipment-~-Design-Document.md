@@ -124,3 +124,15 @@ Additionally, we will need to add a function:
 - use_battle_item() // needs to account for new fields
 - stat_changes_add_item_node // needs to account for new fields
 
+Things to be moved to this file:
+- apply_stat_changes() //move from battle_flow.c
+
+### battle_print.c
+- print_battle_items() // needs to account for new fields
+- print_battle_action_menu() // needs to account for new fields
+
+### battle_state.c
+- combatant_new() // needs to account for new fields
+- combatant_init() // needs to account for new fields
+- combatant_free() //needs to account for new fields
+
