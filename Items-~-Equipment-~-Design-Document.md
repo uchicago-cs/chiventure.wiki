@@ -69,3 +69,14 @@ typedef struct combatant
     struct combatant *prev;
 } combatant_t;
 ```
+Here is the definition for the new battle item struct (a consumable):
+```
+typedef struct battle_item{
+    int id; // the id of the item, should be unique for each individual type of item.
+    char *name; // the name of the item
+    char *description; // the description of the item
+    stat_changes_t *attributes; // the stats that are changed by the item
+    struct battle_item *next; // the next battle item
+    struct battle_item *prev; // the previous battle item
+} battle_item_t;
+```
