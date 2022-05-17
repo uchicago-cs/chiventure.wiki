@@ -52,6 +52,7 @@ typedef struct battle_equipment{
     equipment_type type; // determines the type of equipment (armor, weapon, accessory)
 } battle_equipment_t;
 ```
+Here is the definition for the new combatant struct:
 ```
 typedef struct combatant
 {
@@ -76,6 +77,7 @@ typedef struct battle_item{
     char *name; // the name of the item
     char *description; // the description of the item
     stat_changes_t *attributes; // the stats that are changed by the item
+    int attack; // determines whether the item is used as an attack against the enemy, or as a defensive item for player
     struct battle_item *next; // the next battle item
     struct battle_item *prev; // the previous battle item
 } battle_item_t;
