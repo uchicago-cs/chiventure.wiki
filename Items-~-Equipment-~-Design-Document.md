@@ -88,8 +88,15 @@ typedef struct battle_item{
 ## Functions and Files to Be Changed
 ### battle_default_objects.c
 We will need to change the following functions:
-- get_random_default_weapon()
-- get_random_default_consumable()
+- get_random_default_weapon() //needs to account for new fields
+- get_random_default_consumable() //needs to account for new fields
 
 Additionally, we will need to add a function:
-- get_random_equipment_set()
+- get_random_equipment_set() //gives random equipment set
+
+### battle_flow.c
+- set_battle_player() //needs to account for equipment stat changes. 
+- set_enemy() //needs to account for equipment stat changes. 
+- battle_flow_item() //needs to account for new fields
+
+### 
