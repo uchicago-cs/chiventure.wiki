@@ -1,1 +1,1 @@
-# Items ~ Equipment ~ Design Document
+# Battle Items and Equipment Design Document
