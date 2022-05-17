@@ -1,5 +1,5 @@
 # Battle Items and Equipment Design Document
-
+The goal of this implementation is to align our battle items with the current stats. This would allow battle items to modify stats beyond hp, attack, and defense. We would also like to implement equipment. Equipment enhances a combatants stats. We would like to have a combatant to have three pieces of equipment: a weapon, armor, and an accessory.
 ## Currently our battle_item_t struct looks like this
 `typedef struct battle_item {`
 
