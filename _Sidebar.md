@@ -103,7 +103,7 @@
     * [WDL Representation Design](./Quests-~-WDL-Representation-Design)
     * [Quest Globalization/Player Integration Redesign](./Quests-~-Globalization)
     * [Incorporating Quests into NPC](./Quests-~-Incorporating-Quests-into-NPC)
-    * [CLI and GUI Display] (./Quests-~-CLI-and-GUI-Display)
+    * [CLI and GUI Display](./Quests-~-CLI-and-GUI-Display)
   * [RPG Collaboration](./RPG-Collaboration)
   * Rooms
     * [Conditional Connections Between Rooms Design Plan](./Rooms-~-Conditional-Connections-Between-Rooms-Design-Plan)
