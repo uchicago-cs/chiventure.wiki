@@ -97,6 +97,7 @@ typedef struct battle_item{
     char *name; // the name of the item
     char *description; // the description of the item
     stat_changes_t *attributes; // the stats that are changed by the item
+    int quantity; // the amount of items we have of this item
     bool attack; // determines whether the item is used as an attack against the enemy, or as a defensive item for player
     struct battle_item *next; // the next battle item
     struct battle_item *prev; // the previous battle item
