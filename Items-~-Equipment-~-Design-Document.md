@@ -85,3 +85,4 @@ typedef struct battle_item{
     struct battle_item *prev; // the previous battle item
 } battle_item_t;
 ```
+## Functions and Files to Be Changed
