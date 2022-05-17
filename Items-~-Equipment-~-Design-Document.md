@@ -33,7 +33,9 @@
 
 ## Here are the changes we would like to make to this data type, as well as adding an equipment data type.
 Here is the definition for the equipment_type enum, which will be used for the battle_equipment struct:
+
 ```
+//An ENUM that labels the type of equipment.
 enum equipment_type{
     ACCESSORY,
     ARMOR,
@@ -44,6 +46,7 @@ enum equipment_type{
 Here is the definition for the battle equipment struct:
 
 ```
+//A data structure of a piece of equipment
 typedef struct battle_equipment{
     int id; // the id of the equipment, should be unique for each individual type of equipment.
     char *name; // the name of the equipment
@@ -52,7 +55,7 @@ typedef struct battle_equipment{
     equipment_type type; // determines the type of equipment (armor, weapon, accessory)
 } battle_equipment_t;
 ```
-Here is the definition for the new combatant struct:
+Here is the definition for the new combatant struct. It allows a combatant to have three types equipment:
 ```
 typedef struct combatant
 {
