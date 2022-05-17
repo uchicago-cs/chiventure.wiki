@@ -51,3 +51,20 @@ typedef struct battle_equipment{
     equipment_type type; // determines the type of equipment (armor, weapon, accessory)
 } battle_equipment_t;
 ```
+```
+typedef struct combatant
+{
+    char *name;
+    bool is_friendly;
+    class_t *class_type;
+    stat_t *stats;
+    move_t *moves;
+    battle_item_t *items;
+    difficulty_t ai;
+    battle_equipment_t *weapon;
+    battle_equipment_t *accessory;
+    battle_equipment_t *armor;
+    struct combatant *next;
+    struct combatant *prev;
+} combatant_t;
+```
