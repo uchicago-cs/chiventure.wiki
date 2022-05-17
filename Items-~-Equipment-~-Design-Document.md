@@ -73,6 +73,23 @@ typedef struct combatant
     struct combatant *prev;
 } combatant_t;
 ```
+
+We will also have to update battle_player_t to accommodate for the new equipment struct.
+```
+/* Stub for the player struct in game-state */
+typedef struct battle_player {
+    // Other fields: hash handle, inventory, other stats
+    char *player_id;
+    class_t *class_type;
+    stat_t *stats;
+    move_t *moves;
+    battle_item_t *items;
+    battle_equipment_t *weapon;
+    battle_equipment_t *accessory;
+    battle_equipment_t *armor;
+} battle_player_t;
+```
+
 Here is the definition for the new battle item struct (a consumable):
 ```
 typedef struct battle_item{
@@ -99,4 +116,5 @@ Additionally, we will need to add a function:
 - set_enemy() //needs to account for equipment stat changes. 
 - battle_flow_item() //needs to account for new fields
 
-### 
+### battle_flow_structs.c
+- new_ctx_player() //needs to account for equipment
