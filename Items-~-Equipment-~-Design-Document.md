@@ -1,6 +1,6 @@
 # Battle Items and Equipment Design Document
 
-
+## Currently our battle_item_t struct looks like this
 `typedef struct battle_item {`
 
     int id;
@@ -31,6 +31,7 @@
 
 `} battle_item_t;`
 
+## Here are the changes we would like to make to this data type, as well as adding an equipment data type.
 Here is the definition for the equipment_type enum, which will be used for the battle_equipment struct:
 ```
 enum equipment_type{
