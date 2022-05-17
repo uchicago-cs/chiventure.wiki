@@ -118,3 +118,9 @@ Additionally, we will need to add a function:
 
 ### battle_flow_structs.c
 - new_ctx_player() //needs to account for equipment
+
+### battle_logic.c
+- consume_battle_item() // needs to account for new fields
+- use_battle_item() // needs to account for new fields
+- stat_changes_add_item_node // needs to account for new fields
+
