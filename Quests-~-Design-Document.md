@@ -258,6 +258,10 @@ int remove_quest_all(quest_hash_t *hash_table);
 ```
 </details>
 
+
+<summary>Quest Struct</summary> 
+
+
 ## Version 2.0
 As of spring 2021, quest functionality has changed significantly since the original design. Quests utilize a doubly-linked non-binary tree of tasks to allow for multiple pathways of completion. 
 
