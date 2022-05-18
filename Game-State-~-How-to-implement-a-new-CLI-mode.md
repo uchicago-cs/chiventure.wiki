@@ -22,4 +22,6 @@ add_entry("FIGHT", fight_operation, NULL, ctx->cli_ctx->table);
 ```
 Now, the CLI knows to switch to battle mode when a player inputs "FIGHT <enemy". It does so with the fight operation. The fight operation is a CLI operation for starting a fight, and it will check if the enemy name that was inputting is valid. If it is, the CLI will print the beginning string of the battle and start the first turn of the battle. For different modes, the keyword will be different--for example, you can enter NPC conversation mode by typing "TALK <npc>". 
 
- When in battle mode, 
+Now that the CLI has switched to the desired mode, it will run the mode with the run functions found in game-state/mode.h. For example, the run_battle_mode will now parse user input and run another turn of the fight. Once the fight is over, the mode will be switched back to regular mode. 
+
+While the battle mode was used in this example, this may be applied to all modes, such as the NPC conversation mode.
