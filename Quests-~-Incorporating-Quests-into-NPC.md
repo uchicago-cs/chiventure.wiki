@@ -23,7 +23,7 @@ typedef struct npc_quest_list {
 } npc_quest_list_t;
 
 typedef struct npc_task_node {
-   id_list_t *task_ids;
+   char *task_ids;
    node_t *task_dialogue;
    npc_task_node *next;
 } npc_task_node_t;
