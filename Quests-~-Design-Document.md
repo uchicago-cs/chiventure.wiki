@@ -286,6 +286,47 @@ typedef struct mission {
 
 </details>
 
+<details>
+
+<summary>Task</summary> 
+Task, previously known as achievements was also changed a lot this quarter. 
+
+```c
+/* 
+ * This struct represents a task.
+ * 
+ * Components:
+ *  mission: mission to be completed
+ *  id: string identifier for the task
+ *  reward: reward for completing the task.
+ */
+typedef struct task {
+    mission_t *mission;
+    char *id;
+    reward_t *reward;
+    prereq_t *prereq;
+} task_t;
+
+/*
+ * This is a non-binary tree struct of tasks (to replace linked list)
+ *
+ * Components:
+ *  task: task in tree
+ *  parent: parent node of task
+ *  rsibling: the nearest right-hand sibling of the task node
+ *  lmostchild: the leftmost child of the task node
+ */
+typedef struct task_tree {
+    task_t *task;
+    struct task_tree *parent;
+    struct task_tree *rsibling;
+    struct task_tree *lmostchild;
+} task_tree_t;
+
+```
+
+</details>
+
 
 
 
