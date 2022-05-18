@@ -261,9 +261,10 @@ int remove_quest_all(quest_hash_t *hash_table);
 <details>
 
 <summary>Mission</summary> 
+We made several changes to the mission component of quests. The major redesign of mission is that we have removed the distinction between active and passive missions. Active missions is now just "mission"  
 
 ```c
-*
+/*
  * This struct represents a mission.
  *
  * Components:
