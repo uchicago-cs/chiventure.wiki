@@ -4,7 +4,7 @@ This page specifies the structures and functionality of the quests module.
 Quest functionality and structs have drastically changed, so that quests can actually work and be integrated into Chiventure.
 <details>
 <summary>Quest Functionality</summary>
-```C
+``` C
 
 /* Adds a task to a quest
  * returns SUCCESS OR FAILURE
