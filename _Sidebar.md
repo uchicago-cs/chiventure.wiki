@@ -106,6 +106,7 @@
     * [WDL Representation Design](./Quests-~-WDL-Representation-Design)
     * [Quest Globalization/Player Integration Redesign](./Quests-~-Globalization)
     * [Incorporating Quests into NPC](./Quests-~-Incorporating-Quests-into-NPC)
+    * [Completing Item and Room Integration Into Quests](./Quests-~-Completing-Item-and-Room-Integration-Into_Quests)
     * [CLI and GUI Display](./Quests-~-CLI-and-GUI-Display)
   * [RPG Collaboration](./RPG-Collaboration)
   * Rooms
