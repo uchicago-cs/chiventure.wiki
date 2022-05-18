@@ -1,1 +1,1 @@
-When working on our run_battle function, Emilio, Nafis, and I learned that it would be 
+When working on our run_battle function, Emilio, Nafis, and I realized we would need to switch our mode into battle mode, but we were unsure how to do so and what exactly that meant.
