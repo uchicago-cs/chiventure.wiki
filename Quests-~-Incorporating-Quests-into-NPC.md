@@ -12,7 +12,7 @@ We want to be able to collaborate with the NPC team in order to allow quests to 
 ```C 
 
 typedef struct npc_quest_node {
-   char *quest_ids;
+   char *ids;
    node_t *quest_dialogue;
    npc_quest_node *next;
 } npc_quest_node_t;
@@ -22,16 +22,10 @@ typedef struct npc_quest_list {
    int length;
 } npc_quest_list_t;
 
-typedef struct npc_task_node {
-   char *task_ids;
-   node_t *task_dialogue;
-   npc_task_node *next;
-} npc_task_node_t;
+/* task lists have the same format as quest lists */
+typedef npc_quest_node_t npc_task_node_t;
 
-typedef struct npc_task_list {
-   npc_task_node_t head;
-   int length;
-} npc_task_list_t;
+typedef npc_quest_list_t npc_task_list_t;
 
 typedef struct npc {
    /* hh is used for hashtable, as provided in uthash.h */
