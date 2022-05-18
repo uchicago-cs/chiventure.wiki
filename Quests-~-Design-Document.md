@@ -279,9 +279,240 @@ int start_quest(quest_t *quest);
  */
 int quest_status(quest_t *quest);
 
-/* Rewards the prize to the player once the quest has been completed
- * returns an item (possible to be added into the inventory of the player
+/* Checks if a player completed a given quest and updates the 
+ * reference to the quest in the player's quest table accordingly
+ * 
+ * Parameter:
+ * - quest: pointer to the quest
+ * - player: pointer to player with the quest
+ *
+ * Returns:
+ * - false if quest is incomplete
+ * - true if quest is complete
  */
-item_t *quest_completed(quest_t *quest);
+bool is_quest_completed(quest_t *quest, player_t *player);
+
+/* Checks if a player completed a given rask and updates the 
+ * reference to the task in the player's task table accordingly
+ * 
+ * Parameter:
+ * - task: pointer to the task
+ * - player: pointer to player with the task
+ *
+ * Returns:
+ * - false if task is incomplete
+ * - true if task is complete
+ * 
+ * Note: Currently always returns true assuming there's no error, as the 
+ *       current mission system makes checking essentially impossible.
+ *       Once quest prerequisites are added, this function must be updated
+ *       to add this functionality.
+ */
+bool is_task_completed(task_t *task, player_t *player);
+
+/* Gets a task from the given hash table
+ *
+ * Parameters:
+ *  id: the task's id string
+ *  hash_table: a hashtable of quests, ideally from game_state
+ *
+ * Returns:
+ *  task struct if successful, NULL if task is not found
+ */
+task_t *get_task_from_hash(char *id, quest_hash_t *hash_table);
+
+/* Adds a quest to the given hash table
+ *
+ * Parameters:
+ *  quest: pointer to quest struct
+ *  hash_table: pointer to a hashtable of quests, ideally from game_state
+ *
+ * Returns:
+ *  SUCCESS if successful, FAILURE if failed
+ */
+int add_quest_to_hash(quest_t *quest, quest_hash_t **hash_table);
+
+
+/* Gets a player quest from the given hash table
+ *
+ * Parameters:
+ *  quest_id: the quest's id string
+ *  hash_table: a hashtable of player_quests from the player
+ *
+ * Returns:
+ *  player_quest struct if successful, NULL if the quest is not found
+ */
+player_quest_t *get_player_quest_from_hash(char *quest_id, player_quest_hash_t *hash_table);
+
+/* Gets a player task from the given hash table
+ *
+ * Parameters:
+ *  id: the task's id string
+ *  hash_table: a hashtable of player_tasks from the player
+ *
+ * Returns:
+ *  player_task struct if successful, NULL if the task is not found
+ */
+player_task_t *get_player_task_from_hash(char *id, player_task_hash_t *hash_table);
+
+/* Adds a player quest to the given hash table
+ *
+ * Parameters:
+ *  quest: pointer to quest struct
+ *  hash_table: pointer to player quest hash table
+ *  completion: the completion status of the quest
+ *
+ * Returns:
+ *  SUCCESS if successful, FAILURE if failed
+ */
+int add_quest_to_player_hash(quest_t *quest, player_quest_hash_t **hash_table, int completion);
+
+/* Adds a player task to the given hash table
+ *
+ * Parameters:
+ *  tasj: pointer to task struct
+ *  hash_table: pointer to player task hash table
+ *
+ * Returns:
+ *  SUCCESS if successful, FAILURE if failed
+ */
+int add_task_to_player_hash(task_t *task, player_task_hash_t **hash_table);
+
+/* Checks a quest's status.
+ *
+ * Parameter:
+ * - quest: pointer to a quest
+ * - player: pointer to player with the quest
+ * 
+ * Returns: 
+ * - the quest's completion for the given player
+ */
+int get_player_quest_status(quest_t *quest, player_t *player);
+
+/* Checks a task's status.
+ *
+ * Parameter:
+ * - task: pointer to a task
+ * - player: pointer to player with the task
+ * 
+ * Returns: 
+ * - the task's completion for the given player (true = complete, false = incomplete)
+ */
+bool get_player_task_status(task_t *task, player_t *player);
+
+/* Returns the quest's reward item if the quest has been completed.
+ *
+ * Parameter:
+ * - quest: pointer to a quest
+ * - player: pointer to player completing the quest
+ * 
+ * Returns:
+ * - the quest's reward item
+ * - NULL if the quest is incomplete
+ * 
+ * Note:
+ * The status of the quest should first be checked before this function is called
+ */
+reward_t *complete_quest(quest_t *quest, player_t *player);
+
+/*
+ * Traverses the task tree to find the task with the
+ * given string identifier along a valid quest path.
+ *
+ * Parameters:
+ * - tree: pointer to the task tree to be traversed
+ * - id: pointer to a string identifier for the desired task
+ *
+ * Returns:
+ * - pointer to the desired task, OR
+ * - NULL if task cannot be found along a valid path
+ *
+ * Note: tasks must be completed in order according to this
+ *       traversal. Only one task on each level can be completed,
+ *       so this "locks" a user into a path once they've begun
+ *       completing tasks.
+ */
+task_t *find_task_in_quest(task_tree_t *tree, char *id);
+
+/*
+ * Adds an id to an id_list
+ *
+ * Parameters:
+ * - id_list: The id_list getting added to
+ * - id: A pointer to a string id getting added
+ * 
+ * Returns:
+ * - SUCCESS if successfully added
+ * - FAILURE if something went wrong
+*/
+int id_list_add(id_list_t *id_list, char *id);
+
+/*
+ * Adds a quest id to a prereq's quest id list
+ *
+ * Parameters:
+ * - prereq: The prereq getting added to
+ * - quest_id: A pointer to a string id getting added
+ * 
+ * Returns:
+ * - SUCCESS if successfully added
+ * - FAILURE if something went wrong
+*/
+int prereq_add_quest(prereq_t *prereq, char *quest_id);
+
+/*
+ * Adds a task id to a prereq's task id list
+ *
+ * Parameters:
+ * - prereq: The prereq getting added to
+ * - task_id: A pointer to a string id getting added
+ * 
+ * Returns:
+ * - SUCCESS if successfully added
+ * - FAILURE if something went wrong
+*/
+int prereq_add_task(prereq_t *prereq, char *task_id);
+
+/* Returns the task's reward item if the task has been completed.
+ *
+ * Parameter:
+ * - task: pointer to a task
+ * - player: pointer to player completing the task
+ * 
+ * Returns:
+ * - the task's reward item
+ * - NULL if the task is incomplete
+ * 
+ * Note:
+ * The status of the task should first be checked before this function is called
+ */
+reward_t *complete_task(task_t *task, player_t *player);
+
+
+/* returns the hash after deleting one or all quest.
+ *
+ * Parameter:
+ * - pointer to a hash table
+ * - quest ID, 
+ * 
+ * Returns:
+ * - 0 if the removal was failure, 1 if successful 
+ */
+int remove_quest_in_hash(quest_hash_t *hash_table, char *quest_id);
+
+
+/* returns the hash after deleting one or all quest.
+ *
+ * Parameter:
+ * - pointer to a hash table
+ * 
+ * Returns:
+ * - 0 if the removal was failure, 1 if successful 
+ */
+int remove_quest_all(quest_hash_t *hash_table);
+
+
+
+
 ```
 </details>
