@@ -1,8 +1,13 @@
 When working on our run_battle function, Emilio, Nafis, and I realized we would need to switch our mode into battle mode, but we were unsure how to do so and what exactly that meant. This document goes through how to switch to the desired mode and how CLI works in each mode. We will use the battle mode as an example.
 
-How CLI uses modes:
+What is a mode?
+Mode.h contains a definition of game_mode is a struct 
+
+How does the CLI use modes?
 
 What is a mode operation?
+A mode operation is a function associated with a cli mode
+
 
 What is a cli_callback function?
 A CLI callback function prints the given string to the CLI. A callback function takes in a pointer to a Chiventure context struct, a string to be printed as a result of running this command, and additional arguments. See cli/cmd.h for more information.
