@@ -6,7 +6,23 @@ Mode.h contains a definition of game_mode is a struct
 How does the CLI use modes?
 
 What is a mode operation?
-A mode operation is a function associated with a cli mode
+Mode.h contains a game_mode struct definition:
+```
+/* Mode data type */
+typedef struct game_mode {
+    mode_type_t curr_mode;
+    mode_operation *run_mode; //the mode's run function
+    char* mode_ctx; //for specifying mode's context, e.g. npc_id
+} game_mode_t;
+```
+curr_mode specifies the mode with a mode_type_t enum, either NORMAL, CONVERSATION, or BATTLE.
+run_mode is a mode_operation function. mode.h also contains a typedef of a mode operation:
+```
+typedef int mode_operation(char *str, cli_callback callback_func, 
+                           void *callback_args, chiventure_ctx_t *ctx);
+```
+
+
 
 
 What is a cli_callback function?
