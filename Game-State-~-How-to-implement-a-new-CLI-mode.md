@@ -15,6 +15,6 @@ For example, this is what adding the entry for the fight operation would look li
 ```
 add_entry("FIGHT", fight_operation, NULL, ctx->cli_ctx->table);
 ```
-The fight operation shows that the 
+Now, the CLI knows to switch to battle mode when a player inputs "FIGHT <enemy". It does so with the fight operation. The fight operation is a CLI operation for starting a fight, and it will check if the enemy name that was inputting is valid. If it is, the CLI will print the beginning string of the battle and start the first turn of the battle. For different modes, the keyword will be different--for example, you can enter NPC conversation mode by typing "TALK <npc>". 
 
-Now, the CLI knows to switch to battle mode when a player inputs "FIGHT <enemy". When in battle mode, 
+ When in battle mode, 
