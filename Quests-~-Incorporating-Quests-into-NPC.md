@@ -116,6 +116,7 @@ Suppose an NPC had three dialogue options at a current speaking point. Such a sc
 	Sorry, I’ll have to pass.
 
 This dialogue would only occur if the player has the necessary prereqs. Otherwise, the dialogue could be something like this:
+
 	“Good morning, traveler! I’ve got a job for someone, and it pays well. You currently have health 23. Come back to find me when your health reaches 30. 
 
 	DIALOGUE OPTIONS:
