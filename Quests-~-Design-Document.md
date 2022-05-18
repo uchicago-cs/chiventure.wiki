@@ -3,7 +3,8 @@ This page specifies the structures and functionality of the quests module.
 ## Version 3.0 (Spring 2022)
 Quest functionality and structs have drastically changed, so that quests can actually work and be integrated into Chiventure.
 <details>
-<summary>Quest Functionality</summary>
+<summary>Quest Functionality</summary> 
+
 ```C
 /* Adds a task to a quest
  * returns SUCCESS OR FAILURE
