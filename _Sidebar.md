@@ -41,7 +41,7 @@
     * [High-Level Code Overview](./Enhanced-CLI-~-High-Level-Code-Overview)
     * [Feature request wishlist from other teams](./Enhanced-CLI-~-Feature-request-wishlist-from-other-teams)
   * Game-State
-    * [Switching Modes](./Game-State-~-Switching-Modes)
+    * [How to implement a new CLI mode](./Game-State-~-Switching-Modes)
   * Graphics
     * [Design Plan](./Graphics-~-Design-Plan)
     * [Design document for integrating split screen graphics with chiventure](./Graphics-~-Design-document-for-integrating-split-screen-graphics-with-chiventure)
