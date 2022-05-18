@@ -5,6 +5,7 @@ How CLI uses modes:
 What is a mode operation?
 
 What is a cli_callback function?
+A CLI callback function prints the given string to the CLI. A callback function takes in a pointer to a Chiventure context struct, a string to be printed as a result of running this command, and additional arguments. See cli/cmd.h for more information
 
 How to implement a mode:
 
