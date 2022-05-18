@@ -7,7 +7,7 @@ typedef struct mission {
     room_t *room_to_visit;
 } mission_t;
 ```
-We want to be able to collaborate with the NPC team in order to allow quests to be obtainable from NPCs. We want to include a list of `quest_id` and `task_t->id` into every NPC struct in something like this:
+We want to be able to collaborate with the NPC team in order to allow quests to be obtainable from NPCs. We want to include a list of `quest_id` and `task->id` into every NPC struct in something like this:
 
 ```C 
 
