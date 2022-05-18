@@ -263,7 +263,6 @@ int remove_quest_all(quest_hash_t *hash_table);
 <summary>Mission</summary> 
 
 ```c
-```c
 /*
  * This struct represents a mission.
  *
