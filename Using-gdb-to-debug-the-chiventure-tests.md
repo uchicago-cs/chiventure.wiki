@@ -4,16 +4,16 @@ If a test fails because of a crash or a segmentation fault, you can use gdb to p
 
 If any of the tests fail, you will see something like this:
 
-    [FAIL] item_actions::wrong_allowed_action: (0.00s)
-    [----] /home/student/repos/chiventure/tests/action_management/test_item_item_actions.c:352: Unexpected signal caught below this line!
+    [----] /home/student/repos/chiventure/tests/action_management/test_item_item_actions.c:213: Unexpected signal caught below this line!
+    [FAIL] item_item_actions::wrong_kind_ITEM: CRASH!
 
-The name of the test appears after `[FAIL]`, except we'll need to replace `::` with `/`. So the above test is actually `item_actions/wrong_allowed_action`. To run only that test, we need to use the `--filter` option, like this:
+The name of the test appears after `[FAIL]`, except we'll need to replace `::` with `/`. So the above test is actually `item_item_actions/wrong_kind_ITEM`. To run only that test, we need to use the `--filter` option, like this:
 
-    $ tests/action_management/test-action_management --filter "item_actions/wrong_allowed_action"
+    $ tests/action_management/test-action_management --filter "item_item_actions/wrong_kind_ITEM"
 
 To actually debug the test, we need to tell Criterion that we want to run the test with GDB. Internally, Criterion will actually use the `gdbserver` command we described in [Homework #4](https://uchicago-cs.github.io/cmsc22000/hw/hw4.html).
 
-    $ tests/action_management/test-action_management --filter "item_actions/wrong_allowed_action" --debug=gdb --debug-transport=tcp:1234
+    $ tests/action_management/test-action_management --filter "item_item_actions/wrong_kind_ITEM" --debug=gdb --debug-transport=tcp:1234
 
 **NOTE**: If you get an error that refers to `tcp:1234: cannot resolve name: Temporary failure in name resolution`, you will need to run this before you run the tests:
 
