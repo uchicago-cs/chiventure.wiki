@@ -17,7 +17,7 @@ typedef enum mission_types {
 } mission_types_t;
 
 typedef struct mission {
-    char * thingToDo;
+    char * name;
     mission_types_t *type;
 } mission_t;
 ```
