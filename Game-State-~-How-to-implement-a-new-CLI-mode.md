@@ -3,12 +3,12 @@ When working on our run_battle function, Emilio, Nafis, and I realized we would 
 ### How does the CLI use modes?
 The cli loop has four main steps:
   1. it takes a user input.
-  2. it runs the mode_operation function for its current mode.
-  3. it takes the string returned by the mode_operation and prints it as a prompt.
+  2. it runs the ```mode_operation``` function for its current mode.
+  3. it takes the string returned by the ```mode_operation``` and prints it as a prompt.
 
-The mode_operation in NORMAL mode parses the input and searches a hash table of commands for the command the user inputted, then runs the command operation function designated to that command (e.g. the "PULL" entry in the hash table has a value pull_operation()) the given operation function is run and the return string printed as a prompt.
+The mode_operation in ```NORMAL``` mode parses the user's input and searches a hash table of commands for the command the user inputted, then runs the command operation function designated to that command (e.g. the ```PULL``` entry in the hash table has a value ```pull_operation()```) the given operation function is run and the return string printed as a prompt.
 
-If the cli mode is changed by set_game_mode(), a different mode_operation will be run.
+If the cli mode is changed by ```set_game_mode()```, a different mode_operation will be run.
 
 ### What is a mode?
 Mode.h contains a game_mode struct definition:
