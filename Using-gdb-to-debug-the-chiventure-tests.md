@@ -1,4 +1,4 @@
-If a test fails because of a crash or a segmentation fault, you can use gdb to pinpoint where the crash is happening. The first thing you'll need to do is to identify the exact test that is failing. To do this, you need to run a specific test program (not the `ctest` program that is run by GitHub Action). For example, if you wanted to run the Action Management tests, you would run this from inside the `build/` directory (assuming you've already run `cmake` and `make`)
+If a test fails because of a crash or a segmentation fault, you can use gdb to pinpoint where the crash is happening. The first thing you'll need to do is to identify the exact test that is failing. To do this, you need to run a specific test program (not the `ctest` program that is run by GitHub Actions). For example, if you wanted to run the Action Management tests, you would run this from inside the `build/` directory (assuming you've already run `cmake` and `make`)
 
     $ tests/action_management/test-action_management
 
