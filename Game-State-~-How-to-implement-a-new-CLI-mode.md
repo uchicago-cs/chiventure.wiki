@@ -1,11 +1,16 @@
 When working on our run_battle function, Emilio, Nafis, and I realized we would need to switch our mode into battle mode, but we were unsure how to do so and what exactly that meant. This document goes through how to switch to the desired mode and how CLI works in each mode. We will use the battle mode as an example.
 
-What is a mode?
-Mode.h contains a definition of game_mode is a struct 
+### How does the CLI use modes?
+The cli loop has four main steps:
+  1. it takes a user input.
+  2. it runs the mode_operation function for its current mode.
+  3. it takes the string returned by the mode_operation and prints it as a prompt.
 
-How does the CLI use modes?
+The mode_operation in NORMAL mode parses the input and searches a hash table of commands for the command the user inputted, then runs the command operation function designated to that command (e.g. the "PULL" entry in the hash table has a value pull_operation()) the given operation function is run and the return string printed as a prompt.
 
-What is a mode operation?
+If the cli mode is changed by set_game_mode(), a different mode_operation will be run.
+
+### What is a mode?
 Mode.h contains a game_mode struct definition:
 ```
 /* Mode data type */
@@ -15,20 +20,18 @@ typedef struct game_mode {
     char* mode_ctx; //for specifying mode's context, e.g. npc_id
 } game_mode_t;
 ```
-curr_mode specifies the mode with a mode_type_t enum, either NORMAL, CONVERSATION, or BATTLE.
-run_mode is a mode_operation function. mode.h also contains a typedef of a mode operation:
+curr_mode specifies the mode, currently either NORMAL, CONVERSATION, or BATTLE.
+run_mode is a mode_operation function which has to be a function in the form:
 ```
-typedef int mode_operation(char *str, cli_callback callback_func, 
-                           void *callback_args, chiventure_ctx_t *ctx);
+int mode_operation(char *str, cli_callback callback_func, void *callback_args, chiventure_ctx_t *ctx);
 ```
+mode_ctx is just a string that describes the instance of the mode (e.g. ```"fight Gandalf the Grey"``` for an instance of the battle mode).
 
 
-
-
-What is a cli_callback function?
+### What is a cli_callback function?
 A CLI callback function prints the given string to the CLI. A callback function takes in a pointer to a Chiventure context struct, a string to be printed as a result of running this command, and additional arguments. See cli/cmd.h for more information.
 
-How to implement a mode:
+### How to implement a mode:
 
 The first step in the process is adding the desired entry to the normal mode. The add_entry function will take in a command name, operation of added entry, an action type, and a lookup table. 
 
