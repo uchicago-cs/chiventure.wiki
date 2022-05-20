@@ -47,23 +47,23 @@ Display of skills available to user and how the author can customize is subject 
 {
     "Display_Dimensions":
         {
-            "width":800,
-            "height":500,
+            "width": 800,
+            "height": 500,
         }
     "Camera":
         {
-            "width":400
-            "height":250
+            "width": 400
+            "height": 250
         }
     "Inventory":
         {
-            "rows":3,
-            "columns":4
-            "color":Red
+            "rows": 3,
+            "columns": 4
+            "color": Red
         }
     "Statistics":
         {
-            "Corner":"Top Right",
+            "Corner": "Top Right",
             "Names": [
                     "Health":1,
                     "xp":2
