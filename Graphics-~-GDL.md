@@ -50,6 +50,11 @@ Display of skills available to user and how the author can customize is subject 
             "width":800,
             "height":500,
         }
+    "Camera_Size:
+        {
+            "width":400
+            "height":250
+        }
     "Inventory":
         {
             "rows":3,
