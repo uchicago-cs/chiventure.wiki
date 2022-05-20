@@ -12,10 +12,8 @@ The outline of our overall WDL representation is as follows:
     * List of Tasks
         * Task <Task ID>
             * Mission
-                * NPC to meet
-                * NPC to kill
-                * Item to get
-                * Room to visit
+                * Target Name <name>
+                * Type <type>
             * Reward
                 * XP <xp>
                 * Item (ID of Item in question)
@@ -81,13 +79,15 @@ As depicted in the outline above, each quest will have the following:
                 {
                     "Task Name": "Meet Poseidon",
                     "Mission": {
-                        "NPC to Meet": "Poseidon"
+                        "Target Name": "Poseidon",
+                        "Type": "Meet NPC"
                     }
                 },
                 {
                     "Task Name": "Battle Poseidon",
                     "Mission": {
-                        "NPC to Battle": "Poseidon"
+                        "Target Name": "Poseidon",
+                        "Type": "Battle NPC"
                     },
                     "Prerequisites" {
                         "Health": "50",
@@ -100,23 +100,33 @@ As depicted in the outline above, each quest will have the following:
                 {
                     "Task Name": "Purchase Trident",
                     "Mission" {
-                        "Item to Get": "Trident"
+                        "Target Name": "Trident",
+                        "Type": "Collect Item"
                     }
                 },
                 {
                     "Task Name": "Kill Poseidon",
                     "Mission" {
-                        "NPC to Kill": "Poseidon",
-                        "Item to Get": "Trident"
+                        "Target Name": "Trident",
+                        "Type": "Collect Item"
                     },
                     "Prerequisites" {
                         "Level": "15"
+                        "Tasks": { "Fruitless Murder" }
+                    }
+                },
+                {
+                    "Task Name": "Fruitless Murder",
+                    "Mission" {
+                        "Target Name": "Poseidon",
+                        "Type": "Kill NPC"
                     }
                 },
                 {
                     "Task Name": "Hide Body",
                     "Mission" {
-                        "NPC to Meet": "Grave Digger"
+                        "Target Name": "Grave Digger"
+                        "Type": "Meet NPC"
                     }
                 }
             ]
@@ -142,25 +152,32 @@ As depicted in the outline above, each quest will have the following:
                 {
                     "Task Name": "Ask Nicely",
                     "Mission": {
-                        "Room to Visit": "Bubble Museum",
-                        "NPC to Meet": "Innocent Guard"
+                        "Target Name": "Innocent Guard",
+                        "Type": "Meet NPC"
                     },
                     "Rewards": {
                         "Item": "World's Oldest Bubble"
                     }
                 },
                 {
+                    "Task Name": "Enter Bubble",
+                    "Mission": {
+                         "Target Name": "Bubble Museum",
+                         "Type": "Visit Room"
+                     }
+                },
+                {
                     "Task Name": "Murder Innocent Guard",
                     "Mission: {
-                        "Room to Visit": "Bubble Museum",
-                        "NPC to Kill": "Innocent Guard",
-                        "Item to Get": "World's Oldest Bubble"
+                        "Target Name": "Innocent Guard",
+                        "Type": "Kill NPC"
                     },
                     "Prerequisites": {
-                        "Tasks": "Kill Poseidon"
+                        "Tasks": { "Kill Poseidon" }
                     },
                     "Rewards": {
-                        "XP": "20000"
+                        "XP": "20000",
+                        "Item": "World's Oldest Bubble"
                     }
                 }
             ]
