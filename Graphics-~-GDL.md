@@ -68,7 +68,10 @@ Display of skills available to user and how the author can customize is subject 
                     "Health":1,
                     "xp":2
                 ]
-            "Mode: Numerical"
+            "Mode": [
+                  "Graphical"
+                  "Numerical"
+                ]
         }
 } 
 ```
