@@ -2,11 +2,17 @@
 The Graphical Description Language (GDL) system in Chiventure allows for game developers to customize aspects of how the game is graphically. This file is seperate from the WDL (World Description Language) file, but follows a similar JSON format for ease of use.
 
 ## Format
-Each file will begin with a "Display_Dimensions" object to define the width and height of the pop-up screens that will display information. Each proceeding object must concern one of the following player characteristics: CLASS, EFFECTS, INVENTORY, MOVES, SKILLS, STATS.
+Each file will begin with a "Display_Dimensions" and "Camera_Size" object to define the width and height of the pop-up screens and camera view that will display information. Each proceeding object must concern one of the following player characteristics: CLASS, EFFECTS, INVENTORY, MOVES, SKILLS, STATS.
 
 Unspecified objects will have built-in default settings. Support currently exists only for STATS and INVENTORY customizations
 
 ## Objects
+
+### Inventory:
+Display of players current inventory (with images and names). The game supports the following customization of the inventory:
+- Row
+- Column
+- Color
 
 ### Statistics:
 The game supports the following customization for statistics:
@@ -19,12 +25,6 @@ The game supports the following customization for statistics:
     - Mode: How the statistic will be reported
         - Options include: numerical, geometrical, or graphical as specified
           by an image
-
-### Inventory:
-Display of players current inventory (with images and names). The game supports the following customization of the inventory:
-- Row
-- Column
-- Color
 
 ### Input Box (wishlist item):
 Display of text input box. The game will support the following customization of the input box (height, width, color).
