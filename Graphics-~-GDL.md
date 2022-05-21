@@ -30,17 +30,19 @@ The game supports the following customization for statistics:
 Display of text input box. The game will support the following customization of the input box (height, width, color).
 
 ### Class (wishlist item):
-Display of moves available to user and how the author can customize is subject to a future endeavor
+Display of moves available to user and how the author can customize it is subject to a future endeavor
 
 ### Effects (wishlist item):
-Display of effects available to user and how the author can customize is subject to future design and implementation. 
+Display of effects available to user and how the author can customize it is subject to future design and implementation. 
 
 ### Moves (wishlist item):
-Display of moves available to user and how the author can customize is subject to future design and implementation
+Display of moves available to user and how the author can customize it is subject to future design and implementation
 
 ### Skills (wishlist item):
-Display of skills available to user and how the author can customize is subject to future design and implementation.
+Display of skills available to user and how the author can customize it is subject to future design and implementation.
 
+### Map (wishlist item):
+Display of map to user and how the author can customize it is subject to future design and implementation.
 
 ## Sample
 ```
