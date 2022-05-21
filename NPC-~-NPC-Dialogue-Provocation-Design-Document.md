@@ -30,7 +30,17 @@ typedef struct edge {
 ```
 
 # New Functions
+void convert_hostility(npc_t *npc, node_action_t *actions)
+{
+    assert(npc != NULL);
+    assert(actions != NULL);
 
+    if (actions->action == START_BATTLE && 
+        npc->hostility_level == CONDITIONAL_FRIENDLY) {
+        npc->hostility_level = HOSTILE;
+    }
+    return;
+}
 
 # Player Provoking CONDITIONAL_FRIENDLY NPC
 
