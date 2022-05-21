@@ -130,6 +130,7 @@
     * [Design ideas in connection to other features](./Skill-Trees-~-design-ideas-in-connection-to-other-features)
     * [Summary of Skill Tree Integration 2022](./Skill-Trees-~-Summary-of-Skill-Tree-Integration-2022)
     * [The Difficulty of the Reading the World](./Skill-Trees-~-The-Difficulty-of-the-Reading-the-World)
+    * [Complex Skills Summary](./Skill-Trees-~-Complex-Skills-Summary)
   * Sound
     * [References](./Sound-~-References)
     * [Research Implementation and User Stories](./Sound-~-Research-Implementation-and-User-Stories)
