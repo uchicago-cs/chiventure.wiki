@@ -5,13 +5,13 @@ There are currently four complex skill types:
 **Combined complex skills:** These execute each of its subskills. 
 ex: deal 50 damage and incapacitate the victim for 50 seconds and throw a fireball.
 
-**Sequential complex skills: **These execute each of its subskills in order, stopping execution once a subskill fails.
+**Sequential complex skills:** These execute each of its subskills in order, stopping execution once a subskill fails.
 Ex: deal 50 damage, then incapacitate the victim for 50 seconds, then throw a fireball.
 
-**Conditional complex skills: **These check if a condition is met and, if so, executes its subskills. 
+**Conditional complex skills:** These check if a condition is met and, if so, executes its subskills. 
 Ex: If the player is an orc, then deal 30 damage to the opponent.
 
-**Random complex skills: **There are a few ways these skills can be used but this is currently being implemented, so more details will be added later; for now, one example of this skill would be a random chance complex skill which executes its subskills a certain percent of the time.
+**Random complex skills:** There are a few ways these skills can be used but this is currently being implemented, so more details will be added later; for now, one example of this skill would be a random chance complex skill which executes its subskills a certain percent of the time.
 Ex: Deals 30 damage and throws a fireball 50% of the time.
 
 There are more specific details here: https://github.com/uchicago-cs/chiventure/wiki/Skill-Trees-~-Integrating-complex-skill-(combined,-random,-sequential,-etc.)-implementation
