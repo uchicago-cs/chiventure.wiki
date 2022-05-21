@@ -2,22 +2,22 @@
 
 There are currently four complex skill types:
 
-**Combined complex skills**: These execute each of its subskills. 
+**Combined complex skills:** These execute each of its subskills. 
 ex: deal 50 damage and incapacitate the victim for 50 seconds and throw a fireball.
 
-**Sequential complex skills**: These execute each of its subskills in order, stopping execution once a subskill fails.
+**Sequential complex skills: **These execute each of its subskills in order, stopping execution once a subskill fails.
 Ex: deal 50 damage, then incapacitate the victim for 50 seconds, then throw a fireball.
 
-**Conditional complex skills**: These check if a condition is met and, if so, executes its subskills. 
+**Conditional complex skills: **These check if a condition is met and, if so, executes its subskills. 
 Ex: If the player is an orc, then deal 30 damage to the opponent.
 
-**Random complex skills**: There are a few ways these skills can be used but this is currently being implemented, so more details will be added later; for now, one example of this skill would be a random chance complex skill which executes its subskills a certain percent of the time.
+**Random complex skills: **There are a few ways these skills can be used but this is currently being implemented, so more details will be added later; for now, one example of this skill would be a random chance complex skill which executes its subskills a certain percent of the time.
 Ex: Deals 30 damage and throws a fireball 50% of the time.
 
 There are more specific details here: https://github.com/uchicago-cs/chiventure/wiki/Skill-Trees-~-Integrating-complex-skill-(combined,-random,-sequential,-etc.)-implementation
 
 **Fields in complex_skill_t**
-
+`
 typedef struct complex_skill{
    //Type of complex skill
    complex_skill_type_t type;
@@ -29,6 +29,7 @@ typedef struct complex_skill{
    int num_skills;
  
 } complex_skill_t;
+`
 
 A complex_skill_t includes:
 1) an enum indicating the type of the complex skill (Sequential, Combined, Random, or Conditional) 
@@ -39,6 +40,7 @@ A complex_skill_t includes:
 As mentioned in the beginning section, the addition of the complex_skill field to the skill_t struct allows for the usage of nesting complex skills. Looking at the implementation of complex_skills:
 
 skill_trees_common.h
+`
 typedef struct complex_skill{
    //Type of complex skill
    complex_skill_type_t type;
@@ -50,6 +52,7 @@ typedef struct complex_skill{
    int num_skills;
  
 } complex_skill_t;
+`
 
 For most circumstances, each skill within the skills struct will be a simple skill. However, due to the addition of the complex_skill_t struct, users could make one or all of the skills within the list a complex skill, allowing for the nesting of complex skills. It is not recommended to nest a large amount of complex skills, due to the complexity of storage, comprehension, and processing power of executing such a skill, but the functionality has been included. 
 
