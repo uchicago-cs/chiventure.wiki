@@ -1,5 +1,6 @@
   * [Home](./Home)
   * Action Management
+    * [Design Document](./Action-Management-~-Design-Document)
     * [End Conditions Design](./Action-Management-~-End-Conditions-Design)
     * [Inventory Item Prerequisites](./Action-Management-~-Inventory-Item-Prerequisites)
     * [Item Stacking Design](./Action-Management-~-Item-Stacking-Design)
