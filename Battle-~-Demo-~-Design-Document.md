@@ -14,8 +14,9 @@ As we would like to showcase our run_turn_component and the flexibility it offer
 
 #### berserk_potion 
 - name: "Berserk Potion"
-- description: 
-- increases a users phys_atk, mag_atk, and crit. decreases a users phys_def, mag_def.
-- sp_restore - restores a user's sp by 20.
-
-### 
+- description: "Makes the user go berserk, losing all sanity. Increases all attack stats but decreases all defense stats"
+- stat_changes: increases a users phys_atk, mag_atk, and crit. decreases a users phys_def, mag_def.
+#### sp_restore 
+- name: "SP Restore"
+- description: "Restores the user's SP."
+- stat_changes: restores a user's sp by 20.
