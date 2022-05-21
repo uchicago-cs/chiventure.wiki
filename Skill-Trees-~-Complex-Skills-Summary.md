@@ -3,7 +3,7 @@
 There are currently four complex skill types:
 
 ** Combined complex skills:** These execute each of its subskills. 
-ex: deal 50 damage and incapacitate the victim for 50 seconds and throw a fireball.
+Ex: deal 50 damage and incapacitate the victim for 50 seconds and throw a fireball.
 
 ** Sequential complex skills:** These execute each of its subskills in order, stopping execution once a subskill fails.
 Ex: deal 50 damage, then incapacitate the victim for 50 seconds, then throw a fireball.
