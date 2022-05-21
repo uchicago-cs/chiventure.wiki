@@ -87,3 +87,50 @@ This will showcase a magical attacking move that does damage and has a lower acc
 - description: "The user concentrates gathering their energy into a ball and fires it to the opponent"
 - type: MAG damaging move
 - stat_changes: none
+
+
+
+### battle_equipment_t examples
+#### zenith
+- name: "Zenith"
+- equipment type: weapon
+- description: "A sword that's so sharp and well-forged that it increases the user's physical attack"
+- stat_changes: increases user's physical attack
+- This sword is an example of a weapon that increases a user's physical attack, showing that equipment can increase at least one stat.
+
+#### lunar_wand
+- name: "Lunar Wand"
+- equipment type: weapon
+- description: "A wand that harnesses the power of the moon and increases the user's magic attack but decreases the max sp"
+- stat_changes: decreases user's max sp, increases user's magic attack
+- This wand is an example of a weapon that increases a user's magic attack, but will also decrease the user's max sp, making it a double-edged sword (or wand). This shows that equipment may cause harm to the user too.
+
+#### cape_of_wisdom
+- name: "Cape of Wisdom"
+- equipment type: armor
+- description: "A cape that is so wise it increases the physical defense, magical defense and sp of the user"
+- stat_changes: increases user's physical defense, magical defense and sp
+- This cape is an example of armor that can increase a user's magic and physical stats, as well as sp. This shows that equipment can increase many different stats.
+
+
+#### ninja_armor
+- name: "Ninja Armor"
+- equipment type: armor
+- description: "A suit of armor that belonged to a famous ninja. It increases the user's physical defense, crit, and accuracy"
+- stat_changes: increases user's physical defense, crit, and accuracy
+- This armor is an example of armor that can increase a user's physical defense, crit, and accuracy, showing that equipment can change many different types of stats.
+
+#### razor_claw
+- name: "Razor Claw"
+- equipment type: accessory
+- description: "A claw that belonged to the chief of the cat tribe, making it super sharp. Increases the user's crit stat."
+- stat_changes: increases user's crit
+- This armor is an example of an accessory that can increase a user's crit stat, showing that equipment can increase at least one stat.
+
+
+#### omni_crown
+- name: "Omni Crown"
+- equipment type: accessory
+- description: "The crown that the omnipotent king of gods once wore. Will increase all of the user's stats."
+- stat_changes: increases all of the user's stats.
+- This armor is an example of an accessory that can increase all stats of a user, showing that equipment can increase all stats.
