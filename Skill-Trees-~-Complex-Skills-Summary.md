@@ -1,4 +1,4 @@
-**Complex Skill Types**
+##Complex Skill Types
 
 There are currently four complex skill types:
 
@@ -16,7 +16,7 @@ Ex: Deals 30 damage and throws a fireball 50% of the time.
 
 There are more specific details here: https://github.com/uchicago-cs/chiventure/wiki/Skill-Trees-~-Integrating-complex-skill-(combined,-random,-sequential,-etc.)-implementation
 
-**Fields in complex_skill_t**
+##Fields in complex_skill_t
 
 ```
 typedef struct complex_skill{
@@ -37,7 +37,7 @@ A complex_skill_t includes:
 2) a list of sub-skills that are used by that complex skill
 3) an integer indicating the number of sub-skills used by the overall complex skill
 
-**Nested Complex Skills**
+##Nested Complex Skills
 As mentioned in the beginning section, the addition of the complex_skill field to the skill_t struct allows for the usage of nesting complex skills. Looking at the implementation of complex_skills:
 
 skill_trees_common.h
