@@ -61,6 +61,10 @@ Display of skills available to user and how the author can customize is subject 
             "columns": 4
             "color": Red
         }
+    "Map":
+        {
+            "Corner": "Top Left",
+        }
     "Statistics":
         {
             "Corner": "Top Right",
