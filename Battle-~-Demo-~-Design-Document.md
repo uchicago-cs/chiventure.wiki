@@ -8,15 +8,18 @@ As we would like to showcase our run_turn_component and the flexibility it offer
 ## Different examples for items, moves, and equipment
 ### battle_item_t examples
 #### smoke_bomb
+This will showcase a debuffing "attacking" item
 - name: "Smoke Bomb"
 - description: "Prevents the enemy from seeing, decreasing their defense and accuracy"
 - stat_changes: decreases a targets phys_def, mag_def, and accuracy
 
 #### berserk_potion 
+This will showcase an item that buffs a user while also debuffing them
 - name: "Berserk Potion"
 - description: "Makes the user go berserk, losing all sanity. Increases all attack stats but decreases all defense stats"
 - stat_changes: increases a users phys_atk, mag_atk, and crit. decreases a users phys_def, mag_def.
 #### sp_restore 
+This will showcase an item that effects SP cost
 - name: "SP Restore"
 - description: "Restores the user's SP."
 - stat_changes: restores a user's sp by 20.
