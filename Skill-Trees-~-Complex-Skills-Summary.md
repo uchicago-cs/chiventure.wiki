@@ -1,4 +1,4 @@
-#Complex Skill Types
+# Complex Skill Types
 
 There are currently four complex skill types:
 
@@ -16,7 +16,7 @@ Ex: Deals 30 damage and throws a fireball 50% of the time.
 
 There are more specific details here: https://github.com/uchicago-cs/chiventure/wiki/Skill-Trees-~-Integrating-complex-skill-(combined,-random,-sequential,-etc.)-implementation
 
-#Fields in complex_skill_t
+# Fields in complex_skill_t
 
 ```
 typedef struct complex_skill{
@@ -37,7 +37,7 @@ A complex_skill_t includes:
 2) a list of sub-skills that are used by that complex skill
 3) an integer indicating the number of sub-skills used by the overall complex skill
 
-#Nested Complex Skills
+# Nested Complex Skills
 As mentioned in the beginning section, the addition of the complex_skill field to the skill_t struct allows for the usage of nesting complex skills. Looking at the implementation of complex_skills:
 
 skill_trees_common.h
@@ -58,7 +58,7 @@ typedef struct complex_skill{
 
 For most circumstances, each skill within the skills struct will be a simple skill. However, due to the addition of the complex_skill_t struct, users could make one or all of the skills within the list a complex skill, allowing for the nesting of complex skills. It is not recommended to nest a large amount of complex skills, due to the complexity of storage, comprehension, and processing power of executing such a skill, but the functionality has been included. 
 
-#Explanation for new field in skill_t
+# Explanation for new field in skill_t
 As a part of the implementation of complex skills, the skill_t struct has been updated to include a new field for the complex_skill_t struct. This change does mean that all instances of skill_new() will need to be updated. However, the structure of it has purposely been made to be an easy update, by just adding a NULL parameter to the end. All simple skills will have a NULL parameter for the complex_skill field, so previous implementations won’t be changed very much. 
 
 The reason this design decision was made as opposed to just using the complex_skill_t struct as a separate kind of skill_t is for 2 reasons: 
