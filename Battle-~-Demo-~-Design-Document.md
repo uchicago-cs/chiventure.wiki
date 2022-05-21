@@ -7,5 +7,15 @@ As we would like to showcase our run_turn_component and the flexibility it offer
 
 ## Different examples for items, moves, and equipment
 ### battle_item_t examples
-* Hello
- * HELLO
+#### smoke_bomb
+- name: "Smoke Bomb"
+- description: "Prevents the enemy from seeing, decreasing their defense and accuracy"
+- stat_changes: decreases a targets phys_def, mag_def, and accuracy
+
+#### berserk_potion 
+- name: "Berserk Potion"
+- description: 
+- increases a users phys_atk, mag_atk, and crit. decreases a users phys_def, mag_def.
+- sp_restore - restores a user's sp by 20.
+
+### 
