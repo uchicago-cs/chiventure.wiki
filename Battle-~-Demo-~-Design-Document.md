@@ -26,11 +26,64 @@ This will showcase an item that effects SP cost
 
 ### battle_move_t examples
 #### life_drain
+This will showcase a move that is a stat changing move that effects both a user and an opponent
 - name: "Life Drain"
+- sp cost: 0
+- accuracy: 100
 - description: "Drains the enemy hp and adds it to the user"
+- type: stat changing move
 - stat_changes: decreases a targets hp, increases user's hp
 
 #### piercing_jab
+This will showcase a physical attacking move that does damage and changes the opponent's stats
 - name: "Piercing Jab"
-- description: "Drains the enemy hp and adds it to the user"
-- stat_changes: decreases a targets hp, increases user's hp
+- sp cost: 0
+- accuracy: 100
+- description: "The user lunges towards the enemy, piercing their flesh, decreasing their defense"
+- type: PHYS damaging move that changes opponent's stats
+- stat_changes: decrease a targets phys_def
+
+#### flame_charge
+This will showcase a physical attacking move that does damage and changes the user's stats
+- name: "Flame Charge"
+- sp cost: 0
+- accuracy: 100
+- description: "The user surrounds themselves in flames and tackles the opponent, raising their speed"
+- type: PHYS damaging move that changes user stats
+- stat_changes: increase user speed
+
+#### swords_dance
+This will showcase a move that solely increases a user's stats
+- name: "Swords Dance"
+- sp cost: 0
+- accuracy: 100
+- description: "The user dances with swords, raising their attack"
+- type: stat changing move
+- stat_changes: increase user phys_atk
+
+#### power_up_punch
+This will showcase a physical attacking move that does damage and changes the user's phys_atk
+- name: "Power Up Punch"
+- sp cost: 0
+- accuracy: 100
+- description: "The user powers up their fist and punches the opponent, raising their physical attack"
+- type: PHYS damaging move that changes user stats
+- stat_changes: increase user attack
+
+#### shadow_ball
+This will showcase a magical attacking move that does damage and decrease the opponents mag_def
+- name: "Shadow Ball"
+- sp cost: 10
+- accuracy: 100
+- description: "The user gathers dark shadow energy into a ball and sends it to the opponent, decreasing their magical defense"
+- type: MAG damaging move that changes opponent's stats
+- stat_changes: decreases users mag_def
+
+#### focus_blast
+This will showcase a magical attacking move that does damage and has a lower accuracy rate
+- name: "Focus Blast"
+- sp cost: 10
+- accuracy: 70
+- description: "The user concentrates gathering their energy into a ball and fires it to the opponent"
+- type: MAG damaging move
+- stat_changes: none
