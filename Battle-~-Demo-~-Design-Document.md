@@ -23,3 +23,14 @@ This will showcase an item that effects SP cost
 - name: "SP Restore"
 - description: "Restores the user's SP."
 - stat_changes: restores a user's sp by 20.
+
+### battle_move_t examples
+#### life_drain
+- name: "Life Drain"
+- description: "Drains the enemy hp and adds it to the user"
+- stat_changes: decreases a targets hp, increases user's hp
+
+#### piercing_jab
+- name: "Piercing Jab"
+- description: "Drains the enemy hp and adds it to the user"
+- stat_changes: decreases a targets hp, increases user's hp
