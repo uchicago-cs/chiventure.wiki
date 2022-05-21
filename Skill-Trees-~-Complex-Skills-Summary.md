@@ -40,8 +40,6 @@ A complex_skill_t includes:
 # Nested Complex Skills
 As mentioned in the beginning section, the addition of the complex_skill field to the skill_t struct allows for the usage of nesting complex skills. Looking at the implementation of complex_skills:
 
-skill_trees_common.h
-
 ```
 typedef struct complex_skill{
    //Type of complex skill
