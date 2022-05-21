@@ -1,6 +1,6 @@
   * [Home](./Home)
   * Action Management
-    * [Design Document](./Action-Management-~-Design-Document)
+    * [Action Types](./Action-Management-~-Action-Types)
     * [Do Action Functions](./Action-Management-~-Do-Action-Functions)
     * [End Conditions Design](./Action-Management-~-End-Conditions-Design)
     * [Inventory Item Prerequisites](./Action-Management-~-Inventory-Item-Prerequisites)
