@@ -5,5 +5,5 @@ The goal of this demo is to highlight the different components of battles we hav
 
 
 
-## Different examples for items, moves, and equipment.
+## Different examples for items, moves, and equipment
 ### battle_item_t examples
