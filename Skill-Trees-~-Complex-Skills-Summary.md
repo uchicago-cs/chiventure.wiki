@@ -18,6 +18,7 @@ There are more specific details here: https://github.com/uchicago-cs/chiventure/
 
 **Fields in complex_skill_t**
 
+```
 typedef struct complex_skill{
    //Type of complex skill
    complex_skill_type_t type;
@@ -29,7 +30,7 @@ typedef struct complex_skill{
    int num_skills;
  
 } complex_skill_t;
-
+```
 
 A complex_skill_t includes:
 1) an enum indicating the type of the complex skill (Sequential, Combined, Random, or Conditional) 
@@ -41,6 +42,7 @@ As mentioned in the beginning section, the addition of the complex_skill field t
 
 skill_trees_common.h
 
+```
 typedef struct complex_skill{
    //Type of complex skill
    complex_skill_type_t type;
@@ -52,7 +54,7 @@ typedef struct complex_skill{
    int num_skills;
  
 } complex_skill_t;
-
+```
 
 For most circumstances, each skill within the skills struct will be a simple skill. However, due to the addition of the complex_skill_t struct, users could make one or all of the skills within the list a complex skill, allowing for the nesting of complex skills. It is not recommended to nest a large amount of complex skills, due to the complexity of storage, comprehension, and processing power of executing such a skill, but the functionality has been included. 
 
