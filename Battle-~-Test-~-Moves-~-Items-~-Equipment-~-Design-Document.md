@@ -1,0 +1,1 @@
+# Battle Testing Moves, Items, and Equipment Design Document
