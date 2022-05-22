@@ -71,8 +71,8 @@ Display of map to user and how the author can customize it is subject to future 
         {
             "Corner": "Top Right",
             "Names": [
-                    "Health":1,
-                    "xp":2
+                    "Health": 1,
+                    "xp": 2
                 ]
             "Mode": [
                   "Graphical"
