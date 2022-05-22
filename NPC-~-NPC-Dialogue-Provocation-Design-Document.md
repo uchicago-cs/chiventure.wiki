@@ -9,6 +9,7 @@ typedef enum {
     NEUTRAL;
 } tone_t;
 ```
+Note: we added tone_t to the node struct so that NPC dialogue options can be coded by tone as well, facilitating the 2nd case of the two listed below (NPC provokes player)
 ```C
 typedef struct node {
     tone_t tone;
@@ -45,6 +46,8 @@ void convert_hostility(npc_t *npc, node_action_t *actions)
 ```
 
 # Player Provoking CONDITIONAL_FRIENDLY NPC
+In this case, a FRIENDLY NPC is provoked through NEGATIVE-tone player dialogue and turned HOSTILE. A HOSTILE NPC will immediately initiate a battle.
 
 
 # HOSTILE NPC Provoking Player
+In this case, the NPC will say a NEGATIVE-tone dialogue, which will trigger the player to automatically battling.
