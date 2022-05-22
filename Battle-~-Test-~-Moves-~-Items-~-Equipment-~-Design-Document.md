@@ -70,12 +70,27 @@ Need to test a damaging and stat_changing move is executed properly.
 Need to test accuracy and how it is calculated.
 
 ## test_battle_flow_structs.c
+None
 
 ## test_battle_logic.c
 
+### consume_battle_item
+Need to ensure that new stat changes calculated correctly.
+
+### use_battle_item
+Need to ensure that new stat changes calculated correctly.
+
+### apply_stat_changes
+Need to ensure that new stat changes calculated correctly.
+
+### stat_changes_add_item_node
+Need to ensure that new stat changes calculated correctly.
+
 ## test_battle_move_maker.c
+None
 
 ## test_battle_moves.c
+
 
 ## test_battle_print.c
 
