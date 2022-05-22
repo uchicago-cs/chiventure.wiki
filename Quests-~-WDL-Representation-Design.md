@@ -21,13 +21,13 @@ The outline of our overall WDL representation is as follows:
                 * Health <health>
                 * Level <level>
                 * List of IDs
-        * Reward
-            * XP <xp>
-            * Item (ID of Item in question)
-        * Prerequisites
-            * Health <health>
-            * Level <level>
-            * List of IDs
+    * Reward
+        * XP <xp>
+        * Item (ID of Item in question)
+    * Prerequisites
+        * Health <health>
+        * Level <level>
+        * List of IDs
 
 ## Explanation
 As depicted in the outline above, each quest will have the following:
