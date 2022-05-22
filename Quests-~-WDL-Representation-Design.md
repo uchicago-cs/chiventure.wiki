@@ -42,13 +42,13 @@ As depicted in the outline above, each quest will have the following:
 * Any prerequisites for the quest
     * Including health, level, and prerequisite tasks or quests
 
-## Example
+## Example (DEFINITELY READ THIS!!)
 <details>
 <summary>Game where the goal is to get the World's Oldest Bubble</summary>
 
 ```
 {
-    "Quests": [
+    "QUESTS": [
         {
             "Quest Name": "Acquire Trident",
             "Rewards": {
