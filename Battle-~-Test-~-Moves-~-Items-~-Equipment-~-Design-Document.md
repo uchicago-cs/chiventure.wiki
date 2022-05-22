@@ -1,1 +1,2 @@
 # Battle Testing Moves, Items, and Equipment Design Document
+There have been a lot file changes and ways that battles have changed. We need to implement a couple more tests to allow for all of our code base to be tested. 
