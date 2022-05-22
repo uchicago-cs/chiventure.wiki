@@ -9,7 +9,9 @@ typedef enum {
     NEUTRAL;
 } tone_t;
 ```
-Note: we added tone_t to the node struct so that NPC dialogue options can be coded by tone as well, facilitating the 2nd case of the two listed below (NPC provokes player)
+Note: we added `tone_t` to the `node` struct so that NPC dialogue options can be coded by tone as well, facilitating the 2nd case of the two listed below (NPC provokes player).
+
+`HOSTILE` nodes will always have the `START_BATTLE` action within their `actions` struct.
 ```C
 typedef struct node {
     tone_t tone;
@@ -46,8 +48,12 @@ void convert_hostility(npc_t *npc, node_action_t *actions)
 ```
 
 # Player Provoking CONDITIONAL_FRIENDLY NPC
-In this case, a FRIENDLY NPC is provoked through NEGATIVE-tone player dialogue and turned HOSTILE. A HOSTILE NPC will immediately initiate a battle.
+In this case, a `FRIENDLY` NPC is provoked through `NEGATIVE`-tone player dialogue and turned `HOSTILE`. A `HOSTILE` NPC will immediately initiate a battle.
+
+When the player selects a `NEGATIVE` dialogue option (represented through the `edge` struct), `convert_hostility` will be called, which will update the NPC's `hostility_level` to `HOSTILE`. The `convo_t` will progress to the corresponding NPC `node,` now coded with a `HOSTILE` tone. `convert_hostility` will take the associated `node_action_t actions` from that `node` and check to ensure that `START_BATTLE` is present.
+
+Then a battle will be initiated with (start battle function).
 
 
 # HOSTILE NPC Provoking Player
-In this case, the NPC will say a NEGATIVE-tone dialogue, which will trigger the player to automatically battling.
+In this case, the NPC will say a `NEGATIVE`-tone dialogue, which will trigger the player to automatically joining a battle.
