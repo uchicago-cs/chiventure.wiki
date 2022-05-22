@@ -111,8 +111,8 @@ As depicted in the outline above, each quest will have the following:
                         "Type": "Collect Item"
                     },
                     "Prerequisites" {
-                        "Level": "15"
-                        "Tasks": { "Fruitless Murder" }
+                        "Level": "15",
+                        "Tasks": [ "Fruitless Murder" ]
                     }
                 },
                 {
@@ -173,7 +173,7 @@ As depicted in the outline above, each quest will have the following:
                         "Type": "Kill NPC"
                     },
                     "Prerequisites": {
-                        "Tasks": { "Kill Poseidon" }
+                        "Tasks": [ "Kill Poseidon" ]
                     },
                     "Rewards": {
                         "XP": "20000",
