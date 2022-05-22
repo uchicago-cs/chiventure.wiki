@@ -50,7 +50,7 @@ Takes the given attribute modifying effect and executes it. Parameters: item_sta
 `int execute_item_stat_effect(item_stat_effect_t* item_stat_effect, chiventure_ctx_t* ctx);`
 
 
-Overall this implementation is very similar to that of the player statistic effect. The most difficult part of this code will be the define_item_stat_effect as it is not clear that the items we will be modifying will be that of strictly from the players inventory file in the ctx ->game->curr_player->inventory;
+Overall this implementation is very similar to that of the player statistic effect. The most difficult part of this code will be the define_item_stat_effect as the statistics hash table for an item is not very clear.
 
 
 ## Testing
