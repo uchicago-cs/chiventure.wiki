@@ -32,6 +32,32 @@ typedef struct edge {
 } edge_t;
 ```
 
+typedef struct npc {
+    /* hh is used for hashtable, as provided in uthash.h */
+    /* Second hash handle is for storing npcs in specific rooms */
+    UT_hash_handle hh, hh_room;
+    /* NPC identifier */
+    char *npc_id;
+    /* short description of the NPC, <51 chars */
+    char *short_desc;
+    /* long description of the NPC, <301 chars */
+    char *long_desc;
+    /* pointer to an existing convo struct */
+    convo_t *dialogue;
+    /* pointer to inventory hashtable */
+    item_hash_t *inventory;
+    /* pointer to an existing class struct */
+    class_t *class;
+    /* pointer to an existing npc_move struct */
+    npc_mov_t *movement;
+    /* enum indicating hostility level of the npc */
+    hostility_t hostility_level;
+    /* either NULL or a pointer to an existing npc_battle struct */
+    npc_battle_t *npc_battle;
+    /* NPC's tone affecting battle initiation and dialogue */
+    tone_t *tone;
+} npc_t;
+
 # New Functions
 ```C
 void convert_hostility(npc_t *npc, node_action_t *actions)
