@@ -52,7 +52,7 @@ As depicted in the outline above, each quest will have the following:
         {
             "Quest Name": "Acquire Trident",
             "Rewards": {
-                "XP": "100"
+                "XP": 100
             },
             "Task Tree": [
                 {
@@ -90,8 +90,8 @@ As depicted in the outline above, each quest will have the following:
                         "Type": "Battle NPC"
                     },
                     "Prerequisites" {
-                        "Health": "50",
-                        "Level": "7"
+                        "Health": 50,
+                        "Level": 7
                     },
                     "Rewards" {
                         "Item": ["Trident"]
@@ -111,7 +111,7 @@ As depicted in the outline above, each quest will have the following:
                         "Type": "Collect Item"
                     },
                     "Prerequisites" {
-                        "Level": "15",
+                        "Level": 15,
                         "Tasks": [ "Fruitless Murder" ]
                     }
                 },
@@ -134,7 +134,7 @@ As depicted in the outline above, each quest will have the following:
         {
             "Quest Name": "Steal World's Oldest Bubble",
             "Rewards": {
-                "XP": "1000",
+                "XP": 1000,
                 "Item": "Bubble Blower"
             }
             "Prerequisites" {
@@ -176,7 +176,7 @@ As depicted in the outline above, each quest will have the following:
                         "Tasks": [ "Kill Poseidon" ]
                     },
                     "Rewards": {
-                        "XP": "20000",
+                        "XP": 20000,
                         "Item": "World's Oldest Bubble"
                     }
                 }
