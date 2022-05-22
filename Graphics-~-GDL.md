@@ -54,13 +54,13 @@ Display of map to user and how the author can customize it is subject to future 
         }
     "Camera":
         {
-            "width": 400
+            "width": 400,
             "height": 250
         }
     "Inventory":
         {
             "rows": 3,
-            "columns": 4
+            "columns": 4,
             "color": Red
         }
     "Map":
