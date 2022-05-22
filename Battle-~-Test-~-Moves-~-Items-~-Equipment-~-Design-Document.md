@@ -90,9 +90,40 @@ Need to ensure that new stat changes calculated correctly.
 None
 
 ## test_battle_moves.c
-
+All tests need to be updated to accommodate new fields
 
 ## test_battle_print.c
+### print_battle_damage
+Needs to test the printing of the damage.
+
+### print_stat_changes
+Needs to test the printing of stat changes.
+
+### print_stat_changes_move_user
+Needs to test the printing of stat changes of applied to a user.
+
+### print_stat_changes_move_target
+Needs to test the printing of stat changes of applied to a target.
+
+### print_stat_changes_move_both
+Needs to test the printing of stat changes of applied to both combatants.
+
+### print_battle_item
+Needs to test print the use of items
+
+### print_battle_item_details
+The is a new function and how it prints needs to be tested.
 
 ## test_battle_state.c
+### combatant_new
+This test needs to test for equipment
+
+### combatant_init
+This test needs to test for equipment
+
+### stat_changes_init
+Needs to be updated for new fields
+
+### stat_changes_undo
+Needs to be updated for new fields
 
