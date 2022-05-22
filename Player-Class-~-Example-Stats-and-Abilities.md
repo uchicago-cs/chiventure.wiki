@@ -168,10 +168,10 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > * Base damage: 3 Physical
 >
 > **Lightning Arc:** Casts an arc of lightning.
-> * Base damage: 12 Physical
+> * Base damage: 17 Physical
 >
 > **Dragon's Tooth:** Delivers an explosive tooth of a dragon.
-> * Base damage: 25 Physical
+> * Base damage: 20 Physical
 
 
 ### KNIGHT
@@ -185,13 +185,13 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 #### Combat abilities:
 
 > **Holy strike:** Delivers a strike with the weight of God
-> * Base damage: 3 Physical
+> * Base damage: 5 Physical
 >
 > **Shield Strike:** Strikes enemy with shield.
-> * Base damage: 12 Physical
+> * Base damage: 10 Physical
 >
 > **Shackle strike:** Strikes enemy with shackle.
-> * Base damage: 25 Physical
+> * Base damage: 15 Physical
 
 ### SORCEROR
 
