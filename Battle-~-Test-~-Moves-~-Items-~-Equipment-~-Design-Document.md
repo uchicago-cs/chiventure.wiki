@@ -1,5 +1,5 @@
 # Battle Testing Moves, Items, and Equipment Design Document
-There have been a lot file changes and ways that battles have changed. We need to implement a couple more tests to allow for all of our code base to be tested. 
+There have been a lot file changes and ways that battles have changed. We need to implement a couple more tests to allow for all of our code base to be tested. Below we have listed all the testing files and the functions that need to be added/changed to make testing more complete.
 
 ## test_battle_ai.c
 
