@@ -25,15 +25,33 @@ The NPC will have the following items:
 - actions:
 
 * Golden Sword
-- short_desc: ""
-- long_desc: ""
-- in: ""
+- short_desc: "A golden sword."
+- long_desc: "Unused and shining. Looks very sharp"
+- in: "Merchant's Shop"
 - actions: ""
 
 * Copper
+- short_desc: "A copper ingot."
+- long_desc: "Useful for crafting things."
+- in: "Merchant's Shop"
+- actions: ""
 
 * Iron Pickaxe
+- short_desc: "An iron pickaxe."
+- long_desc: "A little worn. Might not last long."
+- in: "Merchant's Shop"
+- actions: ""
+
 * Iron Helmet
+- short_desc: "An iron helmet."
+- long_desc: "Seems durable. Would protect you in a fight."
+- in: "Merchant's Shop"
+- actions: ""
+
 * Merchant's Necklace
+- short_desc: "The merchant's necklace."
+- long_desc: "Kept within a box on his desk. He would get very angry if you took it."
+- in: "Merchant's Shop"
+- actions: ""
 
 # Battle Integration
