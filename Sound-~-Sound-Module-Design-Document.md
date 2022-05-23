@@ -159,3 +159,40 @@ struct my_struct *find_sound(int sound_id) {
     return s;
 }
 ```
+
+## Major Drawbacks
+The primary issue with playing sound was our struggle with the CS linux servers and trying to write code through the SSH connection. Multiple members were able to play sounds on our local devices but we were unable to replicate the result on our local machines to the CS server through SSH. Therefore, prior to writing any audio program, we recommend that your terminal can locate audio devices. On the Linux terminal, you can run
+```
+arecord -l
+```
+
+Similar commands for mac/Windows users are
+```
+system_profiler SPAudioDataType -xm
+```
+```
+Get-CimInstance win32_sounddevice | fl *
+```
+This command will list all audio devices and sound cards installed in your computer. The primary error message we got when running this command on the CS Linux Servers was:
+
+```
+arecord: device_list:274: no soundcards found...
+```
+
+The output should look something like this:
+
+```
+$ arecord -l
+**** List of CAPTURE Hardware Devices ****
+card 0: I82801AAICH [Intel 82801AA-ICH], device 0: Intel ICH [Intel 82801AA-ICH]
+Subdevices: 1/1
+Subdevice #0: subdevice #0
+card 0: I82801AAICH [Intel 82801AA-ICH], device 1: Intel ICH - MIC ADC [Intel 82801AA-ICH - MIC ADC]
+Subdevices: 1/1
+Subdevice #0: subdevice #0
+```
+
+The error message from the CS Linux servers resulted from SSH being unable to access our local audio hardware.devices. A simple test to see if your audio works in SSH is to play a YouTube video. If sound cannot play, SSH most likely isn't using your computer's audio devices. The primary workaround was to install Virtuall Box and install a Linux image/CS Linux image and work through the Virtual Box. 
+
+More information can be found in the references [page](https://github.com/uchicago-cs/chiventure/wiki/Sound-~-References)
+
