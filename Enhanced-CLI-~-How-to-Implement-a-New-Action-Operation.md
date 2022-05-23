@@ -23,3 +23,5 @@ char *operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx);
 ```
 This is the formatting all operation functions must fall under, where `tokens` is an array of strings outputted from parsing the command line input, and `ctx` is the chiventure context struct which holds basically all other relevant information about the game.
 
+#### Note about tokens:
+As of now (5/23/2022) the list of tokens will contain just the action word in the first slot, then 
