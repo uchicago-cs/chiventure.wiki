@@ -54,4 +54,6 @@ The NPC will have the following items:
 - in: "Merchant's Shop"
 - actions: ""
 
+Since the `TRADE` action likely will not be implemented 
+
 # Battle Integration
