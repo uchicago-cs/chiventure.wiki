@@ -44,6 +44,7 @@
     * [User Stories](./Enhanced-CLI-~-User-Stories)
     * [Parsing Specification Doc](./Enhanced-CLI-~-Parsing-Specification-Doc)
     * [High-Level Code Overview](./Enhanced-CLI-~-High-Level-Code-Overview)
+    * [How to Implement a New Action Operation](./Enhanced-CLI-~-How-to-Implement-a-New-Action-Operation)
     * [Feature request wishlist from other teams](./Enhanced-CLI-~-Feature-request-wishlist-from-other-teams)
   * Game-State
     * [How to implement a new CLI mode](./Game-State-~-How-to-implement-a-new-CLI-mode)
