@@ -1,5 +1,5 @@
 ### This page concerns the process of adding a new action to Chiventure from beginning to end. 
-Note: there are already groups of actions that are grouped into 4 kinds (5/23/2022)
+Note: there are already groups of actions that are grouped into 4 kinds (5/23/2022). If you have a command that matches these types of input, there is a distinct workflow.
 These are:
 1) `ACTION <item>`
   * Such as `take chair`
@@ -8,7 +8,18 @@ These are:
 3) `ACTION <item> <item>`
   * Such as `put orb on chair`
 4) `ACTION <self>`
-  * Such as `view stats`
+  * These are actions that involve some attribute about the player, like quests, stats, class, etc...
+    * Such as `view stats`
+  
 
-##Implementing a Completely New and Independent Action
-This would be for implementing a unique action 
+## Implementing a Completely New and Independent Action
+This would be for implementing a unique action that does not follow the formatting of any of the 4 types of actions.
+Previous examples include `view`, `quit`, and `credits`.
+
+### First, define an operation
+In the `operations.h` file, you will find many commands with the following type ascription:
+```c
+char *operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx);
+```
+This is the formatting all operation functions must fall under, where `tokens` is an array of strings outputted from parsing the command line input, and `ctx` is the chiventure context struct which holds basically all other relevant information about the game.
+
