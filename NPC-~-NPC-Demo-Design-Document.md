@@ -30,12 +30,6 @@ The NPC will have the following items:
 - in: "Merchant's Shop"
 - actions: ""
 
-* Copper
-- short_desc: "A copper ingot."
-- long_desc: "Useful for crafting things."
-- in: "Merchant's Shop"
-- actions: ""
-
 * Iron Pickaxe
 - short_desc: "An iron pickaxe."
 - long_desc: "A little worn. Might not last long."
@@ -54,6 +48,14 @@ The NPC will have the following items:
 - in: "Merchant's Shop"
 - actions: ""
 
-Since the `TRADE` action likely will not be implemented 
+Since the `TRADE` action likely will not be implemented, let's say NPC is willing to give anything in exchange for Player's "Rare Bow" item.
+
+* Rare Bow
+- short_desc: "A rare bow."
+- long_desc: "A rare bow you found while exploring."
+- in: "Merchant's Shop"
+- actions: ""
+
+The player will give the bow and the NPC will allow the player to select an item they want. Selecting any normal item will maintain the NPC as FRIENDLY. But trying to take the Merchant's Necklace will aggravate the NPC and initiate a battle.
 
 # Battle Integration
