@@ -8,9 +8,14 @@ SDL library is a cross-platform development library designed to provide low leve
 
 # Main Sound Structure  
 
-Questions: 
-Hash table for the sound_t* structs (takes time & space) vs for only a path_to_file and then we load it after 
-- can hash tables come with the sound_t* structs without users having to load it each time when using our library? 
+## General (if you're from another team, look here!)
+
+* a simple SDL Audio library that will be used to load/play sound file
+* for the sound to play, your team needs to have your sound in an 'mp3' format if it is music, and/or a 'wav' format if it is a sound effect
+* declare a sound_t variable
+* make sure to put the name and type of file in this variable (SOUND or BACKGROUND_EFFECT)
+* if you are in a situation with lots of sounds needed, we recommend creating a folder inside your 'src' folder that specifically hoards the files
+* load the sound in this way, and it should run smoothly (see major drawbacks for error handling as well)
 
 ```C
  typedef struct{
