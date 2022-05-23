@@ -15,6 +15,25 @@ The scenario we've currently drawn out roughly looks like this:
 
 
 # Dialogue
+The main things we want to showcase through dialogue would be the NPC provocation implementation via the `tone_t` struct as well as dialogue-initiated actions like `GIVE_ITEM` and `TAKE_ITEM`. We will create a merchant NPC with a multitude of items
 
+The NPC will have the following items:
+* Health Potion
+- short_desc: "A simple potion"
+- long_desc: "A simple potion that restores 10 HP"
+- in: "Merchant's Shop"
+- actions:
+
+* Golden Sword
+- short_desc: ""
+- long_desc: ""
+- in: ""
+- actions: ""
+
+* Copper
+
+* Iron Pickaxe
+* Iron Helmet
+* Merchant's Necklace
 
 # Battle Integration
