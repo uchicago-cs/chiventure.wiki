@@ -31,7 +31,7 @@ typedef struct edge {
     condition_t *conditions;
 } edge_t;
 ```
-
+```C
 typedef struct npc {
     /* hh is used for hashtable, as provided in uthash.h */
     /* Second hash handle is for storing npcs in specific rooms */
@@ -57,7 +57,7 @@ typedef struct npc {
     /* NPC's tone affecting battle initiation and dialogue */
     tone_t *tone;
 } npc_t;
-
+```
 # New Functions
 ```C
 void convert_hostility(npc_t *npc, node_action_t *actions)
