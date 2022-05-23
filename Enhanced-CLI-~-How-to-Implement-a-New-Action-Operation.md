@@ -27,3 +27,8 @@ This is the formatting all operation functions must fall under, where `tokens` i
 As of now (5/23/2022) the list of tokens will contain just the action word in the first slot, then 
 
 ### Update the Command Hash Table
+```c
+for (int i = 0 ; i<len; i++) {
+printf("stuff");
+}
+```
