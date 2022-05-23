@@ -25,3 +25,5 @@ This is the formatting all operation functions must fall under, where `tokens` i
 
 #### Note about tokens:
 As of now (5/23/2022) the list of tokens will contain just the action word in the first slot, then 
+
+### Update the Command Hash Table
