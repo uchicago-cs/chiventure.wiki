@@ -57,7 +57,15 @@ At this point, chiventure probably will not recognize your input and run your ne
 
 To fix this, you have to add the function and the associated action command verb (e.g. fight, talk, help, look) to a hash table of commands. This hash table is created upon the start of a game as a lookup_t struct (defined in cmd.h), and is initialized with all possible action commands and operations. 
 
-To include an operation which does not fit into one of the four action kinds (re: above), you must call the `add_entry` function directly in the `lookup_t_init` function. It should follow this format:
+To do so, you must call the `add_entry` function directly in the `lookup_t_init` function. It should follow this format:
 ```c
 add_entry("LOOK",look_operation, NULL, t);
 ```
+The first argument is the action you want in all caps. 
+The second argument is the name of the operation you want to call with this action. This operation should follow the general operation function type as defined above.
+The third argument is NULL, since this operation is not one of the four action kinds (re: above).
+The fourth argument is t, which is the name of the hash table that your operation and command will be stored in. It is the parameter of `lookup_t_init`.
+
+Now that your action is recognized by chiventure, you should add it to be a possible suggestion to the user. In the `operations.c` file, there is a array for strings called `actions_for_sug` and a global variable called `NUM_ACTIONS`. Add your new action in all caps to the end of the array, and increment the `NUM_ACTIONS` variable by 1.
+
+Congrats! At this point, after recompiling, your input should be recognized and run your operation. 
