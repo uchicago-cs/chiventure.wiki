@@ -27,8 +27,11 @@ This is the formatting all operation functions must fall under, where `tokens` i
 As of now (5/23/2022) the list of tokens will contain just the action word in the first slot, then 
 
 ### Update the Command Hash Table
-At this point, chiventure probably will not recognize your input and run your new operation because it won't recognize your action token. To fix this, you have to add the function and the associated action command verb (e.g. fight, talk, help, look) to a hash table of commands. This hash table is created upon the start of a game as a lookup_t struct (defined in cmd.h), and is initialized with all possible action commands and operations. To include an operation which does not fit into one of the four action kinds (re: above), you must call the `add_entry` function directly in the `lookup_t_init` function.
-It should follow the 
+At this point, chiventure probably will not recognize your input and run your new operation because it won't recognize your action token. 
+
+To fix this, you have to add the function and the associated action command verb (e.g. fight, talk, help, look) to a hash table of commands. This hash table is created upon the start of a game as a lookup_t struct (defined in cmd.h), and is initialized with all possible action commands and operations. 
+
+To include an operation which does not fit into one of the four action kinds (re: above), you must call the `add_entry` function directly in the `lookup_t_init` function. It should follow this format:
 ```c
 add_entry("LOOK",look_operation, NULL, t);
 ```
