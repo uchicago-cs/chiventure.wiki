@@ -13,5 +13,6 @@ Here is a foundational tree of some of the battle_items, and the stat changes mu
 > |  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
 > |----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
 > |   20     |    15     |     20      |      25      |       10      |     10      |      5         |    5     |
-> Else If Player Class is **Wizard**
+> 
+> Else If Player Class is **Wizard**:
 >
