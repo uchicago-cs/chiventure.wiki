@@ -40,6 +40,8 @@
     * [User Stories](./DSL-~-User-Stories)
     * [Creating LARK](./DSL-~-LARK-Documentation)
   * [Feature Wishlist](./Feature-Wishlist)
+  * CLI
+    * [Information for Future Teams](./CLI-~-Future-Documentation)
   * Enhanced CLI
     * [User Stories](./Enhanced-CLI-~-User-Stories)
     * [Parsing Specification Doc](./Enhanced-CLI-~-Parsing-Specification-Doc)
