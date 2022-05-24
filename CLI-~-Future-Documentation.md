@@ -1,0 +1,1 @@
+For future CLI teams, the Spring 2022 CLI team would like to provide documentation on the current state of the CLI codebase, our motivation behind potentially using Bison, and changes we've made in the existing parsing module.
