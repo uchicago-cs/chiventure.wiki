@@ -26,6 +26,41 @@ This is the formatting all operation functions must fall under, where `tokens` i
 #### Note about tokens:
 As of now (5/23/2022) the list of tokens will contain just the action word in the first slot, then 
 
+In the `operations.h` file, you will find many commands with the following type ascription:
+```c
+char *operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx);
+```
+This is the formatting all operation functions must fall under, where `tokens` is an array of strings outputted from parsing the command line input, and `ctx` is the chiventure context struct which holds basically all other relevant information about the game.
+
+#### How to design an operation function
+Once you've decided to implement a new action type that is NOT any of the existing types, you need to actually write your function!
+Usually as CLI we are validating the input to make sure it has the correct parameters, such that we can feed those parameters into someone else's function.
+Generally, it will have the following control flow: (in pseudocode)
+```c
+char *operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx)
+{
+  if (game is null) 
+    return status message
+
+  if (missing game element, like curr_room == NULL)
+     return status message
+
+  if (too few or too many arguments
+    return status message
+
+  else
+    //often there will be a string which we pass by reference into another groups function, 
+    char *return_string;
+    run someone else's function
+
+}
+
+```
+
+
+#### Note about tokens:
+As of now (5/23/2022) the list of tokens will contain just the action word in the first slot, then 
+
 ### Update the Command Hash Table
 At this point, chiventure probably will not recognize your input and run your new operation because it won't recognize your action token. 
 
