@@ -50,7 +50,7 @@ Display of map to user and how the author can customize it is subject to future 
     "Display_Dimensions":
         {
             "width": 800,
-            "height": 500,
+            "height": 500
         }
     "Camera":
         {
