@@ -212,3 +212,53 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 >
 > **Gates of Rashomon:** Drops big gates.
 > * Base damage: 23 Physical
+
+### ALCHEMIST
+
+#### STATS:
+
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |     20    |     5       |      5       |       10      |     20      |      25        |    35    |
+
+
+### CHEF
+
+#### STATS:
+
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |     20    |     5       |      25      |       5       |      5      |      5         |     5    |
+
+
+### FISHERMAN
+
+#### STATS:
+
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |     15    |     5       |      5       |       5       |      5      |      5         |     5    |
+
+### SHOPKEEPER
+
+#### STATS:
+
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |     10    |     5       |      5       |       5       |      5      |      5         |     5    |
+
+### LORD
+
+#### STATS:
+
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |     10    |     5       |      5       |       5       |     10      |      10        |     5    |
+
+### HEALER
+
+#### STATS:
+
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   10     |     5     |     10      |      5       |       5       |     10      |      5         |    10    |
