@@ -1,15 +1,7 @@
-Our mission_t struct allows for greater NPC features on given missions. Missions will have a list of NPCs to meet and/or kill. 
-```C
-typedef struct mission {
-    item_t *item_to_collect;
-    npc_t *npc_to_meet;
-    npc_t *npc_to_kill;
-    room_t *room_to_visit;
-} mission_t;
-```
-We want to be able to collaborate with the NPC team in order to allow quests to be obtainable from NPCs. We want to include a list of `quest_id` and `task_id` into every NPC struct in something like this:
+The NPC module should include a `quest_ctx_t` which includes the player and hash table of all the quests present in the current game. We want to be able to collaborate with the NPC team in order to allow quests to be obtainable from NPCs. We want to include a list of `quest_id` and `task_id` into every NPC struct in something like this:
 
 ```C 
+typedef struct quest_ctx quest_ctx_t; // a forward declaration
 
 typedef struct npc_quest_node {
    char *ids;
@@ -118,22 +110,34 @@ This dialogue would only occur if the player has the necessary prereqs. Otherwis
 	I’ll come back later!
 	Sorry, I’ll have to pass.
 
-We also have the function `meets_prereqs`:
+We wrote the functions `npc_can_give_quest` and `npc_can_start_quest` to trigger the dialogue:
 
 ```C
-/* 
- * Determines whether a player meets a set of prerequisites
- * 
+/* Checks to see if the player can start a quest given by the NPC
+ *
  * Parameter:
- * - prereq: a prerequisite object
- * - player: a player
- * 
+ * - qctx: a quest context struct which includes the player and a list of all quests
+ * - quest_id: a quest id given by the npc
+ *
  * Returns:
- * - true if the player meets the prerequisites, false if the player does not
+ * - true: if the player can start the quest
+ * - false: if the player cannot start the quest
  */
-bool meets_prereqs(player_t *player, prereq_t *prereq);
+bool npc_can_give_quest(quest_ctx_t *qctx, char *quest_id);
+
+/* Checks to see if the player can start a task given by the NPC
+ *
+ * Parameter:
+ * - qctx: a quest context struct which includes the player and a list of all quests
+ * - task_id: a quest id given by the npc
+ *
+ * Returns:
+ * - true: if the player can start the quest
+ * - false: if the player cannot start the quest
+ */
+bool npc_can_give_task(quest_ctx_t *qctx, char *task_id);
 ```
-The NPC function should call on `meets_prereqs` when given a quest or task. If the player does meet the prereqs, then the dialogue associated with that specific quest/task in `npc_quest_list_t` or `npc_task_list_t` will be triggered.
+The NPC function should call on these functions when given a quest or task. If the player does meet the prereqs, then the dialogue associated with that specific quest/task in `npc_quest_list_t` or `npc_task_list_t` will be triggered.
 
 ### With regards to the task tree:
 
