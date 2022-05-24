@@ -2,12 +2,12 @@
 
 ## CURRENT CLASSES
 
-### **WARRIOR**
+### **Warrior**
 
 The Warrior is an elite and battle-hardened fighter who excels in physical combat. Superior training and experience in physical combat is reflected in their high Physical Def and Physical Attack stats, and their familiarity with battle means they have high base health. This strength extends to their Speed, too, although they are often encumbered with armor. The warrior is truly invested in their physical strength and martial prowess, which leaves them unfamiliar to magic and other forms of weaponry.
 * the warrior class has the most implementation 
 
-### **MONK**
+### **Monk**
 
 While a master of martial arts, the Monk is equally dedicated to their own inner peace. They are an expert of unarmed combat, and, through their training--in accordance with their strict spirituality--have learned how to defend themselves from attackers. Mental fortitude and physical strength gives them the highest base Health, significant Physical Attack and Defense, and high Magic Defense. Nonetheless, as primarily a martial artist, and a defender before an attacker, the Monk has low Ranged and Magic Attack, and Mana.
 
@@ -61,7 +61,21 @@ Sorcerers spend their lives studying ancient magical tomes, arming themselves wi
 
 Every warlock makes a deal with a demon or fallen god, deriving his or her dark magical powers in exchange for service to an evil power. A warlock will have access to powerful magic, but may be bound by the conditions or obligations dictated in their pact and may be unable to use their magic freely. The warlock is usually mutually exclusive with the necromancer due to thematic similarity.
 
+## NPC-SPECIFIC CLASSES
 
+### **Alchemist**
 
+The Alchemist is a connoisseur of all things potions, a wise and academic who devotes his life to the craft of alchemy. Creator 
+of arcanic liquids, usable for devious and healing aspects alike, the Alchemist is a precise magician with magical utilities.
 
+### **Chef**
 
+The Chef is a master of the knife, artist of the kitchen. Speedy, aggressive, and efficient, the chef prepares the most exquisite foods from across the globe, ranging from salads to proteins to desserts. These nutritional meals offer bonuses to your current stats, making you beefier, more magical, or faster.
+
+### **Fisherman**
+
+### **Healer**
+
+### **Lord**
+
+### **Shopkeeper**
