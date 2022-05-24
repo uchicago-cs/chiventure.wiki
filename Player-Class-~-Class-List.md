@@ -74,8 +74,15 @@ The Chef is a master of the knife, artist of the kitchen. Speedy, aggressive, an
 
 ### **Fisherman**
 
+The Fisherman is a resourceful provider who plays an important role in providing sustenance for their village.
+
 ### **Healer**
+The healer is a powerful and magical witch that has magical abilities to save anyone in the village that has been injured.
 
 ### **Lord**
 
+The Lord is a powerful master that has magical abilities to save those in the village who deserve it, or damage those who do harm.
+
 ### **Shopkeeper**
+
+The Shopkeeper is a resourceful merchant who provides many eclectic items available for trade.
