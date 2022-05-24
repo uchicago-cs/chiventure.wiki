@@ -21,6 +21,7 @@
     * [Move Changes Design Document](./Battles-~-Move-Changes-Design-Document)
     * [Unstubbing Stubs Design Document](./Battles-~-Unstubbing-Stubs-Design-Document)
     * [Battle Items and Equipment Design Document](./Items-~-Equipment-~-Design-Document)
+    * [Battle Item Stats](./Battles-~-Battle-Item-Stats)
     * [Battles Demo Design Document](./Battle-~-Demo-~-Design-Document)
     * [Battles Testing Moves, Items, and Equipment Design Document](./Battle-~-Test-~-Moves-~-Items-~-Equipment-~-Design-Document)
   * Custom Actions
