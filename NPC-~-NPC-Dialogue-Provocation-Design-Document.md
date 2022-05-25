@@ -54,8 +54,6 @@ typedef struct npc {
     hostility_t hostility_level;
     /* either NULL or a pointer to an existing npc_battle struct */
     npc_battle_t *npc_battle;
-    /* NPC's tone affecting battle initiation and dialogue */
-    tone_t *tone;
 } npc_t;
 ```
 # New Functions
