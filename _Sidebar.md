@@ -95,7 +95,7 @@
     * [World Generation Algorithm Plan](./Open-World-~-World-Generation-Algorithm-Plan)
   * Player Class
     * [Class List](./Player-Class-~-Class-List)
-    * [Class Demo Documentation] (./Player-Class-~-Class-Demo-Documentation)
+    * [Class Demo Documentation](./Player-Class-~-Class-Demo-Documentation)
     * [Dependencies](./Player-Class-~-Dependencies)
     * [Design](./Player-Class-~-Design)
     * [Example Stats and Abilities](./Player-Class-~-Example-Stats-and-Abilities)
