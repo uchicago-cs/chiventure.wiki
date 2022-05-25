@@ -14,7 +14,7 @@ Multiclassing is a rpg mechanic where a player can enter multiple classes. For e
  * The new class will have access to both classes skilltrees.
    * The trees are not deepcopied, but the skills are.
 * only two classes can be combined with one function call, but, with repeated function calls, any number of classes can be combined.
-## Multiclass Skills (currently in progress)
+## Multiclass Skills
 * multiclass skills work by checking the player's classes to unlock a skill
  * class prerequisites are now a part of skill nodes
  * these class prerequisites are checked using "check component class"
