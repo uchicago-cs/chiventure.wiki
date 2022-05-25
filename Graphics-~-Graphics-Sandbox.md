@@ -20,12 +20,22 @@ In a nutshell the Graphical Description Language is to the GUI what the WDL is t
 Future Directions:
 The GDL file currently supports very few features as of now but has a wishlist of game elements that could use author customization. The statistics feature has some progress to it, but will require completion. Moreover, there are infinitesimal ways in which the author can specify graphical elements of their game. It is up to you to imagine what they might want to include and how to facilitate that.
 
+### Input Box:
+
+
 
 ### Inventory:
 
+The inventory module currently supports a custom size (ie the author can specify the number of rows and columns they want for their inventory) as well as a color for the inventory background. One aspect of the inventory that has not yet been figured out is how authors can customize graphical displays of elements in the inventory through the GDL. This is one immediate next step. Another is how to continuously update the inventory pop-up window, so that once updates occur revolving the game state, they are directly reflected in the inventory rather than requiring the user to fire up a new window.
 
-### Scenes:
+
+### Map:
+
+
+### NPCs:
 
 
 ### Statistics: 
 
+
+### Quests:
