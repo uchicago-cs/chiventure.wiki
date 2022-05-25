@@ -55,7 +55,7 @@
     * [Design Plan](./Graphics-~-Design-Plan)
     * [Design document for integrating split screen graphics with chiventure](./Graphics-~-Design-document-for-integrating-split-screen-graphics-with-chiventure)
     * [GDL (Graphical Description Language)](./Graphics-~-GDL)
-    * [Graphics Sandbox] (./Graphics-~-GDL)
+    * [Graphics Sandbox](./Graphics-~-GDL)
     * [Design Document for NPC Graphics and Dialogue](./Graphics-~-Design-Document-for-NPC-Graphics-and-Dialogue)
     * [Feature Wishlist (Spring 2021)](./Graphics-~-Feature-Wishlist-(Spring-2021))
     * [Installing and Building raylib on a VM](./Graphics-~-Installing-and-Building-raylib-on-a-VM)
