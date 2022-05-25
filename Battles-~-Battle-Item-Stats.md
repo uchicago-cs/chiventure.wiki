@@ -7,7 +7,7 @@ There are two contingencies that we believe ought to determine the stat changes 
 2. The actually battle_item that we are consuming.
 
 ## These are the stats that can be changed:
-int speed; //the amount speed changes from a stat change
+    `int speed; //the amount speed changes from a stat change
     int max_sp; //the amount max_sp changes from a stat change
     int sp; //the amount sp changes from a stat change
     int phys_atk; //the amount phys_atk changes from a stat change
@@ -17,7 +17,7 @@ int speed; //the amount speed changes from a stat change
     int crit; //the amount crit changes from a stat change
     int accuracy; //the amount accuracy changes from a stat change
     int hp; //the amount hp changes from a stat change
-    int max_hp; //the amount max_hp changes from a stat change
+    int max_hp; //the amount max_hp changes from a stat change`
 
 Here is a foundational tree of some of the battle_items, and the stat changes multipliers we think they should apply to different combatant class types:
 
