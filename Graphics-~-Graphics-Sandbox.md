@@ -1,4 +1,4 @@
-###The future of Graphics in Chiventure:
+### The future of Graphics in Chiventure:
 
 In Spring 2022, the Graphics team decided to focus its efforts not on the existing code of the Chiventure gui, but, with inspiration from previous work and a new vision for the game, develop a foundation in the team sandbox for future years.
 
