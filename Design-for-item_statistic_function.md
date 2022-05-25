@@ -32,7 +32,7 @@ An item stat effect should take an item and a list of statistics and mods and ap
 
 ## define item_stat_effect
 
- Takes in parameters of the struct and returns: A pointer to the created item stat modifying effect.
+ Takes in parameters of the struct and returns: A pointer to the created item stat modifying effect. This is the trickiest part, as you need to find the statistics in the items stat hash table using HASH_FIND_STR. Currently items do not accomodate a statistics field. Future implementation could look into changing the statistics of a battle item instead specified in the battle struct.
 
 `item_stat_effect_t* define_item_stat_effect(item_t* item, char** stat_names, double* modifications, int* durations, int num_stats, chiventure_ctx_t* ctx);`
 
