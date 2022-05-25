@@ -6,8 +6,8 @@ There are two contingencies that we believe ought to determine the stat changes 
 1. The player class (`class_t` type inside of `combatant_t` type)
 2. The actually battle_item that we are consuming.
 
-These are the stats that can be changed:
-    int speed; //the amount speed changes from a stat change
+## These are the stats that can be changed:
+int speed; //the amount speed changes from a stat change
     int max_sp; //the amount max_sp changes from a stat change
     int sp; //the amount sp changes from a stat change
     int phys_atk; //the amount phys_atk changes from a stat change
@@ -23,9 +23,12 @@ Here is a foundational tree of some of the battle_items, and the stat changes mu
 
 ## If Battle Item is **Sword**:
 > If Player Class is **Warrior**:
-> |  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
-> |----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
-> |   20     |    15     |     20      |      25      |       10      |     10      |      5         |    5     |
-> 
+> |  speed   |   max_sp  |  sp  | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy | hp | max_hp | turns_left|
+> |----------|-----------|------|----------|---------|------------|-----------|----------|-----------|----|--------|-----------|
+> |   20     |    15     |  20  |    25    |   10    |     10     |    5      |    5     |     10    | 1  |   10   |     3     |  
+>  
 > Else If Player Class is **Wizard**:
->
+> |  speed   |   max_sp  |  sp  | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy | hp | max_hp | turns_left|
+> |----------|-----------|------|----------|---------|------------|-----------|----------|-----------|----|--------|-----------|
+> |   20     |    15     |  20  |    25    |   10    |     10     |    5      |    5     |     10    | 1  |   10   |     3     | 
+These are the stats that can be changed:
