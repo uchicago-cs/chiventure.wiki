@@ -10,3 +10,22 @@ The 2022 team identified a number of issues with the current codebase:
 
 The Graphics team has expanded the horizons of the Chiventure UI in the following ways:
 
+
+### GDL:
+
+Description:
+Please refer to the GDL wiki tab for more elaborate documentation.
+In a nutshell the Graphical Description Language is to the GUI what the WDL is to the Game-State. In other words, the GDL allows the author to specify HOW items in the world are displayed and conveyed.
+
+Future Directions:
+The GDL file currently supports very few features as of now but has a wishlist of game elements that could use author customization. The statistics feature has some progress to it, but will require completion. Moreover, there are infinitesimal ways in which the author can specify graphical elements of their game. It is up to you to imagine what they might want to include and how to facilitate that.
+
+
+### Inventory:
+
+
+### Scenes:
+
+
+### Statistics: 
+
