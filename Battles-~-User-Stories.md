@@ -31,68 +31,67 @@ moves can cause / clear status effects
     * The NPC or player dies
     * The NPC or player is “defeated”
 10. Battle Example:  
-You encountered Minion David!  
-MOVE or ITEM?
-> info enemy
+> You encountered Minion David!  
+> MOVE or ITEM?
+info enemy
 
-NAME: Minion David  
-TYPE: Water  
-HP: 25  
-ATK: 10  
-DEF: 10  
-SP ATK: 10  
-SP DEF: 10  
-SPEED: 10  
+> NAME: Minion David  
+> TYPE: Water  
+> HP: 25  
+> ATK: 10  
+> DEF: 10  
+> SP ATK: 10  
+> SP DEF: 10  
+> SPEED: 10  
 
-MOVE or ITEM?
-> move
-Choose a move:
-M1- Life Drain
-M2- Shadow Ball
-M3- Poke
+> MOVE or ITEM?
+move
+> Choose a move:
+> M1- Life Drain
+> M2- Shadow Ball
+> M3- Poke
 
-> info M2
+info M2
 
-Shadow Ball
-TYPE: magic, damaging
-COST: 20 SP
-DESCRIPTION: deals 30 magic damage to the target
+> Shadow Ball
+> TYPE: magic, damaging
+> COST: 20 SP
+> DESCRIPTION: deals 30 magic damage to the target
 
-Choose a move:
-M1- Life Drain
-M2- Shadow Ball
-M3- Poke
-> M2
+> Choose a move:
+> M1- Life Drain
+> M2- Shadow Ball
+> M3- Poke
+M2
 
-Player used Shadow Ball!  
-Minion David lost 28HP!  
+> Player used Shadow Ball!  
+> Minion David lost 28HP!  
 
-Minion David used Poke!  
-Player lost 3HP!   
+> Minion David used Poke!  
+> Player lost 3HP!   
 
-MOVE or ITEM?
-> move
-Choose a move:
-M1- Life Drain
-XX- Shadow Ball (not enough SP)
-M3- Poke
+> MOVE or ITEM?
+move
+> Choose a move:
+> M1- Life Drain
+> XX- Shadow Ball (not enough SP)
+> M3- Poke
 
-> M3
+M3
 
-Player used poke!  
-Minion David lost 1000000HP!  
+> Player used poke!  
+> Minion David lost 1000000HP!  
 
-Minion David has fallen.  
-You Win!  
+> Minion David has fallen.  
+> You Win!  
 
-(ONLY IF THE ENEMY DOESN’T DIE)  
-Minion David: “Wow, you really showed me!”
+> (ONLY IF THE ENEMY DOESN’T DIE)  
+> Minion David: “Wow, you really showed me!”
 
-You found a Potion of Healing  
-You gained 20 EXP!  
+> You found a Potion of Healing  
+> You gained 20 EXP!  
 
-LEVEL UP!  
-(Show stat changes?)  
+> LEVEL UP!
 > HP: 30 -> 31  
 > ATK: 25 -> 25  
 > DEF: 23 -> 24  
