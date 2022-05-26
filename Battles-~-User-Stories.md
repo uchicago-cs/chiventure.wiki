@@ -16,85 +16,80 @@ As a user...
 moves can cause / clear status effects
 7. I want moves to have a counter of uses so that it limits their use
 8. I want these as possible actions when I type into the terminal so that I can use:
-    - MOVES
-        * USE [MOVE] -- uses a move
-        * LIST -- lists all of my moves (cap at N moves)
-        * INFO [MOVE] -- lists information about move
-    - ITEMS
-        * USE “name of item”
-        * LIST -- lists my items
-        * INFO -- lists information about an item
-    - ENEMY
-        * STATUS -- gives any effects currently on them
-        * INFO -- lists information about the enemy (hp, attack, etc.)
+   
+   ```[key]```: selects a menu item labeled as the given key
+
+   ```INFO``` [key]: works on a menu item that is an item, move, or combatant. Also works with the arguments PLAYER or SELF which bring up 
+   information about the player
+
+   ```OVERVIEW```, ```SUMMARY```: lists all combatants in a numeric menu with their class and hp
+
+   ```RUN```, ```FLEE```: attempt to leave the battle
+
+   ```INVENTORY```,```ITEMS```: lists items in the player’s inventory
 9. I want custom death results or messages so that we know if:
     * The NPC or player dies
     * The NPC or player is “defeated”
 10. Battle Example:  
 You encountered Minion David!  
-ENEMY INFO  
+MOVE or ITEM?
+> info enemy
 
-> NAME: Minion David  
-> TYPE: Water  
-> HP: 25  
-> ATK: 10  
-> DEF: 10  
-> SP ATK: 10  
-> SP DEF: 10  
-> SPEED: 10  
+NAME: Minion David  
+TYPE: Water  
+HP: 25  
+ATK: 10  
+DEF: 10  
+SP ATK: 10  
+SP DEF: 10  
+SPEED: 10  
 
-MOVES LIST  
+MOVE or ITEM?
+> move
+Choose a move:
+M1- Life Drain
+M2- Shadow Ball
+M3- Poke
 
-Move List  
-> Slash: ATK 90 -- Normal  
-> Take Down: ATK 100 -- Normal  
-> Leaf Blade: SP ATK 60 -- Grass  
-> Protect: --  
+> info M2
 
-MOVES INFO Take Down  
+Shadow Ball
+TYPE: magic, damaging
+COST: 20 SP
+DESCRIPTION: deals 30 magic damage to the target
 
-> Take Down: A move that brings down the enemy with a crash! Has recoil damage  
-> Type: Normal  
-> ATK: 90  
+Choose a move:
+M1- Life Drain
+M2- Shadow Ball
+M3- Poke
+> M2
 
-MOVES USE Take Down  
+Player used Shadow Ball!  
+Minion David lost 28HP!  
 
-> Player used Take Down!  
-> Minion David lost 15HP!  
+Minion David used Poke!  
+Player lost 3HP!   
 
-> Minion David used Poke!  
-> Player lost 3HP!  
-> It wasn’t very effective…  
+MOVE or ITEM?
+> move
+Choose a move:
+M1- Life Drain
+XX- Shadow Ball (not enough SP)
+M3- Poke
 
-ITEMS LIST  
+> M3
 
-ITEMS:  
-> Potion of Healing  
-> Key  
-> Compass  
+Player used poke!  
+Minion David lost 1000000HP!  
 
-ITEMS INFO Potion of Healing  
-
-> Potion of Healing: Heals the user for 20HP  
-
-ENEMY STATUS
-
-> Minion David has no effects! 
-
-MOVES USE Leaf Blade
-
-> Player used Leaf Blade!  
-> Minion David lost 30HP!  
-> It was super effective!  
-
-> Minion David has fallen.  
-> You Win!  
+Minion David has fallen.  
+You Win!  
 
 (ONLY IF THE ENEMY DOESN’T DIE)  
-> “Wow, you really showed me!” - Minion David  
+Minion David: “Wow, you really showed me!”
 
-> You found a Potion of Healing  
-> You gained 20 EXP!  
+You found a Potion of Healing  
+You gained 20 EXP!  
 
 LEVEL UP!  
 (Show stat changes?)  
