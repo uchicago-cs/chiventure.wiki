@@ -33,6 +33,7 @@ moves can cause / clear status effects
 10. Battle Example:  
 > You encountered Minion David!  
 > MOVE or ITEM?
+
 info enemy
 
 > NAME: Minion David  
