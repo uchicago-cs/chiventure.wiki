@@ -9,7 +9,7 @@ The scenario we've currently drawn out roughly looks like this:
 5. Demo ends showing the results of the battle and transferring items from NPC to player in the case the NPC loses.
 
 # Movement
-
+To showcase our improvements to movement, we will set up a set of rooms that resemble places on campus (tentative) and have both static NPCs in rooms and a wandering NPC. The rooms will include locations like the Reg, the Quad, Crear, etc.
 
 # Action
 
