@@ -689,6 +689,7 @@ int remove_task_in_player_hash(player_task_hash_t *ptasks, char *quest_id);
 <details>
 <summary>Quest Functionality</summary> 
 Found in the `quests_state` module, these are functions that have to do with the way quests work.
+
 ```C
 typedef struct item_wrapped_for_llist item_list_t; // Forward declaration
 
@@ -1001,6 +1002,8 @@ typedef struct quest quest_hash_t;
 
 ### Quest Functionality
 In addition to new, init, and free functions for each struct, we also provide the following functionality:
+<details>
+<summary>All functions</summary>
 
 ```C
 /* 
@@ -1122,6 +1125,8 @@ int get_quest_status(quest_t *quest);
  */
 item_t *complete_quest(quest_t *quest);
 ```
+</details>
+
 Most of the work in 2021 was completed in these branches: `quests/implement-trees`, `implement_new_quest_fcts`, `quests/add-all-quests-hash`, and `quests/new_is_quest_completed` (this last one was later combined with `quests/implement-trees`)
 
 ## Version 1.0
