@@ -58,10 +58,29 @@ Let’s consider the following example, and see how we can convert it to DSL.
  38         }
  39       ],
  40       "in": "room B",
- 41       "long_desc": "This is a Door. A large wooden door"
+ 41       "long_desc": "This is a DOOR. A large wooden door"
  42     }
- 43   }
- 44 }
+ 43   },
+ 44   "PLAYERS": {
+ 45     "KNIGHT": {
+ 46       "short desc": "KNIGHT",
+ 47       "long desc": "This is a KNIGHT.",
+ 48       "attributes": {
+ 49         "noble": "TRUE",
+ 50         "strong": "TRUE"
+ 51       },
+ 52       "base_stats": {
+ 53         "stat_setting": {
+ 54           "id": "health",
+ 55           "state": {
+ 56             "CURRENT": "20",
+ 57             "MAX": "10"
+ 58           }
+ 59         }
+ 60       }
+ 61     }
+ 62   }
+ 63 }
 ```
 
 This short example declares the game start condition first. This includes what room the player starts in, where the game ends, and what the introduction text would look like. 
