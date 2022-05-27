@@ -79,8 +79,23 @@ Let’s consider the following example, and see how we can convert it to DSL.
  59         }
  60       }
  61     }
- 62   }
- 63 }
+ 62   },
+ 63   "NPCS": {
+ 64     "OAK": {
+ 65       "location": "lab",
+ 66       "short_desc": "Kanto's premier Pokemon expert",
+ 67       "long_desc": "Enjoys exploring human-Pokemon relationships",
+ 68       "age": "80",
+ 69       "gender": "Male",
+ 70       "INVENTORY": {
+ 71         "item_id1": "CHARMANDER",
+ 72         "item_id2": "SQUIRTLE",
+ 73         "item_id3": "BULBASAUR",
+ 74         "item_id4": "POKEBALL"
+ 75       }
+ 76     }
+ 77   }
+ 78 }
 ```
 
 This short example declares the game start condition first. This includes what room the player starts in, where the game ends, and what the introduction text would look like. 
@@ -89,7 +104,9 @@ It then goes on to declare the two different rooms, what the short/long descript
 
 Next, it describes the one item in the game, the door. This includes where it is located, its short/long descriptions, and the two different actions the player can do with it. Those action themselves have conditions and success/failure text depending on whether the action could be completed.
 
-Lastly, it describes a player class. This includes the short and long descriptions of this class as well as its attributes and base stats.
+Next, it describes a player class. This includes the short and long descriptions of this class as well as its attributes and base stats.
+
+Lastly, it describes a NPC. It contains information about its location, its short/long descriptions, age, gender, and inventiry.
 
 
 In contrast, let us look at its DSL counterpart.
@@ -147,6 +164,8 @@ As can be observed from the above, GAME has a START and an END where specific RO
 The first ROOM is room B. One step below, we describe its short/long descriptions, and defined its first ITEM. When defining the ACTIONS for the ITEM, we list all the names first and then define conditions for the ACTION, the success and the failures.
 
 The PLAYER_CLASS is also much neater. The ATTRIBUTES and BASESTATS have their own hierarchies such that each attribute is given a name and set to TRUE/FALSE, and each stat is given a name, which is followed by the CURRENT/MAX state of the stat.
+
+Lastly, the NPC for OAK contains all the same information as before, and the INVENTORY has a nice hierarchy with the objects inside it. It is nice to notice that the "location" information was switched to be included in the NPC declaration, rather than under it.
 
 ## What is Currently Supported in the DSL
 
