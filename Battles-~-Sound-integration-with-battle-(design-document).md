@@ -4,6 +4,7 @@ Based on a collaboration between sound and battles group members, here are the s
    ```sound_t *sound_effect;```
    the sound struct should be added to the move or item in the respective init functions using
    ```sound_t *sound_effect = sound_new(SOUND_EFFECT, "sound/[sound file name]");``` 
+   and freed with ```free_sound()```.
    this requires having a sound directory in battle/src that stores all of the affiliated sound files.
 
 ```battle_logic```: add function that plays sound if there is a sound file for a move and one for an item. They should look something like:
