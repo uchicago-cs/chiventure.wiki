@@ -11,9 +11,6 @@ The scenario we've currently drawn out roughly looks like this:
 # Movement
 To showcase our improvements to movement, we will set up a set of rooms that resemble places on campus (tentative) and have both static NPCs in rooms and a wandering NPC. The rooms will include locations like the Reg, the Quad, Crear, etc.
 
-# Action
-
-
 # Dialogue
 The main things we want to showcase through dialogue would be the NPC provocation implementation via the `tone_t` struct as well as dialogue-initiated actions like `GIVE_ITEM` and `TAKE_ITEM`. We will create a merchant NPC with a multitude of items
 
@@ -57,5 +54,3 @@ Since the `TRADE` action likely will not be implemented, let's say NPC is willin
 - actions: ""
 
 The player will give the bow and the NPC will allow the player to select an item they want. Selecting any normal item will maintain the NPC as FRIENDLY. But trying to take the Merchant's Necklace will aggravate the NPC and initiate a battle.
-
-# Battle Integration
