@@ -1,6 +1,6 @@
 ## Current Rules
 
-### Declaring a Thing (Game, Room, or Item)
+### Declaring a Thing (Game, Room, Player Class, NPC, or Item)
 
 #### For a `GAME` (one per file), where `\n` represents a newline character:
 ```
@@ -30,6 +30,31 @@ ITEM doing honest work in college IN reg
 ```
 If an `ITEM` is declared inside a room, the `IN [room]` is not required.
 
+#### For a `PLAYER_CLASS`
+
+```
+PLAYER_CLASS [player id] \n
+```
+
+For example:
+```
+  PLAYER_CLASS STUDENT
+```
+
+#### For a `NPC` in a `ROOM`
+```
+NPC [npc id] IN [room id] \n
+```
+
+For example,
+```
+NPC JACK IN classroom
+```
+
+Note: NPC declarations must include a `ROOM`. With the current state of Chiventure, we cannot declare
+an NPC as an object directly in a `ROOM` declaration.
+
+
 ### Giving a Thing Properties
 
 #### All things have properties, which can be declared thusly:
@@ -43,6 +68,7 @@ ITEM doing honest work in college IN reg
 long: "This is Doing Honest Work in College, baybee! It's the best book — nay, the only book — ever written!"
 ```
 The parser supports both whitespace treatments, and any statement of `[property]: "[value]"` on one line.
+
 
 ## Special Properties
 
