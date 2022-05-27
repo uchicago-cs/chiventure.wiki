@@ -113,6 +113,18 @@ In contrast, let us look at its DSL counterpart.
  18 ROOM room C
  19    short desc: "Room C"
  20    long desc: "This is a room C."
+ 21
+ 22 # testing: player class with id of knight. Testing if attributes and base_stats are generated correctly
+ 23 PLAYER_CLASS KNIGHT
+ 24     short desc: "Knight"
+ 25     long desc: "This a Knight"
+ 26     ATTRIBUTES
+ 27         noble TRUE
+ 28         strong TRUE
+ 29     BASESTATS
+ 30         health
+ 31             CURRENT 20
+ 32             MAX 100
 ```
 
 Instead of the constant repetitive information, this is much more concise and readable. Let’s examine the DSL syntax. Firstly, curly braces {} are not used in the DSL format. Additionally, instead of defining rooms and items separately, there is a hierarchy in-place such that we define the GAME state and the ROOMS. Then ITEMS are a step below ROOMS, and ACTIONS are a step below ITEMS.
