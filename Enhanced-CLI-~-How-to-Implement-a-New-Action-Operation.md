@@ -33,16 +33,17 @@ char *operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx)
   if (game is null) 
     return status message
 
-  if (missing game element, like curr_room == NULL)
+  if (missing game element, such curr_room == NULL)
      return status message
 
-  if (too few or too many arguments
+  if (too few or too many arguments)
     return status message
 
   else
     //often there will be a string which we pass by reference into another groups function, 
     char *return_string;
-    run someone else's function
+    int return_code = someone_elses_function(their arguments, &return_string);
+    //passing return string by reference to be modified in their function by something like sprintf
 
 }
 
