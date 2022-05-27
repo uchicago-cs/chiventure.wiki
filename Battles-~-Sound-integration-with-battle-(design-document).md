@@ -1,4 +1,4 @@
-Based on a collaboration between sound and battles group members, here are the steps needed to integrate the sound feature into battles in Chiventure:
+Based on a collaboration between sound and battles group members, here are the steps needed to integrate the sound feature into battles in Chiventure using .WAV files:
 
 ```move_t``` and ```battle_item_t```: add a sound field that is a ```sound_t``` pointer or ```NULL``` if no sound. something like
    ```sound_t *sound_effect;```
@@ -16,7 +16,8 @@ Based on a collaboration between sound and battles group members, here are the s
           sound_type_t *bgm = load_wav(sound);
           play_sound(sound, 0);
           return;
-      }```
+      }
+   ```
    for moves, and
    ```void play_item_sound(battle_item_t *item) {
           sound_t *sound = item->sound_effect;
@@ -27,7 +28,8 @@ Based on a collaboration between sound and battles group members, here are the s
           sound_type_t *bgm = load_wav(sound);
           play_sound(sound, 0);
           return;
-      }```
+      }
+   ```
    for items.
 
 Further, we could do a similar thing with battle intros and endings (even conditionally based on who wins). These could be thematic music or recorded intro dialogue. Similarly, this would require adding sound fields to a battle and run sound functions for the various sounds.
