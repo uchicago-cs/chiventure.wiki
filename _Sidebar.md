@@ -93,7 +93,7 @@
     * [Source Document](./Open-World-~-Source-Document)
     * [User Stories](./Open-World-~-User-Stories)
     * [World Generation Algorithm Plan](./Open-World-~-World-Generation-Algorithm-Plan)
-    * [Loading OpenWorld Attribute from WDL] (./OpenWorld-~-Loading-OpenWorld-Attributes-from-WDL)
+    * [Loading OpenWorld Attribute from WDL](./OpenWorld-~-Loading-OpenWorld-Attributes-from-WDL)
 
   * Player Class
     * [Class List](./Player-Class-~-Class-List)
