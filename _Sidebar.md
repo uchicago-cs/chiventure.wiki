@@ -24,6 +24,7 @@
     * [Battle Item Stats](./Battles-~-Battle-Item-Stats)
     * [Battles Demo Design Document](./Battle-~-Demo-~-Design-Document)
     * [Battles Testing Moves, Items, and Equipment Design Document](./Battle-~-Test-~-Moves-~-Items-~-Equipment-~-Design-Document)
+    * [Sound integration with battle (design document)](./Battles-~-Sound-integration-with-battle-(design-document))
   * Custom Actions
     * [Design Document](./Custom-Actions-~-Design-Document)
     * [Existing Code Review](./Custom-Actions-~-Existing-Code-Review)
