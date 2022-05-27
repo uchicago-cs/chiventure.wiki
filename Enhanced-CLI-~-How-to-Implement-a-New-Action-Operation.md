@@ -11,7 +11,7 @@ These are:
   * These are actions that involve some attribute about the player, like quests, stats, class, etc...
     * Such as `view stats`
 
-*For cases where a team wants an action that fits into current kinds, or AM wants to make a new kind of action, skip this section*
+### *For cases where a team wants an action that fits into current kinds, or AM wants to make a new kind of action, see below*
 
 ## Implementing a Completely New and Independent Action
 This would be for implementing a unique action that does not follow the formatting of any of the 4 types of actions.
