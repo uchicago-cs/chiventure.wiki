@@ -127,6 +127,17 @@ In contrast, let us look at its DSL counterpart.
  30         health
  31             CURRENT 20
  32             MAX 100
+ 33
+ 34 NPC OAK IN lab
+ 35   short desc: "Kanto's premier Pokemon expert"
+ 36   long desc: "Enjoys exploring human-Pokemon relationships"
+ 37   age: "80"
+ 38   gender: "Male"
+ 39   INVENTORY
+ 40     item_id1: "CHARMANDER"
+ 41     item_id2: "SQUIRTLE"
+ 42     item_id3: "BULBASAUR"
+ 43     item_id4: "POKEBALL"
 ```
 
 Instead of the constant repetitive information, this is much more concise and readable. Let’s examine the DSL syntax. Firstly, curly braces {} are not used in the DSL format. Additionally, instead of defining rooms and items separately, there is a hierarchy in-place such that we define the GAME state and the ROOMS. Then ITEMS are a step below ROOMS, and ACTIONS are a step below ITEMS.
