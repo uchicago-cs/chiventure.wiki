@@ -114,8 +114,14 @@ Next, we have the function responsible for level-oriented generation, multi_room
 
 ## Team (2022): 
 ## **Implementation:**
+
+### ***specgraph_t***
 In 2022, we built off of the previous year's implementation mainly through updating the speclist_t struct to a specgrah_t. This new struct converted the previous struct, which was a linked list, to a directed graph. Each graph contains an adjacency matrix of "edges", which, on a scale of one to five, show how likely rooms of different specifications are to generate next to each other. For example, this attribute would prevent libraries from spawning next to dungeons. The specgraph_t struct should be valuable when coming to dynamic in-game autogeneration. 
 
+### ***coords_t***
+We also finished creating a new coords_t struct. This struct would give a coordinate-type location to each room. With this, it will be easy to check if there are surrounding rooms in the vicinity of the current one, allowing the game to potentially generate a path between the two rooms.  
+
+### *** Unfinished Business *** ###
 There were a few areas that we started work on, but did not quite get to implement. For example, we are currently working on various autogeneration functions for both dynamic and static autogeneration of rooms, though it is unlikely we will have those implemented by the end of the year. Those functions can be found on the branch openworld/game_autogeneration. 
 
 In addition, we also began working on making openworld WDL compatible, though this will also likely not get implemented by the end of the quarter. This is one area that we strongly urge future teams to work on immediately, as it will be key when it comes to integrating openworld to the game. 
