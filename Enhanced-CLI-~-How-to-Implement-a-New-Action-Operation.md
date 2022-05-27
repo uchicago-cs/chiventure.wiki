@@ -13,6 +13,8 @@ These are:
 
 ### *For cases where a team wants an action that fits into current kinds, or AM wants to make a new kind of action, see below*
 
+***
+
 ## Implementing a Completely New and Independent Action
 This would be for implementing a unique action that does not follow the formatting of any of the 4 types of actions.
 Previous examples include `view`, `quit`, and `credits`.
@@ -110,7 +112,7 @@ What this entails for CLI is
 * updating the hash table function `add_action_entries`
 * updating the same global variables in `operations.c` same as above
 
-### adding new kindX operation
+### Adding new kindX operation
 Same as adding a new action operation, adding a new operation for a kind of action follows the same format: 
 *(information about return string in section about implementation of new action)*
 ```c
