@@ -111,3 +111,11 @@ Next, we have the function responsible for level-oriented generation, multi_room
                                 room_level_t **room_levels, difficulty_level_scale_t *level_scale);
 
 ...which simply combines the functionality of filter_speclist_with_difficulty and multi_room_generate. It obtains a filtered speclist_t by calling the first, creates a new gencontext_t containing it, then calls multi_room_generate with this new gencontext_t to load rooms (of appropriate difficulty) into the game.
+
+## Team (2022): 
+## **Implementation:**
+In 2022, we built off of the previous year's implementation mainly through updating the speclist_t struct to a specgrah_t. This new struct converted the previous struct, which was a linked list, to a directed graph. Each graph contains an adjacency matrix of "edges", which, on a scale of one to five, show how likely rooms of different specifications are to generate next to each other. For example, this attribute would prevent libraries from spawning next to dungeons. The specgraph_t struct should be valuable when coming to dynamic in-game autogeneration. 
+
+There were a few areas that we started work on, but did not quite get to implement. For example, we are currently working on various autogeneration functions for both dynamic and static autogeneration of rooms, though it is unlikely we will have those implemented by the end of the year. Those functions can be found on the branch openworld/game_autogeneration. 
+
+In addition, we also began working on making openworld WDL compatible, though this will also likely not get implemented by the end of the quarter. This is one area that we strongly urge future teams to work on immediately, as it will be key when it comes to integrating openworld to the game. 
