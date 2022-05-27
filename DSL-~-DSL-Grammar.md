@@ -51,9 +51,9 @@ For example,
 NPC JACK IN classroom
 ```
 
-Note: NPC declarations must include a `ROOM`. With the current state of Chiventure, we cannot declare
-an NPC as an object directly in a `ROOM` declaration.
-
+Note: `NPC` declarations may or may not include a `ROOM`. With the current state of Chiventure, we cannot 
+declare an `NPC` as an object directly in a `ROOM` declaration, so it is advised to declare the `ROOM`
+of the `NPC` in the NPC's declaration.
 
 ### Giving a Thing Properties
 
@@ -170,20 +170,58 @@ For further clarification, here is an example of what a `PLAYER_CLASS` might loo
 
 
 ### NPC Special Properties
-#### `age`, `gender`, 
-#### `INVENTORY`
-`item_id`
+#### `age` and `gender`
+These are treated as normal properties the same as `short desc` and `long desc`. These are included here to avoid confusion
+in case one is looking at the DSL file thinking they may be special properties limited to NPCs.
 
- 74 NPC JACK IN classroom
- 75     short desc: "This is TA Jack."
- 76     long desc: "TA Jack is the best TA in the game. He is so helpful with everything and has been leading us to succ    ess. His NPC age is reflective of his wisdom."
- 77     age: "125"
- 78     gender: "Male"
- 79     INVENTORY
- 80         item_id: "Google SWE Internship"
- 81         item_id: "LARK DOCUMENTATION"
- 82         item_id: "DSL DOCUMENTATION"
- 83         item_id: "Omniscience"
+#### `INVENTORY`
+The inventory is an optional special property in NPC declarations. It is declared by writing `INVENTORY` on a new line.
+The `INVENTORY` contains a list of normal properties on its subsequent lines. This means an `INVENTORY` can have a 
+`short desc` and a `long desc`. An `INVENTORY` is most likely to include `item ids` as its subsequent properties. The DSL
+does not currently support declaring full `ITEM`'s solely in the `INVENTORY`.
+
+A visual depiction is shown below:
+```
+  NPC [npc id] IN [room id]
+      ...
+      INVENTORY
+          item_id: "[item id string]"
+          item_id: "[item id string]"
+          item_id: "[item id string]"
+          item_id: "[item id string]"
+```
+
+#### `DIALOGUE`
+
+Dialogue for an NPC is currently represented as a graph with nodes and edges.
+Each node contains the NPC dialogue option, and edges are indicated by what the player
+chooses to respond.
+
+The current grammar has been implemented for `DIALOGUE` but it  has not been tested.
+
+A visual depiction is provided below:
+```
+  NPC [npc id] IN [room id]
+      ...
+      DIALOGUE
+          NODE [node id] EDGE [edge id] TO [edge id]
+                 [edge phrase] : "string"
+                 [node pharse] : "string"
+```
+
+### Current Tested Example of `NPC`
+```
+  NPC PROFESSOR IN computer lab
+      short desc: "This is Professor."
+      long desc: "This is the amazing professor who teaches CMSC 22000."
+      age: "23"
+      gender: "Male"
+      INVENTORY
+          item_id: "CPU"
+          item_id: "Shirt Designer"
+          item_id: "Glasses"
+          item_id: "Power Point"
+```
 
 ## Variables
 
@@ -295,3 +333,28 @@ The DSL parser will automatically (and sometimes, poorly) fill in default proper
 * `short desc`
 * `long desc`
 * Action properties, if actions are included
+
+### Player Classes
+
+#### Required
+* `id`
+
+#### Optional
+* `short desc`
+* `long desc`
+* `ATTRIBUTES`
+* `BASESTATS`
+
+### NPCs
+
+#### Required
+* `id`
+* Location, defined either explicitly or implicitly
+
+#### Optional
+* `short desc`
+* `long desc`
+* `age`
+* `gender`
+* `INVENTORY` (and any `item_id`s inside it)
+* `DIALGOUE` (and any dialogue options (nodes and edges))
