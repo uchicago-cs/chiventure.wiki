@@ -27,53 +27,53 @@ Here is a foundational tree of some of the battle_items, and the stat changes mu
 ## If Battle Item Consumable is **Strength Up**:
 > If Player Class is **Warrior**:
 > The combatant gains these multipliers to its stats
-> |  speed  | max_sp | sp | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy | hp | max_hp |
-> |---------|--------|----|----------|---------|------------|-----------|----------|-----------|----|--------|
-> |    1    |    1   |  1 |    1.5   |    1    |      1     |     1     |    1     |     1     | 1  |   1    |
+> |speed|max_sp| sp |phys_atk|mag_ark|phys_def|mag_def| grit |accuracy| hp | max_hp |
+> |-----|------|----|--------|-------|--------|-------|------|--------|----|--------|
+> |  1  |   1  |  1 |  1.5   |   1   |    1   |   1   |  1   |   1    | 1  |   1    |
 >  
 > Else If Player Class is **Wizard**:
 > The combatant gains these multipliers to its stats
-> |  speed  | max_sp | sp | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy | hp | max_hp |
-> |---------|--------|----|----------|---------|------------|-----------|----------|-----------|----|--------|
-> |    1    |    1   |  1 |    0.8   |    1    |      1     |     1     |    1     |     1     | 1  |   1    |
+> |speed|max_sp| sp |phys_atk|mag_ark|phys_def|mag_def| grit |accuracy| hp | max_hp |
+> |-----|------|----|--------|-------|--------|-------|------|--------|----|--------|
+> |  1  |   1  |  1 |  0.8   |   1   |    1   |   1   |  1   |   1    | 1  |   1    |
 
 ## if Battle Item Consumable is **Defense Up**: 
 > If Player Class is **Warrior**:
 > The combatant gains these multipliers to its stats
-> |  speed  | max_sp | sp | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy | hp | max_hp |
-> |---------|--------|----|----------|---------|------------|-----------|----------|-----------|----|--------|
-> |    1    |    1   |  1 |     1    |    1    |     1.2    |     1     |    1     |     1     | 1  |   1    |
+> |speed|max_sp| sp |phys_atk|mag_ark|phys_def|mag_def| grit |accuracy| hp | max_hp |
+> |-----|------|----|--------|-------|--------|-------|------|--------|----|--------|
+> |  1  |   1  |  1 |   1    |   1   |    1.2   |   1   |  1   |   1    | 1  |   1    |
 >  
 > Else If Player Class is **Wizard**:
 > The combatant gains these multipliers to its stats
-> |  speed  | max_sp | sp | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy | hp | max_hp |
-> |---------|--------|----|----------|---------|------------|-----------|----------|-----------|----|--------|
-> |    1    |    1   |  1 |     1    |    1    |     1.2    |     1     |    1     |     1     | 1  |   1    |
+> |speed|max_sp| sp |phys_atk|mag_ark|phys_def|mag_def| grit |accuracy| hp | max_hp |
+> |-----|------|----|--------|-------|--------|-------|------|--------|----|--------|
+> |  1  |   1  |  1 |   1    |   1   |  1.2   |   1   |  1   |   1    | 1  |   1    |
 
 ## if Battle Item Consumable is **Elixar of Life**: 
 > If Player Class is **Bard**:
 > The combatant gains these multipliers to its stats
-> |  speed  | max_sp | sp | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy |  hp  | max_hp |
-> |---------|--------|----|----------|---------|------------|-----------|----------|-----------|------|--------|
-> |    1    |    1   |  1 |     1    |    1    |      1     |     1     |    1     |     1     | 1.2  |   1    |
+> |speed|max_sp| sp |phys_atk|mag_ark|phys_def|mag_def| grit |accuracy| hp | max_hp |
+> |-----|------|----|--------|-------|--------|-------|------|--------|----|--------|
+> |  1  |   1  |  1 |   1    |   1   |    1   |   1   |  1   |   1    | 1.2|   1    |
 >  
 > Else If Player Class is **Rogues**:
 > The combatant gains these multipliers to its stats
-> |  speed  | max_sp | sp | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy |  hp  | max_hp |
-> |---------|--------|----|----------|---------|------------|-----------|----------|-----------|------|--------|
-> |    1    |    1   |  1 |     1    |    1    |     1.2    |     1     |    1     |     1     | 0.8  |   1    |
+> |speed|max_sp| sp |phys_atk|mag_ark|phys_def|mag_def| grit |accuracy| hp | max_hp |
+> |-----|------|----|--------|-------|--------|-------|------|--------|----|--------|
+> |  1  |   1  |  1 |   1    |   1   |    1   |   1   |  1   |   1    | 0.8|   1    |
 
 ## if Battle Item Consumable is **Healing Potion**: 
 > If Player Class is **Wizards**:
 > The combatant gains these multipliers to its stats
-> |  speed  | max_sp | sp | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy |  hp  | max_hp |
-> |---------|--------|----|----------|---------|------------|-----------|----------|-----------|------|--------|
-> |    1    |    1   |  1 |     1    |    1    |      1     |     1     |    1     |     1     | 1.5  |   1    |
+> |speed|max_sp| sp |phys_atk|mag_ark|phys_def|mag_def| grit |accuracy| hp | max_hp |
+> |-----|------|----|--------|-------|--------|-------|------|--------|----|--------|
+> |  1  |   1  |  1 |   1    |   1   |    1   |   1   |  1   |   1    | 1.5|   1    |
 >  
 > Else If Player Class is **Rogues**:
 > The combatant gains these multipliers to its stats
-> |  speed  | max_sp | sp | phys_atk | mag_ark |  phys_def  |  mag_def  |   crit   |  accuracy |  hp  | max_hp |
-> |---------|--------|----|----------|---------|------------|-----------|----------|-----------|------|--------|
-> |    1    |    1   |  1 |     1    |    1    |     1.2    |     1     |    1     |     1     | 1.2  |   1    |
+> |speed|max_sp| sp |phys_atk|mag_ark|phys_def|mag_def| grit |accuracy| hp | max_hp |
+> |-----|------|----|--------|-------|--------|-------|------|--------|----|--------|
+> |  1  |   1  |  1 |   1    |   1   |    1   |   1   |  1   |   1    | 1.2|   1    |
 
 
