@@ -87,7 +87,9 @@ This short example declares the game start condition first. This includes what r
 
 It then goes on to declare the two different rooms, what the short/long descriptions for the rooms are, and what items are in the rooms.
 
-Lastly, it describes the one item in the game, the door. This includes where it is located, its short/long descriptions, and the two different actions the player can do with it. Those action themselves have conditions and success/failure text depending on whether the action could be completed.
+Next, it describes the one item in the game, the door. This includes where it is located, its short/long descriptions, and the two different actions the player can do with it. Those action themselves have conditions and success/failure text depending on whether the action could be completed.
+
+Lastly, it describes a player class. This includes the short and long descriptions of this class as well as its attributes and base stats.
 
 
 In contrast, let us look at its DSL counterpart.
@@ -132,6 +134,8 @@ Instead of the constant repetitive information, this is much more concise and re
 As can be observed from the above, GAME has a START and an END where specific ROOM names are specified. Then a step below that (separated by two spaces) we define the intro: text.
 
 The first ROOM is room B. One step below, we describe its short/long descriptions, and defined its first ITEM. When defining the ACTIONS for the ITEM, we list all the names first and then define conditions for the ACTION, the success and the failures.
+
+The PLAYER_CLASS is also much neater. The ATTRIBUTES and BASESTATS have their own hierarchies such that each attribute is given a name and set to TRUE/FALSE, and each stat is given a name, which is followed by the CURRENT/MAX state of the stat.
 
 ## What is Currently Supported in the DSL
 
