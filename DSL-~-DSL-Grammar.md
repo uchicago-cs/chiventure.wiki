@@ -117,6 +117,74 @@ actions: OPEN, CLOSE
     CLOSE success: "You closed the book."
     CLOSE fail: "You did not close the book."
 ```
+
+### Player Class Special Properties
+#### `ATTRIBUTES`
+Attributes of a `PLAYER_CLASS` are characteristics of that class. `ATTRIBUTES` will be declared on a new line.
+Then the attributes of the class will be listed below, each separated by a new line. `ATTRIBUTES` are depicted by 
+two `phrases`, the former phrase being up to the game developer and the latter phrase being either TRUE or FALSE.
+
+A visual depiction is shown below,
+
+```
+  PLAYER_CLASS [player class id]
+      ...
+      ATTRIBUTES
+          [attribute name/phrase 1] TRUE
+          [attribute name/phrase 1] FALSE
+          [attribute name/phrase 1] TRUE
+```
+
+#### `BASESTATS`
+`BASESTATS` of a player class involve the initial stats that player would have in the game. Common examples of stats
+might be `health`, `mana`, or `magic`, though the name of the stat is completely up to the game developer's choosing.
+After declaring `BASESTATS`, on a new line the developer would indicate the state name (i.e. `health`). After this, the
+next two lines will depict the `CURRENT` or initial status of that stat (a number) and the `MAX` possible status (a number).
+A visual depiction is listed below:
+
+```
+  PLAYER_CLASS [player class id]
+      ...
+      BASESTATS
+          [stat name]
+              CURRENT [integer]
+              MAX [integer]
+```
+
+#### Full Example of a Player CLass
+For further clarification, here is an example of what a `PLAYER_CLASS` might look like in a DSL file.
+
+```
+ PLAYER_CLASS STUDENT
+      short desc: "This is a student."
+      long desc: "His goal is to get an A in Professor Borja’s class."
+      ATTRIBUTES
+          studious TRUE
+          procrastinator FALSE
+          inquisitive TRUE
+      BASESTATS
+          grade
+              CURRENT 80
+              MAX 100
+```
+
+
+### NPC Special Properties
+#### `age`, `gender`, 
+#### `INVENTORY`
+`item_id`
+
+ 74 NPC JACK IN classroom
+ 75     short desc: "This is TA Jack."
+ 76     long desc: "TA Jack is the best TA in the game. He is so helpful with everything and has been leading us to succ    ess. His NPC age is reflective of his wisdom."
+ 77     age: "125"
+ 78     gender: "Male"
+ 79     INVENTORY
+ 80         item_id: "Google SWE Internship"
+ 81         item_id: "LARK DOCUMENTATION"
+ 82         item_id: "DSL DOCUMENTATION"
+ 83         item_id: "Omniscience"
+
 ## Variables
 
 DSL supports variables, which allows for easy repetition of common patterns throughout a potentially complex document.
