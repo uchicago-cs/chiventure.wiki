@@ -80,6 +80,8 @@ Now that your action is recognized by chiventure, you should add it to be a poss
 
 Congrats! At this point, after recompiling, your input should be recognized and run your operation.   
 
+***
+
 ### *IF A TEAM WANTS AN ACTION THAT FITS INTO AN EXISTING CATEGORY*
 All this pertains is updated the current `kindX_action_operation` function to do whatever kind of checks it needs before calling someone else's function.
 the `add_action_entries` function in `cmd.c` should handle adding the action to the command hash table.
@@ -98,6 +100,7 @@ char* actions_for_sug[NUM_ACTIONS] = {
 ```
 `NUM_ACTIONS` is the total number of unique actions
 `actions_for_sug` is a list of all actions for the suggestion operation to grab from, if your command isn't here it can't be recommended as an alternative when a command is misspelt.
+
 ***
 
 ### IF ACTION_MANAGEMENT WANTS A NEW KIND
@@ -107,3 +110,65 @@ What this entails for CLI is
 * updating the hash table function `add_action_entries`
 * updating the same global variables in `operations.c` same as above
 
+### adding new kindX operation
+Same as adding a new action operation, adding a new operation for a kind of action follows the same format: 
+*(information about return string in section about implementation of new action)*
+```c
+char *kindX_operation(char *tokens[TOKEN_LIST_SIZE], chiventure_ctx_t *ctx)
+{
+  if (game is null) 
+    return status message
+  ... some other checks ...
+  else
+    char *return_string;
+    int return_code = action_managements_do_X_action_function(their arguments, &return_string);
+
+}
+```
+There isn't much else, it follows the same flow, and for these kinds of operations action management should have already made a function for it.
+
+### Updating `add_action_entries` 
+Currently, `lookup_t_init` handles all of our unique actions, and `add_action_entries` handles all of action managements actions.
+`add_action_entries` (as of 5/23/2022) follows this format:
+```c
+void add_action_entries(lookup_t **table)
+{
+    //this is AM's in-house function which makes a linked list of all actions and their kinds. 
+    //this should have all actions with the new kind associated with them
+    list_action_type_t *all_actions = get_supported_actions();
+
+    while(all_actions != NULL)
+    {
+        action_type_t *curr_action = all_actions->act;
+
+        //actions are a type of enum, with particular values as defined in `include/action_management/action_structs.h`
+        //for every kind, we add an entry to the table with it's name and the kinds operation
+        if(curr_action->kind == 1)
+        {
+            add_entry(curr_action->c_name, kind1_action_operation, curr_action, table);
+        }
+        else if(curr_action->kind == 2)
+        {
+            add_entry(curr_action->c_name, kind2_action_operation, curr_action, table);
+        }
+        else if(curr_action->kind == 3)
+        {
+            add_entry(curr_action->c_name, kind3_action_operation, curr_action, table);
+        }
+        else if(curr_action->kind == 4)
+        {
+            add_entry(curr_action->c_name, kind4_action_operation, curr_action, table);
+        }
+
+        all_actions = all_actions->next;
+    }
+}
+```
+all that you would need to add to `add_action_entries` is a new else if like:
+```c
+else if(curr_action->kind == X)
+{
+    add_entry(curr_action->c_name, kindX_action_operation, curr_action, table);
+}
+```
+And that's all! Action management should have done their own work of adding the actions and kinds to their structs.
