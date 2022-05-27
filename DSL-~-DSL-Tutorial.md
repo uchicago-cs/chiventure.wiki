@@ -111,6 +111,17 @@ Features currently supported:
   * Where the player starts
   * Where the player ends
   * Intro text
+* PLAYER_CLASS
+  * The attributes of the player class
+    * Attributes can be either TRUE or FALSE
+  * The base stats of the player class
+    * Each base stat has a CURRENT level and a MAX level
+  * Short description, Long description, etc
+* NPC
+  * The location of the NPC (in declaration)
+  * The inventory of the NPC
+  * The Dialogue graph of the NPC
+  * Short description, Long description, Age, Gender, etc
 * ROOM
   * Short description
   * Long description
