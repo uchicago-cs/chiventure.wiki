@@ -267,24 +267,24 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 
 #### Songbook:
 
-> **Short description: A magic songbook
+> Short description: A magic songbook
 >
-> **Long description: An enchanted book full of the bard's magic verses.
+> Long description: An enchanted book full of the bard's magic verses.
 
 #### Staff:
 
-> **Short description: A powerful staff
+> Short description: A powerful staff
 >
-> **Long description: An old, sturdy staff, powerful on offense and defense.
+> Long description: An old, sturdy staff, powerful on offense and defense.
 
 #### Dagger:
 
-> **Short description: A stealthy dagger
+> Short description: A stealthy dagger
 >
-> **Long description: A small but formidable blade, capable of sharp damage when wielded properly.
+> Long description: A small but formidable blade, capable of sharp damage when wielded properly.
 
 #### Sword:
 
-> **Short description: A sharp sword
+> Short description: A sharp sword
 >
-> **Long description: A humble yet mighty blade: a warrior's best friend.
+> Long description: A humble yet mighty blade: a warrior's best friend.
