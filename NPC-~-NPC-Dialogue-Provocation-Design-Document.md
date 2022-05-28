@@ -80,4 +80,5 @@ Then a battle will be initiated with (start battle function).
 
 
 # HOSTILE NPC Provoking Player
-In this case, the NPC will say a `NEGATIVE`-tone dialogue, which will trigger the player to automatically joining a battle.
+In this case, the NPC will say a `NEGATIVE`-tone dialogue, which will trigger the player to automatically join a battle.
+This is left as a future task as we are currently focused more on implementing a player's provocation of a CONDITIONAL_FRIENDLY NPC.
