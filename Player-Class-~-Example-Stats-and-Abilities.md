@@ -77,6 +77,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > * Base Damage: 14 Magic  
 > * Cost: 5 Magic Energy
 
+#### Items:
+> **Wand:** 
+> * Short description: A magic wand 
+> * Long description: A wooden wand, capable of casting the strongest spells.
+
 ### RANGER
 
 #### Stats:
@@ -100,6 +105,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > **Long Shot:** Advanced attack for the ranger class.
 > * Base Damage: 25 Ranged
 > * Base Effect: Ignores 50% of enemy armor.
+
+#### Items:
+> **Bow and Arrow:** 
+> * Short description: A sturdy bow and arrow 
+> * Long description: A bow complete with arrows that the ranger shoots with the utmost accuracy.
 
 ### BARD
 
@@ -153,6 +163,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 >
 > **Flame blade:** Slices opponent with fire.
 > * Base damage: 25 Physical
+
+#### Items:
+> **Ancient Texts:** 
+> * Short description: Mysterious ancient texts
+> * Long description: Old, worn texts, which allow the druid to cast powerful spells.
 
 ### ELEMENTALIST
 
