@@ -4,5 +4,17 @@ Here is a documentation that will detail what we have accomplished this quarter 
 
 ## Current Features of Player Class:
 
+### SKILLS
+* Each player class has three combat skills with a set of damages 
+* There are skill trees associated with each class, and a functionality to add skills as the game goes on
+* The current skilltree is similar to that of an array
+* Multiclasses also have skill trees (can refer to multiclass: design page)
 
 ## Future Areas of Expansion and Improvement:
+
+### SKILLS
+* The skill-tree for multiclasses is not perfected yet - needs to have more in depth testing 
+* The NPC-specific prefabs do not have skills yet - we were thinking these classes could do negative damage 
+
+
+
