@@ -262,3 +262,5 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 |  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
 |----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
 |   10     |     5     |     10      |      5       |       5       |     10      |      5         |    10    |
+
+## **ITEMS**
