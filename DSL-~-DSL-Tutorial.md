@@ -248,5 +248,15 @@ When actually using the variable, we use ``$var_name {}``. Inside the curly brac
 For more specifications on DSL Grammar, refer to the page here: https://github.com/uchicago-cs/chiventure/wiki/DSL-~-DSL-Grammar
 
 ## Unit Testing
-Chiventure dsl now supports unit testing where we check if a dsl file is properly converted to a wdl. To do this, we created a file called ```unit_test.py```. To run this file, we use the command ```python3 unit_test.py [dsl_file] [wdl_file]```. Currently, the unit testing only supports room, actions, and variables.
+The dsl module has built in tests to ensure than any new changes and features implemented do not affect the output of previously implemented features. These tests can be found in the `tests` subdirectory.
 
+From the `src/dsl` directory, you can run all of the tests in the `tests/dsl_tests` subdirectoy using:
+```
+python src/unit_test.py
+```
+The testing module also supports flags `--show` and `--file=filename`: 
+
+```
+python src/test.py --show --file=room_test.dsl --file=min_test.dsl
+```
+The `--show` flag will print out the first discrepancy between expected and actual output for each test that fails. The `--file=filename.dsl` flag will test just one file located in the `tests/dsl_tests` subdirectory. This flag can be used multiple times in order to run multiple files at once. 
