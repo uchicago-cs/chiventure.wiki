@@ -247,4 +247,6 @@ When actually using the variable, we use ``$var_name {}``. Inside the curly brac
 
 For more specifications on DSL Grammar, refer to the page here: https://github.com/uchicago-cs/chiventure/wiki/DSL-~-DSL-Grammar
 
+## Writing a DSL File
+Chiventure dsl now supports unit testing where we check if a dsl file is properly converted to a wdl. To do this, we created a file called ```unit_test.py```. To run this file, we use the command ```python3 unit_test.py [dsl_file_name] [wdl_file_name]```. Currently, the unit testing only supports room, actions, and variables.
 
