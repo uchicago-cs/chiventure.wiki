@@ -5,7 +5,7 @@ The functions that the CLI module ultimately call given a user's command are con
 This function handles actions that involve a single item. An example of this is `eat bread`. This function is called by CLI in the `kind1_action_operation` function in their `operations.c` file.
 ### Parameters:
 * `chiventure_ctx_c *c` is the chiventure struct variable that contains all the information available (i.e. game, player, objects from WDL, etc.)
-* action_type_t *a is the struct representing the action. This is assigned to the correct command string (i.e. `"eat"`) by the CLI team, using a list containing all available actions. CLI gets this list from our get_supported_actions in our get_actions.c file
+* `action_type_t *a` is the struct representing the action. This is assigned to the correct command string (i.e. `"eat"`) by the CLI team, using a list containing all available actions. CLI gets this list from our get_supported_actions in our get_actions.c file
 * `item_t *i`, the item that the user wants to act on. Again, this is set and passed in by CLI
 * `char **ret_string` is the pointer to a string that CLI passes in. In every single action function, we assign this pointer to the string we want to return. CLI then passes this string to the terminal.
 ### Basic Functionality
