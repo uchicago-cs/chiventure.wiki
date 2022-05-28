@@ -29,6 +29,9 @@
 * Create a new playerclass
   * `class_t* class_new(char* name, char* shortdesc, char* longdesc, obj_t* attr, stats_hash_t* stat, effects_hash_t* effect);`
 
+* Create a new prefabbed class
+  * 'class_t* class_prefab_new(game_t* game, char* class_name)'
+  * These prefabbed classes will add items through class_prefab_item_add_items and class_prefab_add_skills
 * Set values inside the playerclass
   * Set the name of the class
     * `int class_setname(class_t* c, char* name);`
