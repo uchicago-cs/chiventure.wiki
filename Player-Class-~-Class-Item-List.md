@@ -4,56 +4,50 @@
 
 ## **Bard**
 
-* ### **Songbook**
-** An enchanted book full of the bard's magic verses.
+ ### **Songbook**
+* An enchanted book full of the bard's magic verses.
 
 ## **Monk**
 
-### **Staff**
+ ### **Staff**
 * An old, sturdy staff, powerful on offense and defense.
 
 ## **Rogue**
 
-### **Dagger**
+ ### **Dagger**
 * A small but formidable blade, capable of sharp damage when wielded properly.
 
 ## **Warrior**
 
-### **Sword**
+ ### **Sword**
 * A humble yet mighty blade: a warrior's best friend.
 
 ## **Wizard**
 
-### **Wand**
-
+ ### **Wand**
 * A wooden wand, capable of casting the strongest spells.
 
 ## **Ranger**
 
-### **Bow and Arrow**
-
+ ### **Bow and Arrow**
 * A bow complete with arrows that the ranger shoots with the utmost accuracy.
 
 ## **Druid**
 
-### **Ancient Texts**
-
+ ### **Ancient Texts**
 * Old, worn texts, which allow the druid to cast powerful spells.
 
 ## **Elementalist**
 
-### **Amulet**
-
+ ### **Amulet**
 * An amulet that both guards its wearer and channels spells.
 
 ## **Knight**
 
-### **Armor**
-
+ ### **Armor**
 * A suit of armor that shields the knight from opponents' blows.
 
 ## **Sorceror**
 
-### **Healing Stone**
-
+ ### **Healing Stone**
 * An ancient stone that rejuvenates the sorceror from damage. 
