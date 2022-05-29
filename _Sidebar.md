@@ -97,6 +97,7 @@
     * [Loading OpenWorld Attribute from WDL](./OpenWorld-~-Loading-OpenWorld-Attributes-from-WDL)
 
   * Player Class
+    * [Class Item List](./Player-Class-~-Class-Item-List)
     * [Class List](./Player-Class-~-Class-List)
     * [Class Demo Documentation](./Player-Class-~-Class-Demo-Documentation)
     * [Dependencies](./Player-Class-~-Dependencies)
