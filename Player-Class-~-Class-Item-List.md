@@ -6,3 +6,8 @@
 
 ### **Songbook**
 * An enchanted book full of the bard's magic verses.
+
+## **Monk**
+
+### **Staff**
+*An old, sturdy staff, powerful on offense and defense
