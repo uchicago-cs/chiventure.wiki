@@ -16,3 +16,32 @@
 
 ### **Dagger**
 * A small but formidable blade, capable of sharp damage when wielded properly.
+
+## **Warrior**
+
+### **Sword**
+* A humble yet mighty blade: a warrior's best friend.
+
+## **Wizard**
+
+### **Wand**
+
+* A wooden wand, capable of casting the strongest spells.
+
+## **Ranger**
+
+### **Bow and Arrow**
+
+* A bow complete with arrows that the ranger shoots with the utmost accuracy.
+
+## **Druid**
+
+### **Ancient Texts**
+
+* Old, worn texts, which allow the druid to cast powerful spells.
+
+## **Elementalist**
+
+### **Amulet**
+
+* An amulet that both guards its wearer and channels spells.
