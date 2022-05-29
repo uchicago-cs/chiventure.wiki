@@ -18,17 +18,15 @@ For future CLI teams, the Spring 2022 CLI team would like to provide documentati
 
 
 # Bison parsing library progress
+* Currently Chiventure runs on a student-written parsing mechanism (as detailed above). We spent lot of time this quarter finding a parsing library that could be integrated into Chiventure and expand the possibilities for CLI.
 * While we didn’t have time this quarter to actually integrate Bison into chiventure, most of our work with Bison and Flex had to do with studying how the library works and experimenting with the potential that it has for making the parsing mechanism in chiventure more robust and making it easier to add support for more complex input.
-
 * Most of our experimentation happened on the cli/sandbox branch in the src/cli/sandbox directory. At the end of the quarter, we directed our Bison work towards constructing a small example parsing module using Bison (in src/cli/examples) that showcases some of the most notable ways Bison supports more complex input than the current parsing mechanism, so as to demonstrate its potential for future years. This example module has a basic model for parsing with Bison and generally supports the current grammar in chiventure, so feel welcome to use/reference it in future years if Bison ends up getting integrated into chiventure.
-
 * Some of the features showcased in the demo:
   - Taking in and outputting text
   - No input word limit 
   - Recognition action key word synonyms
   - Recognizing grammar for specific action kinds
   - Disregarding prepositions, articles, possessive pronouns
-
 * Features to add (not exhaustive):
   - Case insensitivity
   - A catch-all case
