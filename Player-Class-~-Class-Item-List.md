@@ -4,8 +4,8 @@
 
 ## **Bard**
 
-### **Songbook**
-* An enchanted book full of the bard's magic verses.
+* ### **Songbook**
+** An enchanted book full of the bard's magic verses.
 
 ## **Monk**
 
