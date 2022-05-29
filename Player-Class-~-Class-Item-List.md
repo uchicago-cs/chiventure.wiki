@@ -45,3 +45,15 @@
 ### **Amulet**
 
 * An amulet that both guards its wearer and channels spells.
+
+## **Knight**
+
+### **Armor**
+
+* A suit of armor that shields the knight from opponents' blows.
+
+## **Sorceror**
+
+### **Healing Stone**
+
+* An ancient stone that rejuvenates the sorceror from damage. 
