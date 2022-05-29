@@ -86,3 +86,26 @@ The Lord is a powerful master that has magical abilities to save those in the vi
 ### **Shopkeeper**
 
 The Shopkeeper is a resourceful merchant who provides many eclectic items available for trade.
+
+## CURRENT MULTICLASSES
+* These are order specific. A warrior multiclassed with a wizard and a wizard multiclassed with a warrior are NOT the same
+
+### **Hexblade**
+
+A wizard multiclassed with a warrior
+
+### **Infernal**
+
+An elementalist multiclassed with a sorceror
+
+### **Paladin**
+
+A knight multiclassed with a monk
+
+### **Enchanter**
+
+A bard multiclassed with a healer
+
+### **Assassin**
+
+A rogue multiclassed with a ranger
