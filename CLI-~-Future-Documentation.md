@@ -15,7 +15,8 @@ For future CLI teams, the Spring 2022 CLI team would like to provide documentati
 
 # Changes to the Existing Operations Module
 * We edited the suggestions function in this module, which now uses the Levenshtein Distance formula to output a uggestion when a command is not matched to an action. This formula calculates the minimum number of changes need to make two words equal each other, so the lower the score the more similar they are. The main advantage of this over the previous method is that it will not break when the first letter inputted is not the same as a potential action, and will still give accurate suggestions (see closed issue #1520 in Chiventure Scrumboard for an example of this).
-
+* Another addition includes the creation of a new action kind, kind 4, which takes in actions of the format `ACTION <self>`, acting upon a given self-attribute of the player.
+* We also added a function `fight_operation`, which runs in conjunction with RPG Battle team's `run_battle` function to initialize and begin a battle with an npc.
 
 # Bison parsing library progress
 * Currently Chiventure runs on a student-written parsing mechanism (as detailed above). We spent lot of time this quarter finding a parsing library that could be integrated into Chiventure and expand the possibilities for CLI.
