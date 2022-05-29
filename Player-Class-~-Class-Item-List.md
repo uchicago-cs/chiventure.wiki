@@ -10,4 +10,9 @@
 ## **Monk**
 
 ### **Staff**
-*An old, sturdy staff, powerful on offense and defense
+* An old, sturdy staff, powerful on offense and defense.
+
+## **Rogue**
+
+### **Dagger**
+* A small but formidable blade, capable of sharp damage when wielded properly.
