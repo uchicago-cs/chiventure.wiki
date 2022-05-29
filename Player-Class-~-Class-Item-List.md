@@ -1,0 +1,8 @@
+## Class Item List
+
+* Each class has its own unique item. As of now, they have no particular function other than functionality, but they are fun anyway. We include the documentation here in case anyone wishes to fully develop these into a major part of the game. 
+
+### **Bard**
+
+#### **Songbook**
+* An enchanted book full of the bard's magic verses.
