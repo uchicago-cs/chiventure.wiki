@@ -17,7 +17,7 @@ For future CLI teams, the Spring 2022 CLI team would like to provide documentati
 * We edited the suggestions function in this module, which now uses the Levenshtein Distance formula to output a uggestion when a command is not matched to an action. This formula calculates the minimum number of changes need to make two words equal each other, so the lower the score the more similar they are. The main advantage of this over the previous method is that it will not break when the first letter inputted is not the same as a potential action, and will still give accurate suggestions (see closed issue #1520 in Chiventure Scrumboard for an example of this).
 
 
-# Bison progress
+# Bison parsing library progress
 * While we didn’t have time this quarter to actually integrate Bison into chiventure, most of our work with Bison and Flex had to do with studying how the library works and experimenting with the potential that it has for making the parsing mechanism in chiventure more robust and making it easier to add support for more complex input.
 
 * Most of our experimentation happened on the cli/sandbox branch in the src/cli/sandbox directory. At the end of the quarter, we directed our Bison work towards constructing a small example parsing module using Bison (in src/cli/examples) that showcases some of the most notable ways Bison supports more complex input than the current parsing mechanism, so as to demonstrate its potential for future years. This example module has a basic model for parsing with Bison and generally supports the current grammar in chiventure, so feel welcome to use/reference it in future years if Bison ends up getting integrated into chiventure.
