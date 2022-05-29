@@ -17,7 +17,7 @@ Here is a documentation that will detail what we have accomplished this quarter 
 ## Future Areas of Expansion and Improvement:
 
 ### NPC INTEGRATION
-* The wiki page for [Player Class NPC Integration](https://github.com/uchicago-cs/chiventure/wiki/Player-Class-~-Player-Class-NPC-Integration) has a lot of potential directions for future dev, including dialogue and battle integration
+* The wiki page [Player Class NPC Integration](https://github.com/uchicago-cs/chiventure/wiki/Player-Class-~-Player-Class-NPC-Integration) has a lot of potential directions for future dev, including dialogue and battle integration
 
 ### SKILLS
 * The skill-tree for multiclasses is not perfected yet - needs to have more in depth testing 
