@@ -4,17 +4,20 @@ Here is a documentation that will detail what we have accomplished this quarter 
 
 ## Current Features of Player Class:
 
+### Multiclass
+* One thing that our team (2022) expanded on was on creating multi classes, which can contain two classes, and the details of these can be found in multiclass.c. In addition, we have also created multi class prefabs such as "hexblade", "infernal", "paladin", "enchanter", and "assassin".
+
 ### NPC INTEGRATION
 * There are six NPC-specific class prefabs, along with a basic NPC prefab for boring NPCs
 * NPC indefinite movement is affected by the speed stat of the NPC's player class
 
-### SKILLS
+### SKILLS INTEGRATION
 * Each player class has three combat skills with a set of damages 
 * There are skill trees associated with each class, and a functionality to add skills as the game goes on
 * The current skilltree is similar to that of an array
 * Multiclasses also have skill trees (can refer to multiclass: design page)
 
-### BATTLES
+### BATTLES INTEGRATION
 * Currently, Battles has offensive_items (type: `battle_item_t`) , equip_weapons (type: `battle_equipment_t`), equip_armor (type: `battle_equipment_t`), equip_accessory (type: `battle_equipment_t`), consumable (type: `battle_item_t`). Examples of some of these particular items/equipments can be found in battle_default_object.c. As a part of integrating playerclass with battles, we have integrated `use_battle_item()` found in battle_logic.c to be able to interact with CONSUMABLES (only this, and none of the others yet), and made it change the stats of the player based off of what class type the player is. 
 * We have created a battle wiki documentation to record all current possible stat change multipliers that can be changed from consuming different consumables. This can be found here: [Battle Item Stats](https://github.com/uchicago-cs/chiventure/wiki/Battles-~-Battle-Item-Stats)
 
