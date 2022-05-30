@@ -14,6 +14,10 @@ Here is a documentation that will detail what we have accomplished this quarter 
 * The current skilltree is similar to that of an array
 * Multiclasses also have skill trees (can refer to multiclass: design page)
 
+### BATTLES
+* Currently, Battles has offensive_items (type: `battle_item_t`) , equip_weapons (type: `battle_equipment_t`), equip_armor (type: `battle_equipment_t`), equip_accessory (type: `battle_equipment_t`), consumable (type: `battle_item_t`). Examples of some of these particular items/equipments can be found in battle_default_object.c. As a part of integrating playerclass with battles, we have integrated `use_battle_item()` found in battle_logic.c to be able to interact with CONSUMABLES (only this, and none of the others yet), and made it change the stats of the player based off of what class type the player is. 
+* We have created a battle wiki documentation to record all current possible stat change multipliers that can be changed from consuming different consumables. This can be found here: [Battle Item Stats](https://github.com/uchicago-cs/chiventure/wiki/Battles-~-Battle-Item-Stats)
+
 ## Future Areas of Expansion and Improvement:
 
 ### NPC INTEGRATION
@@ -23,5 +27,8 @@ Here is a documentation that will detail what we have accomplished this quarter 
 * The skill-tree for multiclasses is not perfected yet - needs to have more in depth testing 
 * The NPC-specific prefabs do not have skills yet - we were thinking these classes could do negative damage 
 
+### BATTLES
+* As mentioned before in the current state, using battle items is only integrated with consumables. There is area for improvement in integrating battle items on its usage with offensive items, as well as other equipment type items (battle_equipment_t) that can change the stats of the player.  
+* Furthermore, we think the battle_logic tests can also be improved to not be hard coded for a single instance of a battle consumable. You can find the relevant Tests in test_battle_logic.c, and the relevant tests are: `consume_a_battle_item`, `uses_battle_item_correctly`, `remove_single_item`, `remove_item_of_multiple`, and `remove_last_item_of_multiple`. 
 
 
