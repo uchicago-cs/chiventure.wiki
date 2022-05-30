@@ -22,5 +22,5 @@ The Interfacing functions of Custom scripts are the Object functions and the Get
 
 If you have a more complex understanding of Lua, it is also possible to create functions to interact with your variables and create a more dynamic game environment.
 
-#How do I integrate LUA and WDL file together to make Custom Scripts?
+# How do I integrate LUA and WDL file together to make Custom Scripts?
 The work around for using LUA in conjunction with WDL files is that you can set up a system that opens a corresponding WDL file depending on the user input. For example, if the user inputs '1', it can open 'example1.wdl' and if the user inputs '2', it can be linked to open 'example2.wdl'. Because WDL is loaded in with the game, it cannot dynamically be updated with a user input once it has been called.
