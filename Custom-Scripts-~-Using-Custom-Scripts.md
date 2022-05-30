@@ -21,3 +21,6 @@ The purpose of Custom Scripts is to make Chiventure more dynamic! Use Custom Scr
 The Interfacing functions of Custom scripts are the Object functions and the Get functions. The object function will store your variable in the Lua Stack, and return a pointer to a struct that will preserve all the information Lua has returned to find your variable. Afterwards, you can use the get function to return the variable you have stored in Lua using the pointer the the struct you have.
 
 If you have a more complex understanding of Lua, it is also possible to create functions to interact with your variables and create a more dynamic game environment.
+
+#How do I integrate LUA and WDL file together to make Custom Scripts?
+The work around for using LUA in conjunction with WDL files is that you can set up a system that opens a corresponding WDL file depending on the user input. For example, if the user inputs '1', it can open 'example1.wdl' and if the user inputs '2', it can be linked to open 'example2.wdl'. Because WDL is loaded in with the game, it cannot dynamically be updated with a user input once it has been called.
