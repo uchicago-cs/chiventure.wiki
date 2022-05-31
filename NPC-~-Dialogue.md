@@ -7,7 +7,7 @@ This document will outline how NPC dialogue, together with its various features,
 * [Running a Conversation](#running-a-conversation)
 * [CLI Integration](#cli-integration)
 * [Conditional Dialogue](#conditional-dialogue)
-* [Tone in Dialogue](#dialogue-tones)
+* [Tone in Dialogue](#tone-in-dialogue)
 * [Dialogue Actions](#dialogue-actions)
 * [Dialogue Quests](#dialogue-quests)
 * [Future Work](#future-work)
