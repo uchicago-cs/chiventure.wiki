@@ -36,5 +36,7 @@ With this helper function, in mind, they all share the same basic parameters of 
  
 # Future work
 KIND 5 and KIND 6 are fully complete. However, with KIND 7, the BUY part cannot be implemented yet since there needs to be a currency-like feature first. Additionally, for TRADE for KIND 7 the player can’t choose which item to give away and it just takes the first item on the list which has a higher price than the wanted item. KIND 5 and KIND 6 are fully complete. However, with KIND 7, the BUY part cannot be implemented yet since there needs to be a currency-like feature first. Additionally, for TRADE for KIND 7 the player can’t choose which item to give away and it just takes the first item on the list which has a higher price than the wanted item. These two issues will are also outlined in the backlog. 
+
 Currency: https://github.com/uchicago-cs/chiventure/projects/1#card-82635563
+
 Choosing item: https://github.com/uchicago-cs/chiventure/projects/1#card-82635632
