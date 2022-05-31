@@ -239,10 +239,9 @@ typedef struct npc_quest {
 ```
 
 ## Future Work
-#### Integrate More Actions (2020-2022)
+#### Integrate More Actions (2021-2022)
 Once Quest and Battle have been fully integrated into the game, we should explore allowing players to start quests and battles through dialogue. This would make for a more interesting gameplay experience. Additionally, other, unique actions could be added such as recruiting NPCs as player companions or performing certain behavioral actions (e.g. hugging, laughing, frowning, etc.).
 
-(2021-2022) Update:
 The functions that execute a variety of KINDs of actions are defined in the actionmanagement module. There is a function in NPC dialogue called do_node_actions which is intended to execute the action, but it is not currently linked with actionmanagement. Before, this was intended to be done with an additional `npc_actions` module. Right now, actions have only been possible in dialogue via monkeypatching.
 
 #### Complexify Tone Implementation (2021-2022)
