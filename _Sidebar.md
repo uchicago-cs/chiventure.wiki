@@ -72,6 +72,7 @@
     * [Research on the C API in Lua](./Lua-~-Research-on-the-C-API-in-Lua)
   * NPC
     * [Dependencies: Player class, Open world, Battle](./NPC-~-Dependencies:-Player-class,-Open-world,-Battle)
+    * [Action Documentation](./NPC-~-Action-Documentation)
     * [Design Document for NPC Generation in Openworld](./NPC-~-Design-Document-for-NPC-Generation-in-Openworld)
     * [Design and Planning](./NPC-~-Design-and-Planning)
     * [Establishing Dependencies](./NPC-~-Establishing-Dependencies)
