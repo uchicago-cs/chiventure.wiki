@@ -59,4 +59,5 @@ The attributes that can be viewed:
 * quest "quest name"      -to view an individual quest
 * task
 
-## Kinds 5-7 are NPC actions. See [here](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-Action-Documentation) for more.
+## Kinds 5-7 are NPC actions.
+See [here](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-Action-Documentation) for more.
