@@ -7,7 +7,7 @@ This document will outline how NPC dialogue, together with its various features,
 * [Running a Conversation](#running-a-conversation)
 * [CLI Integration](#cli-integration)
 * [Conditional Dialogue](#conditional-dialogue)
-* [Tones in Dialogue](#dialogue-tones)
+* [Tone in Dialogue](#dialogue-tones)
 * [Dialogue Actions](#dialogue-actions)
 * [Dialogue Quests](#dialogue-quests)
 * [Future Work](#future-work)
@@ -168,6 +168,8 @@ typedef enum hostility {
 
 When a certain dialogue option is reached, `change_npc_hostility` will be called, setting the Player's or NPC's `hostility` value to the appropriate value (`POSITIVE` tone --> `FRIENDLY`, `NEGATIVE` tone --> `HOSTILE`). NPCs will be defined as either `FRIENDLY`, `HOSTILE`, or `CONDITIONAL_FRIENDLY`, where `CONDITIONAL_FRIENDLY` NPCs can become hostile.
 
+As of now, hostile NPCs and Players are intended to immediately initiate battles.
+
 ## Dialogue Actions
 To install dialogue actions, we introduce a `node_action` struct:
 
@@ -209,7 +211,11 @@ Quests and tasks can be given to the player in dialogue. When a player reaches a
 Once Quest and Battle have been fully integrated into the game, we should explore allowing players to start quests and battles through dialogue. This would make for a more interesting gameplay experience. Additionally, other, unique actions could be added such as recruiting NPCs as player companions or performing certain behavioral actions (e.g. hugging, laughing, frowning, etc.).
 
 (2021-2022) Update:
-The functions that execute a variety of KINDs of actions are defined in the actionmanagement module. There is a function in NPC dialogue called do_node_actions which is intended to execute the action, but it is not currently linked with actionmanagement. Before, this was intended to be done with an additional npc_actions module. Right now, actions have only been possible in dialogue via monkeypatching.
+The functions that execute a variety of KINDs of actions are defined in the actionmanagement module. There is a function in NPC dialogue called do_node_actions which is intended to execute the action, but it is not currently linked with actionmanagement. Before, this was intended to be done with an additional `npc_actions` module. Right now, actions have only been possible in dialogue via monkeypatching.
+
+#### Complexify Tone Implementation (2021-2022)
+
+Right now, a `NEGATIVE` tone is designed to turn the NPC `HOSTILE` immediately, upon which the NPC will initiate a battle. But more nuanced situations could be created from this setup. For example, maybe an NPC has a threshold of how many `NEGATIVE` toned-comments they receive before they become `HOSTILE`. Or perhaps `HOSTILE` NPCs don't immediately engage in battle with the Player.
 
 #### Create More Complex Edge Disabling Logic (2020-2021)
 Currently, after the player traverses an edge, the edge is permanently disabled if the node it leads to contains actions. This is to prevent issues like receiving multiple copies of the same item, starting the same quest twice, etc. However, this is not an optimal solution, as we can surely imagine scenarios where despite having an action, we want to continue giving players access to the node in the future. For example, if a player forgets what an NPC told them about a quest, they should be able to go back and ask him. To that end, the edge disabling logic could be made more complex.
