@@ -64,6 +64,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > **Melee Strike:** Basic attack for the warrior class.
 > * Base damage: 5 Physical
 
+#### Items:
+> **Sword:** 
+> * Short description: A sharp sword 
+> * Long description: A humble yet mighty blade: a warrior's best friend.
+
 ### MONK
 
 #### Stats:
@@ -79,6 +84,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 >  - active: deals 14 damage.
 > spirit_of_strength-> supernova_circle
 >  - active: deals 21 damage.
+
+#### Items:
+> **Staff:** 
+> * Short description: A powerful staff 
+> * Long description: An old, sturdy staff, powerful on offense and defense.
 
 ### WIZARD
 
@@ -157,6 +167,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > **Enchanted Stanza:** The full weight of your stanza strikes your opponent!
 > * Base Damage: +18
 
+#### Items:
+> **Songbook:** 
+> * Short description: A magic songbook
+> * Long description:An enchanted book full of the bard's magic verses.
+
 ### ROGUE
 
 #### Stats:
@@ -173,6 +188,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > 
 > **Leg Swipe:** Knock the rogue's opponent’s legs out from under them, bringing them to the ground!
 > * Base Damage: +18
+
+#### Items:
+> **Dagger:** 
+> * Short description: A stealthy dagger 
+> * Long description: A small but formidable blade, capable of sharp damage when wielded properly.
 
 ### DRUID
 
@@ -217,6 +237,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > **Dragon's Tooth:** Delivers an explosive tooth of a dragon.
 > * Base damage: 20 Physical
 
+#### Items:
+> **Amulet:** 
+> * Short description: A channeling amulet 
+> * Long description: An amulet that both guards its wearer and channels spells.
+
 
 ### KNIGHT
 
@@ -236,6 +261,11 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 >
 > **Shackle strike:** Strikes enemy with shackle.
 > * Base damage: 15 Physical
+
+#### Items:
+> **Armor:** 
+> * Short description: Defensive armor 
+> * Long description: A suit of armor that shields the knight from opponents' blows.
 
 ### SORCEROR
 
@@ -257,6 +287,10 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > **Gates of Rashomon:** Drops big gates.
 > * Base damage: 23 Physical
 
+#### Items:
+> **Healing stone:** 
+> * Short description: A healing stone
+> * Long description: An ancient stone that rejuvenates the sorceror from damage.
 
 ### BELOW ARE NPC TYPE CLASSES, WHICH CURRENTLY DO NOT HAVE A SKILL DESIGN YET:
 ### ALCHEMIST
