@@ -143,7 +143,7 @@ typedef struct edge_list {
 
 Availabilities are important when it comes to creating the dialogue strings. Note: EDGE_DISABLED is a special status that disables an edge permanently. This may be useful in the context of quests, for instance, where you may only want to be able to start a quest once.
 
-##Tone in Dialogue
+## Tone in Dialogue
 The NPC Battle and Dialogue teams implemented the `tone` struct into NPC battles and dialogue.
 
 ```C
@@ -201,7 +201,7 @@ typedef struct node {
 
 Essentially, when the player arrives at a node, `actions` is checked. If it is not empty, then we execute each action. Note: Currently, only two actions are available: GIVE_ITEM and TAKE_ITEM.
 
-##Dialogue Quests
+## Dialogue Quests
 Quests and tasks can be given to the player in dialogue. When a player reaches a certain conversation node, their stats are checked to see if they meet the given `pre_reqs` for a quest. If it is, an `npc_quest` is added to their `quests` quest_list, with the corresponding tasks being added into the `tasks` task_list.
 
 ## Future Work
