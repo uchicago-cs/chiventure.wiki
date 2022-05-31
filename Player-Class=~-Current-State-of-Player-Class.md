@@ -6,6 +6,8 @@ Here is a documentation that will detail what we have accomplished this quarter 
 
 ### Multiclass
 * One thing that our team (2022) expanded on was on creating multi classes, which can contain two classes, and the details of these can be found in multiclass.c. In addition, we have also created multi class prefabs such as "hexblade", "infernal", "paladin", "enchanter", and "assassin".
+* We also fixed the long and short descriptions of multiclasses so it reads nicely. 
+* The added skills and stats of multiclass is also functional now. 
 
 ### NPC INTEGRATION
 * There are six NPC-specific class prefabs, along with a basic NPC prefab for boring NPCs
@@ -22,6 +24,9 @@ Here is a documentation that will detail what we have accomplished this quarter 
 * We have created a battle wiki documentation to record all current possible stat change multipliers that can be changed from consuming different consumables. This can be found here: [Battle Item Stats](https://github.com/uchicago-cs/chiventure/wiki/Battles-~-Battle-Item-Stats)
 
 ## Future Areas of Expansion and Improvement:
+
+### MULTICLASS
+* There can be more prefabs, and improved testing on all the multiclass.c function testing, because there are some edge cases that might not work. We ran into some issues when making the demo this year, and with further testing, there can be improvement on the little errors. 
 
 ### NPC INTEGRATION
 * The wiki page [Player Class NPC Integration](https://github.com/uchicago-cs/chiventure/wiki/Player-Class-~-Player-Class-NPC-Integration) has a lot of potential directions for future dev, including dialogue and battle integration
