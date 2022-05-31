@@ -201,7 +201,7 @@ typedef struct node {
 } node_t;
 ```
 
-Essentially, when the player arrives at a node, `actions` is checked. If it is not empty, then we execute each action. Note: Currently, only two actions are available: GIVE_ITEM and TAKE_ITEM.
+Essentially, when the player arrives at a node, `actions` is checked. If it is not empty, then we execute each action. Note: Currently, only two actions are available: `GIVE_ITEM` and `TAKE_ITEM`.
 
 ## Dialogue Quests
 Quests and tasks can be given to the player in dialogue. When a player reaches a certain conversation node, their stats are checked to see if they meet the given prerequisites for a quest (see: [Incorporating Quests into NPC Design Doc](https://github.com/uchicago-cs/chiventure/wiki/Quests-~-Incorporating-Quests-into-NPC)). If it is, an `npc_quest` is added to their `quests` quest_list, with the corresponding tasks being added into the `tasks` task_list.
