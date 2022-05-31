@@ -35,3 +35,30 @@ Kind 2 actions are actions that are performed on a path. For example, walk path.
 Kind 2 actions:
 * GO
 * WALK
+
+## Kind 3 Actions - ITEM-ITEM actions
+Kind 3 actions are actions that are performed with one item and on another item. For example, knife use_on apple.
+
+Kind 3 actions:
+* USE_ON
+* PUT
+
+## Kind 4 Actions - VIEW actions
+Kind 4 actions are actions that are performed on a player in order to view one of their attributes. For example, view stats.
+
+Kind 4 actions:
+* VIEW
+
+The attributes that can be viewed:
+* stats
+* effects
+* inventory
+      * show every item in the inventory
+* inventory "item"
+      * show the long description of a single item
+* skills
+* quests
+      * to view all quests
+* quest "quest name"
+      * to view an individual quest
+* task
