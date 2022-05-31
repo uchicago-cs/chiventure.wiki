@@ -52,13 +52,11 @@ Kind 4 actions:
 The attributes that can be viewed:
 * stats
 * effects
-* inventory
-      * show every item in the inventory
-* inventory "item"
-      * show the long description of a single item
+* inventory      -show every item in the inventory
+* inventory "item"      -show the long description of a single item
 * skills
-* quests
-      * to view all quests
-* quest "quest name"
-      * to view an individual quest
+* quests      -to view all quests
+* quest "quest name"      -to view an individual quest
 * task
+
+## Kinds 5-7 are NPC actions. See [here](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-Action-Documentation) for more.
