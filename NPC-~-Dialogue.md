@@ -153,7 +153,7 @@ typedef enum {
     NEUTRAL,
     NEGATIVE
 } tone_t;
-```C
+```
 
 A tone is given to a node and edge in the conversation indicating the emotional tone of the Player's or NPC's words. When the player or NPC reaches a dialogue option with a certain tone, that tone will affect the opposite party's `hostility`.
 
@@ -164,7 +164,7 @@ typedef enum hostility {
     CONDITIONAL_FRIENDLY = 1,
     HOSTILE = 2
 } hostility_t;
-```C
+```
 
 When a certain dialogue option is reached, `change_npc_hostility` will be called, setting the Player's or NPC's `hostility` value to the appropriate value (`POSITIVE` tone --> `FRIENDLY`, `NEGATIVE` tone --> `HOSTILE`). NPCs will be defined as either `FRIENDLY`, `HOSTILE`, or `CONDITIONAL_FRIENDLY`, where `CONDITIONAL_FRIENDLY` NPCs can become hostile.
 
@@ -222,7 +222,7 @@ typedef struct npc_quest_list {
    npc_quest_t *head;
    int length;
 } npc_quest_list_t;
-```C
+```
 
 Each `npc_quest` and `npc_task` has its own `convo_t` struct holding unique dialogue that will be activated alongside the quest or task.
 
@@ -236,7 +236,7 @@ typedef struct npc_quest {
    convo_t *dialogue;
    npc_quest_t *next;
 } npc_quest_t;
-```C
+```
 
 ## Future Work
 #### Integrate More Actions (2020-2022)
