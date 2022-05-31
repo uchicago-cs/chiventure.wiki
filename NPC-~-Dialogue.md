@@ -204,7 +204,39 @@ typedef struct node {
 Essentially, when the player arrives at a node, `actions` is checked. If it is not empty, then we execute each action. Note: Currently, only two actions are available: GIVE_ITEM and TAKE_ITEM.
 
 ## Dialogue Quests
-Quests and tasks can be given to the player in dialogue. When a player reaches a certain conversation node, their stats are checked to see if they meet the given `pre_reqs` for a quest. If it is, an `npc_quest` is added to their `quests` quest_list, with the corresponding tasks being added into the `tasks` task_list.
+Quests and tasks can be given to the player in dialogue. When a player reaches a certain conversation node, their stats are checked to see if they meet the given prerequisites for a quest (see: [Incorporating Quests into NPC Design Doc](https://github.com/uchicago-cs/chiventure/wiki/Quests-~-Incorporating-Quests-into-NPC)). If it is, an `npc_quest` is added to their `quests` quest_list, with the corresponding tasks being added into the `tasks` task_list.
+
+(within the NPC struct)
+```C
+/* pointer to a quest with dialogue */
+npc_quest_list_t *quests;
+
+/* pointer to a task with dialogue */
+npc_task_list_t *tasks;
+
+/* 
+ * A linked list of npc_quest structs
+ * (provided by the Quest team)
+*/ 
+typedef struct npc_quest_list {
+   npc_quest_t *head;
+   int length;
+} npc_quest_list_t;
+```C
+
+Each `npc_quest` and `npc_task` has its own `convo_t` struct holding unique dialogue that will be activated alongside the quest or task.
+
+```C
+/* 
+ * A singular quest node for npc_quest_list_t 
+ * (provided by the Quest team)
+*/ 
+typedef struct npc_quest {
+   char *id;
+   convo_t *dialogue;
+   npc_quest_t *next;
+} npc_quest_t;
+```C
 
 ## Future Work
 #### Integrate More Actions (2020-2022)
