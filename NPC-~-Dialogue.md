@@ -174,6 +174,34 @@ typedef struct node {
 
 Essentially, when the player arrives at a node, `actions` is checked. If it is not empty, then we execute each action. Note: Currently, only two actions are available: GIVE_ITEM and TAKE_ITEM.
 
+##Dialogue Quests
+Quests and tasks can be given to the player in dialogue. When a player reaches a certain conversation node, their stats are checked to see if they meet the given `pre_reqs` for a quest. If it is, an `npc_quest` is added to their `quests` quest_list, with the corresponding tasks being added into the `tasks` task_list.
+
+##Tone in Dialogue
+The NPC Battle and Dialogue teams implemented the `tone` struct into NPC battles and dialogue.
+
+```C
+/* Tones */
+typedef enum {
+    POSITIVE,
+    NEUTRAL,
+    NEGATIVE
+} tone_t;
+```C
+
+A tone is given to a node and edge in the conversation indicating the emotional tone of the Player's or NPC's words. When the player or NPC reaches a dialogue option with a certain tone, that tone will affect the opposite party's `hostility`.
+
+```C
+/* Hostility level options */
+typedef enum hostility {
+    FRIENDLY = 0,
+    CONDITIONAL_FRIENDLY = 1,
+    HOSTILE = 2
+} hostility_t;
+```C
+
+When a certain dialogue option is reached, `change_npc_hostility` will be called, setting the Player's or NPC's `hostility` value to the appropriate value (`POSITIVE` tone --> `FRIENDLY`, `NEGATIVE` tone --> `HOSTILE`). NPCs will be defined as either `FRIENDLY`, `HOSTILE`, or `CONDITIONAL_FRIENDLY`, where `CONDITIONAL_FRIENDLY` NPCs can become hostile.
+
 ## Future Work
 #### Integrate More Actions (2020-2022)
 Once Quest and Battle have been fully integrated into the game, we should explore allowing players to start quests and battles through dialogue. This would make for a more interesting gameplay experience. Additionally, other, unique actions could be added such as recruiting NPCs as player companions or performing certain behavioral actions (e.g. hugging, laughing, frowning, etc.).
