@@ -186,7 +186,7 @@ typedef struct node_action {
     char *action_id;
     struct node_action *next, *prev;
 } node_action_t;
-```C
+```
 
 Which we place in the `node` struct:
 
@@ -199,7 +199,7 @@ typedef struct node {
     edge_list_t *edges;
     node_action_t *actions;
 } node_t;
-```C
+```
 
 Essentially, when the player arrives at a node, `actions` is checked. If it is not empty, then we execute each action. Note: Currently, only two actions are available: GIVE_ITEM and TAKE_ITEM.
 
