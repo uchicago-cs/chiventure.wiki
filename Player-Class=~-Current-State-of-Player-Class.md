@@ -4,7 +4,7 @@ Here is a documentation that will detail what we have accomplished this quarter 
 
 ## Current Features of Player Class:
 
-### Multiclass
+### MULTICLASS
 * One thing that our team (2022) expanded on was on creating multi classes, which can contain two classes, and the details of these can be found in multiclass.c. In addition, we have also created multi class prefabs such as "hexblade", "infernal", "paladin", "enchanter", and "assassin".
 * We also fixed the long and short descriptions of multiclasses so it reads nicely. 
 * The added skills and stats of multiclass is also functional now. 
