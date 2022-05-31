@@ -27,6 +27,19 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 
 ## **EXAMPLE STATS AND ABILITIES PER CLASS**
 
+### BASIC
+
+#### STATS:
+
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   20     |    15     |     20      |      25      |       10      |     10      |      5         |    5     |
+
+#### Abilities:
+
+> The basic prefab has no default skills.
+
+
 ### WARRIOR
 
 #### STATS:
@@ -50,6 +63,22 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 >
 > **Melee Strike:** Basic attack for the warrior class.
 > * Base damage: 5 Physical
+
+### MONK
+
+#### Stats:
+|  Health  |   Speed   |  Phys. Def  | Phys. Attack | Ranged Attack |  Magic Def  |  Magic Attack  |   Mana   | 
+|----------|-----------|-------------|--------------|---------------|-------------|----------------|----------|
+|   25     |    20     |     15      |      15      |       5       |     20      |       5        |     5    |
+
+#### Skill tree Abilities:
+
+> starting skill: **Acrobatic Powers**
+>  - active: deals 7 damage.
+> acrobatic_powers -> spirit_of_strength
+>  - active: deals 14 damage.
+> spirit_of_strength-> supernova_circle
+>  - active: deals 21 damage.
 
 ### WIZARD
 
@@ -228,6 +257,8 @@ Currently a work in progress. Can check out https://github.com/uchicago-cs/chive
 > **Gates of Rashomon:** Drops big gates.
 > * Base damage: 23 Physical
 
+
+### BELOW ARE NPC TYPE CLASSES, WHICH CURRENTLY DO NOT HAVE A SKILL DESIGN YET:
 ### ALCHEMIST
 
 #### STATS:
