@@ -93,6 +93,10 @@ Notice that the `"in"` field in the item `APPLE` has `"npc"` as its value. If yo
 
 Note: This implementation does not actually make Alice give the player the Apple. To achieve that, we will need advanced dialogue functionalities, discussed below.
 
+NEW: QUESTS
+
+NPCs can also be given `Quests` and `Tasks` with unique dialogue. If this feature is omitted, NPCs can still be loaded, but a couple warning messages will occur beforehand. For sample NPCs with lists of quests and tasks, see "pokemon_plus.wdl"
+
 ## Advanced Dialogue Functionalities
 
 #### Conditional Dialogue
