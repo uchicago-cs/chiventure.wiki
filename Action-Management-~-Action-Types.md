@@ -60,4 +60,4 @@ The attributes that can be viewed:
 * task
 
 ## Kinds 5-7 are NPC actions.
-See [here](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-Action-Documentation) for more.
+See [NPC ~ Action Documentation](https://github.com/uchicago-cs/chiventure/wiki/NPC-~-Action-Documentation) for more.
