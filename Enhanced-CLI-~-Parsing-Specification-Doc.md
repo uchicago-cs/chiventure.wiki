@@ -10,7 +10,7 @@ Implement a parser using Bison/Flex which will
 * recognize alternative commands 
   * eg:
     * go, head, move, walk, all should have the same result
-    * look, see, view, where, all should have the same result
+    * look, see, where, all should have the same result
 * add misspell suggestions to arguments of commands
   * eg: 
     * "take chiar" should suggest "take chair" when the chair is an available object, but only says it can't find the item. If the argument is not similar to an object can't be found, should suggest another object in the room
