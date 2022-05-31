@@ -22,7 +22,9 @@ Once you are finished entering classes, just enter a newline to move to the next
 
 ### Multiclass demo
 
-The multiclass demo doesn't require any user input except for newlines. The demo merges the Wizard and Warrior classes, beginning by showing each of these two classes individually. Enter newlines to move past these pages. Then, it will display the combined Hexblade class. Enter a newline, and the program will be over.
+The multiclass demo will open after the prefab class demo. To view a multiclass' stats, enter its name. If an incorrect name is entered, the demo should indicate that the class was not found.
+
+Once you are finished entering classes, enter a newline to end the demo.
 
 # Structure and Function
 
