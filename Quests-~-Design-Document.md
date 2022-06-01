@@ -4,7 +4,7 @@ This page specifies the structures and functionality of the quests module.
 Quest functionality and structs have drastically changed, so that quests can actually work and be integrated into Chiventure. Quests have been refactored from the previous quests_structs and quests_state files into files that document each part of the feature. The design document follows this refactoring:
 <details>
 <summary>Prerequisites</summary>
-We redesigned the prerequisite system.
+We designed the prerequisite system, so that quests and tasks can requires other quests/tasks to be completed before allowing a player to obtain or complete them. Previous, there was a stat_req of only hp and level that would determine if a player could begin a quest.
 
 ```C
 /*
@@ -155,7 +155,7 @@ int prereq_add_quest(prereq_t *prereq, char *quest_id);
 <details>
 
 <summary>Task</summary> 
-Task, previously known as achievements was also changed a lot this quarter. 
+Task, previously known as achievements was also changed a lot this quarter. Tasks now requires prerequisites, and they can also give rewards when completed. Like before, tasks require the completion of a mission. The previous mission struct utilized a union of passive and active missions, but when one was set NULL, the other would also which defeated the whole purpose of missions. We changed the mission struct to be a mission type which would dictate what the player needed to do to complete it (i.e. interact with a NPC).
 
 ```c
 /* An enum representing the possible mission types currently supported */
@@ -350,11 +350,11 @@ int task_free(task_t *task);
 
 <details>
 <summary>Quests</summary>
-Everything to do with the quest struct itself.
+We changed the quest struct marginally. The main point of difference was that the `quest_id` is now a string and we have prereqs instead of stat_reqs.
 
 ```C
 /* 
- * This is the hashable struct for a quest 
+ * This is the hashtable struct for a quest 
  * Elements:
  * quest_id: the id of the quest
  * task_tree: non-binary tree struct holding a tree of
@@ -414,7 +414,7 @@ int quest_free(quest_t *quest);
 
 <details>
 <summary>Quest Hash Tables</summary>
-Integration of quests into Chiventure depends upon holding quests in a hashtable.
+Integration of quests into Chiventure depends upon holding quests in a hashtable. When a game is started, there is a global hash table of all the quests and tasks in the game. As the player goes through the game, they will pick up quests and tasks, but they will not necessary have all the quests/tasks available in the game. This is why we made a distinction between player quests/tasks and the game ones. We also rewrote many of the hash table functions, so that they were properly working.
 
 ```C
 /*
@@ -688,7 +688,7 @@ int remove_task_in_player_hash(player_task_hash_t *ptasks, char *quest_id);
 
 <details>
 <summary>Quest Functionality</summary> 
-Found in the `quests_state` module, these are functions that have to do with the way quests work.
+Found in the `quests_state` module, these are functions that have to do with the way quests work. We added a lot of features this year that would allow the player to actually complete quests/tasks. If the player had the necessary prereqs, they would be able to automatically finish the quest/task. A few of the functions in this list also deal with NPCs.
 
 ```C
 typedef struct item_wrapped_for_llist item_list_t; // Forward declaration
