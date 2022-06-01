@@ -1,3 +1,4 @@
+Note: This Wiki is outdated, as we actually redesigned missions twice this quarter! The first time (documented here) was to fix the substantial flaws with the previous system to get it to actually function while the second redesign was to improve the modularity of the system to make adding new mission types and parsing mission types much easier.
 # Why Redesign Missions?
 The current design for missions in the quest module is flawed. The missions struct is a union of 2 different structs, representing active and passive missions respectively, and thus holds one of the two values. However, as the two elements of a union have the same pointer, there is no way to tell which option is currently active, resulting in potentially incorrect output. For this reason, we needed to come up with an effective new design for missions within the rest of the quest module's framework.
 
