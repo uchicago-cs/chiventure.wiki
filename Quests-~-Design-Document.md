@@ -902,6 +902,12 @@ bool npc_can_give_task(quest_ctx_t *qctx, char *task_id);
 
 </details>
 
+### Integration into Chiventure
+This year we were able to integrate quests into many aspects of Chiventure, so that a game could actually be played with quests. The other wiki pages are more detailed in explaining how exactly we incorporated quests, but below are some of the ways quests can be accessed in a game:
+* The player holds `player_task_t` and `player_quest_t` which are stored as a list of ids in the player struct. 
+* NPCs will conditionally engage in dialogue that gives players quests/tasks. We designed it so that the NPCs dialogue with the player will be conditional on whether the player can be given the quest/task and if the player can complete it.
+* Quests and tasks can be displayed through the command line when the player types "view quests", etc. 
+
 
 
 ## Version 2.0
