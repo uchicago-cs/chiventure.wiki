@@ -6,16 +6,16 @@ The player can then type in `view quest [quest id]` which would allow them to lo
 
 	
 	--------------------------------------------------                                                                                                                                            
-   |                                                 |                                                                                                                                           
-   Talk to Ground Scout                              Talk to Sea Scout                                                                                                                           
-   Status: Incomplete                                Status: Incomplete                                                                                                                          
+        |                                                 |                                                                                                                                           
+        Talk to Ground Scout                              Talk to Sea Scout                                                                                                                           
+        Status: Incomplete                                Status: Incomplete                                                                                                                          
                                                                                                                                                                                                  
-   |                                                 |                                                                                                                                           
-   -------------------------                         -------------------------                                                                                                                   
-   |                        |                        |                        |
-   Enter Steve's Lair       Talk to Steve's Mom      Obtain the Pirates' Ma   Interrogate the Pirate
-   Status: Inactive         Status: Inactive         p                         Captain
-                                                     Status: Inactive         Status: Inactive
+        |                                                 |                                                                                                                                           
+         -------------------------                         -------------------------                                                                                                                   
+        |                        |                        |                        |
+        Enter Steve's Lair       Talk to Steve's Mom      Obtain the Pirates' Ma   Interrogate the Pirate
+        Status: Inactive         Status: Inactive         p                         Captain
+                                                          Status: Inactive         Status: Inactive
 
 If the player wanted to look at the specifics regarding a task, they can type in `view task [task id]` which will display information about the status, mission, and prerequisites. As an example, the player types in `view task "Talk to Ground Scout"` and sees this:
 
