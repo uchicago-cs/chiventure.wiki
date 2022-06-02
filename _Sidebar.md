@@ -114,7 +114,6 @@
     * [Interface Implementation Plan](./Player-~-Interface-Implementation-Plan)
     * [Player Module Design Philosophy and Future Integration](./Player-~-Player-Module-Design-Philosophy-and-Future-Integration)
   * Quests
-    * [API Design Document](./Quests-~-API-Design-Document)
     * [Design Document](./Quests-~-Design-Document)
     * [Feature Wishlist](./Quests-~-Feature-Wishlist)
     * [Prerequisite System Redesign](./Quests-~-Prerequisite-System-Redesign)
