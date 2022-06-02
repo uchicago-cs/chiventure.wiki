@@ -1,116 +1,92 @@
-The NPC module should include a `quest_ctx_t` which includes the player and hash table of all the quests present in the current game. We want to be able to collaborate with the NPC team in order to allow quests to be obtainable from NPCs. We want to include a list of `quest_id` and `task_id` into every NPC struct in something like this:
+One of the ways we wanted to incorporate quests into the game was to have NPC give players quests and also allow players to interact with them as part of missions to complete tasks. For this to happen, we needed the NPCs to have certain dialogues which would allow them to speak about a specific quest/task with the player. But there would also need to be the case where the NPCs had normal dialogue if the NPC has already given the quest/task or if the NPC cannot give that particular player a quest/task.
 
-```C 
-typedef struct quest_ctx quest_ctx_t; // a forward declaration
+We were able to incorporate quests into the NPC struct through an `npc_quest_t` and `npc_task_t` which both simply hold a task id, the dialogue that would be triggered if the NPC can give the player the quest/task, and the next quest/task in the list:
 
-typedef struct npc_quest_node {
-   char *ids;
-   node_t *quest_dialogue;
-   npc_quest_node *next;
-} npc_quest_node_t;
+```C
+/* Forward Declaration */
+typedef struct npc_quest npc_quest_t;
 
+/* 
+ * A singular quest node for npc_quest_list_t 
+ * (provided by the Quest team)
+*/ 
+typedef struct npc_quest {
+   char *id;
+   convo_t *dialogue;
+   npc_quest_t *next;
+} npc_quest_t;
+
+/* 
+ * A linked list of npc_quest structs
+ * (provided by the Quest team)
+*/ 
 typedef struct npc_quest_list {
-   npc_quest_node_t *head;
+   npc_quest_t *head;
    int length;
 } npc_quest_list_t;
 
-/* task lists have the same format as quest lists */
-typedef npc_quest_node_t npc_task_node_t;
-
+/* 
+ * tasks and task lists have the same format as quest lists
+ * (provided by the Quest team)
+*/
+typedef npc_quest_t npc_task_t;
 typedef npc_quest_list_t npc_task_list_t;
+```
+In the NPC struct, we have active_dialogue which would be triggered if the NPC can give a quest/task to the player and if the player can complete said quest/struct. 
 
+``` C
+/* A non-playable character in game */
 typedef struct npc {
-   /* hh is used for hashtable, as provided in uthash.h */
-   UT_hash_handle hh;
+    /* hh is used for hashtable, as provided in uthash.h */
+    /* Second hash handle is for storing npcs in specific rooms */
+    UT_hash_handle hh, hh_room;
 
-   /* NPC identifier */
-   char *npc_id;
+    /* NPC identifier */
+    char *npc_id;
 
-   /* short description of the npc, <51 chars */
-   char *short_desc;
+    /* short description of the NPC, <51 chars */
+    char *short_desc;
 
-   /* long description of the npc, <301 chars */
-   char *long_desc;
+    /* long description of the NPC, <301 chars */
+    char *long_desc;
 
-   /* the npcs class */
-   class_t *npc_class;
+    /* pointer to existing convo struct; changed depending on whether
+    npc has activated quest or task convo */
+    convo_t *active_dialogue;
 
-   int health;
+    /* pointer to an existing convo struct; for normal dialogue */
+    convo_t *standard_dialogue;
 
-   /* pointer to an existing convo struct */
-   convo_t *dialogue;
+    /* pointer to inventory hashtable */
+    item_hash_t *inventory;
 
-   /* pointer to inventory hashtable */
-   item_hash_t *inventory;
+    /* pointer to an existing class struct */
+    class_t *class;
 
-   /* pointer to an existing class struct */
-   class_t *class;
+    /* pointer to an existing npc_move struct */
+    npc_mov_t *movement;
 
-   /* pointer to a quest with dialogue */
-   npc_quest_list_t *quests;
+    /* enum indicating hostility level of the npc */
+    hostility_t hostility_level;
 
-   /* pointer to a task with dialogue */
-   npc_task_list_t *tasks;
+    /* either NULL or a pointer to an existing npc_battle struct */
+    npc_battle_t *npc_battle;
 
+    /* linked list of all possible actions the player can initiate with the npc */
+    list_action_t *npc_actions;
+
+    /* pointer to a quest with dialogue */
+    npc_quest_list_t *quests;
+
+    /* pointer to a task with dialogue */
+    npc_task_list_t *tasks;
+    
+    /* pointer to game_action hashtable */
+    game_action_hash_t *actions;
 } npc_t;
 ```
 
-### NPC and Quest Functionality
-NPCs will either give quests or be part of the task completion. If the NPC is to give a quest, it will have an initialized list of `npc_quest_list_t` and if the NPC is to be met/killed by the player as part of a task, it will have an initialized list of `npc_task_list_t`. We already have functions that search through for quest_ids and tasks which would allow the NPC and player to match up the particular quests/tasks. When the player meets an NPC with an initialized quest_id, it will be able to receive the quest if the player has the `stat_req` for it. Once this happen, the  player may go on to meet another NPC which will have initialized tasks. If the tasks of the player's quests match with the list of tasks that the NPC has, the player can complete the quests (given they have the necessary pre_reqs).
-
-We currently have `start_quest` and `complete_task` functions which the NPC can call on to either give a player the quest or indicate the task has been completed. Once the player is given these two functions by the NPC, the other quest functions will look at completion/failure of the tasks/quests. Below is the code for these two functions:
-
-```C
-/* Updates a quest's status to started
- *
- * Parameter:
- * - quest: pointer to quest to be started
- * - player: pointer to player starting the quest
- * 
- * Returns:
- * - SUCCESS 
- * - FAILURE
- */
-int start_quest(quest_t *quest, player_t *player);
-
-/* Completes a task in a quest for a given player
- * 
- * Parameters:
- * - task: pointer to the task
- * - player: pointer to player completing the task
- *  
- * Returns:
- * - the task's reward item
- * - NULL if the task is incomplete
- * 
- */
-reward_t *complete_task(task_t *task, player_t *player);
-```
-
-### NPC Dialogue
-We would like NPC dialogue to be conditional on the quest or task `prereq_t` so certain dialogue options would be triggered only if the player has the necessary prerequisites for the quest/task. The `npc_quest_t` and `npc_task_t` structs both include the dialogues that NPCs will proceed with.
-
-For example:
-
-Suppose an NPC had three dialogue options at a current speaking point. Such a scenario is portrayed below:
-
-	“Good morning, traveler! I’ve got a job for someone, and it pays well. I think you might be fit for it! You’ve got to go slay the dragon on top of mountain X. Are you up for the task?
-
-	DIALOGUE OPTIONS:
-	
-	I’m always up for an adventure! (Needs 30 Health (current is 23))
-	Sorry, I’ll have to pass.
-
-This dialogue would only occur if the player has the necessary prereqs. Otherwise, the dialogue could be something like this:
-
-	“Good morning, traveler! I’ve got a job for someone, and it pays well. You currently have health 23. Come back to find me when your health reaches 30. 
-
-	DIALOGUE OPTIONS:
-	
-	I’ll come back later!
-	Sorry, I’ll have to pass.
-
-We wrote the functions `npc_can_give_quest` and `npc_can_start_quest` to trigger the dialogue:
+In our `quests_state.h` file, we wrote two functions that would see if the NPC can give the quest and if the player can complete the task. The intention of writing these two functions was so that the NPC team did not need to access our other features. These two functions would help determine what dialogue the NPCs should give.
 
 ```C
 /* Checks to see if the player can start a quest given by the NPC
@@ -123,7 +99,7 @@ We wrote the functions `npc_can_give_quest` and `npc_can_start_quest` to trigger
  * - true: if the player can start the quest
  * - false: if the player cannot start the quest
  */
-bool npc_can_give_quest(quest_ctx_t *qctx, char *quest_id);
+bool can_player_start_quest(quest_ctx_t *qctx, char *quest_id);
 
 /* Checks to see if the player can start a task given by the NPC
  *
@@ -135,20 +111,22 @@ bool npc_can_give_quest(quest_ctx_t *qctx, char *quest_id);
  * - true: if the player can start the quest
  * - false: if the player cannot start the quest
  */
-bool npc_can_give_task(quest_ctx_t *qctx, char *task_id);
+bool can_player_complete_task(quest_ctx_t *qctx, char *task_id);
 ```
-The NPC function should call on these functions when given a quest or task. If the player does meet the prereqs, then the dialogue associated with that specific quest/task in `npc_quest_list_t` or `npc_task_list_t` will be triggered.
 
-### With regards to the task tree:
+On the NPC functionality side, they would utilize our functions to actually properly set the correct dialogue. If the `can_player_start_quest` returned true, then the NPC would use the active dialogue, and similarly for task completion. Once the player was done receive or finished the quest/task, the NPCs dialogue would also be set back to normal.
 
-Each quest has a doubly-linked non-binary `task_tree_t` so a player can complete tasks along multiple paths, and once one branch is complete (i.e. each task's completion status as true) a quest is complete. The NPC's task tree could just be one of these possible paths where each task directly involved the NPC, or the task tree could include a few tasks then require the player to interact with another NPC which would have the same quest_id but different task tree (a continuation of the tree).
-
-# **Potential Future Issues:**
-
-* Speak with NPC team on incorporating quest into their API
-* Make sure quests are included in the NPC WDL
-* Speak with the battle team about inclusion of battles into quests. In the `active_mission_t`, we can check if an npc has been killed by looking at the health of the `npc_to_kill` (see if it is set to zero).
-
-
-
-
+``` C
+/* Sets the npc's active dialogue to the proper dialogue
+ * - This handles quest interaction, since NPCs can have different
+ *   dialogue when giving quests or completing tasks
+ * 
+ * Parameters:
+ * - qctx: A quest context containing a player and a hash of all quests in the game
+ * - npc: An npc
+ * 
+ * Returns:
+ * - SUCCESS on success, FAILURE if an error occurs
+*/
+int set_proper_dialogue(quest_ctx_t *qctx, npc_t *npc);
+```
