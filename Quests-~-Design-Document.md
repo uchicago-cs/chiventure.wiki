@@ -538,6 +538,8 @@ task_tree_t *get_task_tree_from_hash(char *id, quest_hash_t *hash_table);
  * Returns:
  *  task struct if successful, NULL if task is not found
  */
+
+
 task_t *get_task_from_quest_hash(char *id, quest_hash_t *hash_table);
 
 /* Finds the element with the given id in the task hash
@@ -638,7 +640,7 @@ int add_task_to_player_hash(task_t *task, quest_ctx_t *qctx);
  * Returns:
  * - FAILURE if the removal was failure, SUCESS if successful 
  */
-int remove_quest_in_hash(quest_hash_t *hash_table, char *quest_id);
+int remove_quest_in_hash(quest_hash_t **hash_table, char *quest_id);
 
 /* Returns the (now NULL) hash table after deleting and freeing
  *  all quests
@@ -660,7 +662,7 @@ int remove_quest_all(quest_hash_t **hash_table);
  * Returns:
  * - FAILURE if the removal was failure, SUCCESS if successful 
  */
-int remove_task_in_hash(task_hash_t *hash_table, char *id);
+int remove_task_in_hash(task_hash_t **hash_table, char *id);
 
 /* Returns the (now NULL) hash after deleteting and freeing
  * all tasks
@@ -682,7 +684,7 @@ int remove_task_all(task_hash_t **hash_table);
  * Returns:
  * - FAILURE if the removal was failure, SUCESS if successful 
  */
-int remove_task_in_player_hash(player_task_hash_t *ptasks, char *quest_id);
+int remove_task_in_player_hash(player_task_hash_t **ptasks, char *quest_id);
 ```
 </details>
 
@@ -885,7 +887,7 @@ int update_player_quests(quest_ctx_t *qctx);
  * - true: if the player can start the quest
  * - false: if the player cannot start the quest
  */
-bool npc_can_give_quest(quest_ctx_t *qctx, char *quest_id);
+bool can_player_start_quest(quest_ctx_t *qctx, char *quest_id);
 
 /* Checks to see if the player can start a task given by the NPC
  *
@@ -897,7 +899,7 @@ bool npc_can_give_quest(quest_ctx_t *qctx, char *quest_id);
  * - true: if the player can start the quest
  * - false: if the player cannot start the quest
  */
-bool npc_can_give_task(quest_ctx_t *qctx, char *task_id);
+bool can_player_complete_task(quest_ctx_t *qctx, char *task_id);
 ```
 
 </details>
