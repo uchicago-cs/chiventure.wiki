@@ -3,7 +3,7 @@ Quests are currently formatted where each player can have multiple quests, and e
 	Quest: Find Steve, Status: Completed
     Quest: Vanquish Steve, Status: Started
 
-The player can then type in `view quest [quest id]` which would allow them to look at the task tree that the quest hold. Typing in `view quest "Find Steve"` will show this before completion of any tasks. As the player accomplishes tasks, the statuses will update accordingly. Once the player choose one path, the other branch of the tree will be entirely set to inactive. 
+The player can then type in `view quest [quest id]` which would allow them to look at the task tree that the quest hold. Typing in `view quest "Find Steve"` will show the tasks it has. As the player accomplishes tasks, the statuses will update accordingly. Once the player choose one path, the other branch of the tree will be entirely set to inactive. 
 
 	
 	     --------------------------------------------------                                                                                                                                            
