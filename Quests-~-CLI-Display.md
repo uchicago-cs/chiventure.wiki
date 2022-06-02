@@ -1,7 +1,7 @@
 Quests are currently formatted where each player can have multiple quests, and each quest has a task tree associated with it. We worked with the CLI and Action Management teams to have quests, task trees, and tasks displayable through the command line. Once the game starts running, the player can type `view quests` which will display all the quests that the player currently holds. 
 
 	Quest: Find Steve, Status: Completed
-        Quest: Vanquish Steve, Status: Started
+    Quest: Vanquish Steve, Status: Started
 
 The player can then type in `view quest [quest id]` which would allow them to look at the task tree that the quest hold. Typing in `view quest "Find Steve"` will show this before completion of any tasks. As the player accomplishes tasks, the statuses will update accordingly. Once the player choose one path, the other branch of the tree will be entirely set to inactive. 
 
