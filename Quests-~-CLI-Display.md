@@ -1,20 +1,21 @@
 Quests are currently formatted where each player can have multiple quests, and each quest has a task tree associated with it. We worked with the CLI and Action Management teams to have quests, task trees, and tasks displayable through the command line. Once the game starts running, the player can type `view quests` which will display all the quests that the player currently holds. 
 
 	Quest: Find Steve, Status: Completed
+        Quest: Vanquish Steve, Status: Started
 
 The player can then type in `view quest [quest id]` which would allow them to look at the task tree that the quest hold. Typing in `view quest "Find Steve"` will show this before completion of any tasks. As the player accomplishes tasks, the statuses will update accordingly. Once the player choose one path, the other branch of the tree will be entirely set to inactive. 
 
 	
-	   --------------------------------------------------                                                                                                                                            
+	     --------------------------------------------------                                                                                                                                            
         |                                                 |                                                                                                                                           
         Talk to Ground Scout                              Talk to Sea Scout                                                                                                                           
-        Status: Incomplete                                Status: Incomplete                                                                                                                          
+        Status: Completed!                                Status: Inactive                                                                                                                         
                                                                                                                                                                                                  
         |                                                 |                                                                                                                                           
          -------------------------                         -------------------------                                                                                                                   
         |                        |                        |                        |
         Enter Steve's Lair       Talk to Steve's Mom      Obtain the Pirates' Ma   Interrogate the Pirate
-        Status: Inactive         Status: Inactive         p                         Captain
+        Status: Completed!       Status: Inactive         p                         Captain
                                                           Status: Inactive         Status: Inactive
 
 If the player wanted to look at the specifics regarding a task, they can type in `view task [task id]` which will display information about the status, mission, and prerequisites. As an example, the player types in `view task "Talk to Ground Scout"` and sees this:
